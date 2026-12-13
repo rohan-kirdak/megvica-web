@@ -1,1 +1,8 @@
 Welcome to Git & Github.
+
+Key phases of file in version control & tracking -
+
+1. U -> Uncommitted
+2. A -> Added or Staged
+3. C -> Committed
+4. M -> Modified (If we make some changes to a Committed file)
