@@ -6,3 +6,8 @@ Key phases of file in version control & tracking -
 2. A -> Added or Staged
 3. C -> Committed
 4. M -> Modified (If we make some changes to a Committed file)
+
+Key commands in Git - 
+
+1. git init -> Used to initialize a git repository in system.
+2. git add -> Used to add files in git repo.
