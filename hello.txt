@@ -11,3 +11,6 @@ Key commands in Git -
 
 1. git init -> Used to initialize a git repository in system.
 2. git add -> Used to add files in git repo.
+3. git commit -> Used to commit or save the files current checkpoint in git repo.
+4. git push -> Used to push the code or files directly to main / centralized codebase.
+5. git clone -> Used to copy online repo to local system.  
