@@ -10,6 +10,7 @@
   --ink: #14233b;
   --muted: #526479;
   --line: #d9dfea;
+  --sky-blue: #a9d9ff;
 
   --section-label-font-weight: 500;
   --section-heading-font-weight: 600;
@@ -62,7 +63,7 @@ body {
 }
 
 .faq-section-heading {
-  font-size: 32px;
+  font-size: 28px;
   color: var(--ink);
   font-weight: var(--section-label-font-weight);
   width: 100%;
@@ -191,7 +192,7 @@ body {
 }
 
 .connect-with-us-label {
-  color: var(--ice-blue);
+  color: var(--sky-blue);
   font-weight: var(--section-label-font-weight);
 }
 
