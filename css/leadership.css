@@ -1,0 +1,504 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17263b;
+  background-color: #ffffff;
+}
+
+   /* 02. DIRECTORS SECTION */
+
+   .directors-section {
+  width: 100%;
+  padding: clamp(65px, 7vw, 105px) clamp(24px, 5vw, 96px);
+  background-color: #f7f9fc;
+}
+
+   /* 03. DIRECTORS SECTION HEADER */
+.directors-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1440px;
+  margin: 0 auto 55px;
+}
+/* Small Section Label */
+
+.section-label {
+  display: block;
+  margin: 0 0 9px;
+  color: #3979bd;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* Directors Main Heading */
+
+.directors-heading h1 {
+  margin: 0;
+  color: #17263b;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+}
+
+/* Directors Introduction */
+
+
+.directors-intro {
+  max-width: 380px;
+  margin: 0 0 0 auto;
+  color: #626d7b;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   04. DIRECTOR PROFILE LAYOUT
+===================================================== */
+
+.director-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(45px, 7vw, 110px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+
+/* Director Heading Group */
+
+.director-heading-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Section Label */
+
+.director-information .section-label {
+    margin: 0;
+}
+
+/* Director Name */
+
+.director-information h2 {
+    margin: 0;
+}
+
+/* Director Role */
+
+.director-role {
+    margin: 0;
+    line-height: 1.4;
+}
+
+
+/* First Director Spacing */
+
+.director-profile-first {
+  margin-bottom: clamp(65px, 7vw, 100px);
+}
+
+/* Second Director Spacing */
+
+.director-profile-second {
+  margin-top: 0;
+}
+
+/* =====================================================
+   05. DIRECTOR IMAGE
+===================================================== */
+
+/* Director Image - Outer Container */
+
+.director-image {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    aspect-ratio: 0.85 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #061b49;
+}
+
+.director-image-inner {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(0, 145, 190, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #123c79, #061b49);
+
+    transition: transform 0.5s ease;
+    transform-origin: center;
+}
+
+/* Optional Image Hover */
+.director-image:hover .director-image-inner {
+    transform: scale(1.05);
+}
+   /* 06. DIRECTOR IMAGE PLACEHOLDER */
+
+
+/* Profile Silhouette */
+
+.profile-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 55%;
+}
+
+/* Profile Head */
+
+/* Profile Head */
+
+.profile-head {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #4874ad;
+}
+
+/* Profile Body */
+
+.profile-body {
+    position: absolute;
+    bottom: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 95%;
+    border-radius: 50% 50% 0 0;
+    background-color: #4874ad;
+}
+
+/* Image Caption */
+
+
+.image-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #dce9f8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+}
+
+
+/* =====================================================
+   07. DIRECTOR INFORMATION
+===================================================== */
+
+.director-information {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Director Name */
+.director-information h2 {
+  margin: 0 0 9px;
+  color: #17263b;
+  font-size: clamp(25px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* Director Role */
+
+.director-role {
+  display: block;
+  margin-bottom: 19px;
+  color: var(--color-brand-accent);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Divider */
+
+.director-divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 17px;
+  background-color: #d7dce3;
+}
+
+/* Director Biography */
+
+.director-description {
+  margin: 0 0 12px;
+  color: #606b79;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* Director Note */
+.director-note {
+  margin: 0;
+  color: #858e99;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+   /* 08. RESPONSIVE DESIGN
+
+   LARGE LAPTOPS (1200px) */
+
+
+@media (max-width: 1200px) {
+  .leadership-hero {
+    min-height: 540px;
+  }
+  .leadership-hero-heading {
+    font-size: clamp(42px, 5.5vw, 68px);
+    letter-spacing: -1.8px;
+  }
+  .directors-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .director-profile {
+    column-gap: 5%;
+  }
+  .director-image {
+    max-width: 100%;
+  }
+}
+
+/* -----------------------------------------------------
+   TABLETS (900px)
+----------------------------------------------------- */
+
+@media (max-width: 900px) {
+  /* Hero */
+
+  .leadership-hero {
+    min-height: 490px;
+    padding: 55px 32px 75px;
+  }
+
+  .leadership-hero-heading {
+    font-size: clamp(38px, 6vw, 56px);
+    letter-spacing: -1.2px;
+    white-space: normal;
+  }
+
+  .leadership-hero-description {
+    max-width: 750px;
+    font-size: 18px;
+  }
+
+  /* Directors Header */
+
+  .directors-header {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 45px;
+  }
+
+  /* Director Profiles */
+
+  .director-profile {
+    column-gap: 35px;
+  }
+  .director-information h2 {
+    font-size: 27px;
+  }
+  .director-description {
+    font-size: 11px;
+  }
+}
+
+/* -----------------------------------------------------
+   SMALL TABLETS (768px)
+----------------------------------------------------- */
+
+@media (max-width: 768px) {
+  /* Hero */
+
+  .leadership-hero {
+    min-height: 450px;
+    padding: 45px 28px 65px;
+  }
+  .leadership-breadcrumb {
+    margin-bottom: 25px;
+  }
+  .leadership-hero-heading {
+    font-size: clamp(36px, 6vw, 48px);
+  }
+  .leadership-hero-description {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* Directors Section */
+
+  .directors-section {
+    padding: 60px 6%;
+  }
+
+  /* Directors Header */
+
+  .directors-header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+  .directors-intro {
+    margin-left: 0;
+    max-width: 480px;
+  }
+
+  /* Director Profiles */
+
+  .director-profile {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .director-profile-first {
+    margin-bottom: 65px;
+  }
+
+  /* Second Director Image First */
+  .director-profile-second .director-image {
+    order: 1;
+  }
+  .director-profile-second .director-information {
+    order: 2;
+  }
+
+  /* Images */
+  .director-image {
+    max-width: 480px;
+    aspect-ratio: 1 / 0.9;
+  }
+  /* Information */
+  .director-information {
+    max-width: 600px;
+  }
+  .director-information h2 {
+    font-size: 30px;
+  }
+  .director-description {
+    font-size: 12px;
+  }
+}
+
+   /* MOBILE DEVICES (600px) */
+
+@media (max-width: 600px) {
+  /* Hero */
+  .leadership-hero {
+    min-height: 430px;
+    padding: 40px 22px 55px;
+  }
+  .leadership-hero-image {
+    object-position: center;
+  }
+  .leadership-hero-heading {
+    font-size: clamp(34px, 9vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+  .leadership-hero-description {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .leadership-breadcrumb {
+    gap: 9px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  /* Directors Section */
+  .directors-section {
+    padding: 50px 22px;
+  }
+  .directors-heading h1 {
+    font-size: 30px;
+  }
+  .directors-intro {
+    font-size: 14px;
+  }
+  /* Director Profiles */
+  .director-profile {
+    gap: 24px;
+  }
+  .director-profile-first {
+    margin-bottom: 55px;
+  }
+  .director-image {
+    aspect-ratio: 0.95 / 1;
+    border-radius: 10px;
+  }
+  .director-information h2 {
+    font-size: 26px;
+  }
+  .director-role {
+    margin-bottom: 15px;
+  }
+  .director-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+/* 
+   SMALL MOBILE DEVICES (400px) */
+
+
+@media (max-width: 400px) {
+  .leadership-hero {
+    min-height: 400px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .leadership-hero-heading {
+    font-size: 33px;
+  }
+  .leadership-hero-description {
+    font-size: 15px;
+  }
+  .directors-section {
+    padding: 45px 18px;
+  }
+  .directors-heading h1 {
+    font-size: 27px;
+  }
+  .director-information h2 {
+    font-size: 24px;
+  }
+}
