@@ -37,7 +37,7 @@ body {
 .faq-section {
   display: flex;
   align-items: flex-start;
-  gap: 250px;
+  gap: 50px;
 }
 
 .faq-section-left-container,
@@ -45,6 +45,7 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  width: 50%;
 }
 
 .faq-section-left-container {
@@ -53,7 +54,6 @@ body {
   position: sticky;
   top: 90px;
   align-self: flex-start;
-  width: 50%;
 }
 
 .faq-section-label {
@@ -62,9 +62,11 @@ body {
 }
 
 .faq-section-heading {
-  font-size: 35px;
+  font-size: 32px;
   color: var(--ink);
   font-weight: var(--section-label-font-weight);
+  width: 100%;
+  max-width: 500px;
 }
 
 .faq-section-link,
