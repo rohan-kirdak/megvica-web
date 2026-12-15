@@ -348,12 +348,12 @@ a:focus-visible {
 /* PRANITA - HERO & PRACTICAL PERSPECTIVE SECTIONS */
 .hero-section {
   position: relative;
-  min-height: 655px;
+  min-height: 670px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 40px 60px;
-  background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72)), url("https://www.shutterstock.com/image-photo/sharing-new-ideas-group-young-260nw-1503919103.jpg");
+  padding: 72px 4%;
+  background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72)), url("https://img.magnific.com/free-photo/business-meeting-office_1268-21523.jpg?semt=ais_hybrid&w=740&q=80");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -361,6 +361,7 @@ a:focus-visible {
 .hero-content {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1150px;
 }
 .hero-subtitle {
@@ -368,21 +369,21 @@ a:focus-visible {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 20px;
+  margin: 0 0 24px;
 }
 .hero-content h1 {
   color: var(--color-text-white);
   font-size: 64px;
   font-weight: 700;
   line-height: 1.15;
-  margin-bottom: 26px;
-  max-width: 850px;
+  margin: 0 0 26px;
+  max-width: 1050px;
 }
 .hero-description {
   color: var(--color-text-light);
   font-size: 24px;
   line-height: 1.55;
-  max-width: 750px;
+  max-width: 850px;
   margin-bottom: 36px;
 }
 .herocta-button {

@@ -4,7 +4,7 @@
   min-height: 570px;
   display: flex;
   align-items: center;
-  margin-top: var(--header-height);
+  /*margin-top: var(--header-height);*/
 
   background-image:
     linear-gradient(
