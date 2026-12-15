@@ -1,0 +1,426 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+.body{
+    font-style:'Roboto, sans-serif';
+}
+/* Industry Directory Section */
+.industry-directory {
+    padding: 80px 60px;
+    background-color: #ffffff;
+}
+.section-label {
+    display: block;
+    color: #0066cc;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.industry-title {
+    color: #0f1c2e;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+.industry-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+.industry-subtitle {
+    color: #526071;
+    font-size: 15px;
+    white-space: nowrap;
+    line-height: 1.5;
+    margin: 0 0 8px 0;
+    
+}
+
+/* Hover & Active States (Blue) */
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #0066cc;
+    color: #ffffff;
+    border-color: #0066cc;
+}
+/* 3-Column Responsive Grid */
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0px 32px; 
+    margin-top: 48px;
+}
+/* Individual Card */
+.industry-card {
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    border-top: 1px solid #e2e8f0;    /* Top line above the image */
+    border-bottom: 1px solid #e2e8f0; /* Bottom line below "Explore service" */
+    padding: 28px 0;
+}
+.industry-card:nth-child(n + 4) {
+    border-top: none;
+}
+.card-image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #f1f5f9;
+    border-radius: 20px;
+}
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+/* Subtle image zoom when hovering card */
+.industry-card:hover .card-image-wrapper img {
+    transform: scale(1.03);
+}
+/* Card Typography */
+.card-category {
+    display: block;
+    color: #0066cc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.card-name {
+    color: #0f1c2e;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 10px 0;
+}
+.card-description {
+    color: #526071;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 22px 0;
+}
+/* Explore Industry Link & Hover Animation */
+.explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    color: #0066cc;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+    margin-top: auto;
+}
+/* Animated Underline */
+.explore-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #0066cc;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+.explore-link:hover::after {
+    transform: scaleX(1);
+}
+/* Arrow Pop-up Animation */
+.arrow-icon {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.explore-link:hover .arrow-icon {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+   769px - 1024px
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .industry-directory {
+        padding: 68px 40px;
+    }
+
+    .industry-title {
+        font-size: 40px;
+    }
+
+    .industry-header {
+        gap: 20px;
+    }
+
+    .industry-subtitle {
+        white-space: normal;
+        max-width: 350px;
+    }
+
+    .industry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 42px 26px;
+        margin-top: 40px;
+    }
+
+    .card-image-wrapper {
+        height: 210px;
+        margin-bottom: 17px;
+    }
+
+    .card-name {
+        font-size: 22px;
+    }
+
+    .card-description {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+}
+
+
+/* =========================================
+   TABLET
+   601px - 768px
+========================================= */
+
+@media (max-width: 768px) {
+
+    .industry-directory {
+        padding: 58px 28px;
+    }
+
+    .industry-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .section-label {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .industry-title {
+        font-size: clamp(32px, 5.5vw, 40px);
+        line-height: 1.15;
+    }
+
+    .industry-subtitle {
+        max-width: 100%;
+        white-space: normal;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .industry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 38px 22px;
+        margin-top: 36px;
+    }
+
+    .card-image-wrapper {
+        height: 190px;
+        margin-bottom: 15px;
+    }
+
+    .card-category {
+        font-size: 10px;
+    }
+
+    .card-name {
+        font-size: 20px;
+    }
+
+    .card-description {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+    }
+
+    .explore-link {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   376px - 600px
+========================================= */
+
+@media (max-width: 600px) {
+
+    .industry-directory {
+        padding: 46px 20px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+    }
+
+    .industry-title {
+        font-size: clamp(29px, 7.5vw, 36px);
+        line-height: 1.15;
+    }
+
+    .industry-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .industry-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+        margin-top: 30px;
+    }
+
+    .industry-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .card-image-wrapper {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 15px;
+    }
+
+    .card-category {
+        font-size: 10px;
+        margin-bottom: 7px;
+    }
+
+    .card-name {
+        font-size: 21px;
+        margin-bottom: 9px;
+    }
+
+    .card-description {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-bottom: 16px;
+    }
+
+    .explore-link {
+        font-size: 13px;
+    }
+
+    .arrow-icon {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+   375px and below
+========================================= */
+
+@media (max-width: 375px) {
+
+    .industry-directory {
+        padding: 38px 16px;
+    }
+
+    .industry-title {
+        font-size: 28px;
+    }
+
+    .industry-subtitle {
+        font-size: 13px;
+    }
+
+    .industry-grid {
+        gap: 30px;
+    }
+
+    .card-name {
+        font-size: 20px;
+    }
+
+    .card-description {
+        font-size: 13px;
+    }
+
+    .card-image-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+
+/* =========================================
+   LARGE SCREENS / TV
+   1600px and above
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .industry-directory {
+        padding: 95px 90px;
+    }
+
+    .section-label {
+        font-size: 15px;
+    }
+
+    .industry-title {
+        font-size: 56px;
+    }
+
+    .industry-subtitle {
+        font-size: 17px;
+    }
+
+    .industry-grid {
+        gap: 65px 38px;
+        margin-top: 58px;
+    }
+
+    .card-image-wrapper {
+        height: 280px;
+        margin-bottom: 22px;
+    }
+
+    .card-category {
+        font-size: 13px;
+    }
+
+    .card-name {
+        font-size: 28px;
+    }
+
+    .card-description {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .explore-link {
+        font-size: 16px;
+    }
+
+    .arrow-icon {
+        font-size: 18px;
+    }
+}
