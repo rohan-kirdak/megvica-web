@@ -1,8 +1,7 @@
 /* HEADER */
 .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
     z-index: 1000;
     width: 100%;
     background: var(--color-bg-primary);
@@ -78,7 +77,7 @@
   align-items: center;
   min-height: 82px;
 }
-.nav-trigger::after {
+.nav-link::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -88,6 +87,7 @@
   background: var(--color-brand-secondary);
   transition: width 180ms ease;
 }
+.nav-link:hover::after, .nav-link:focus-visible::after,
 .nav-item:hover > .nav-trigger::after,
 .nav-item.is-open > .nav-trigger::after {
   width: 100%;
@@ -188,10 +188,32 @@
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
+  position: relative;
+  width: fit-content;
+}
+.overview-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: calc(100% - 32px);
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
 }
 .overview-link span {
   font-size: 25px;
   line-height: 0.8;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.overview-link:hover::before {
+    transform: scaleX(1);
+}
+.overview-link:hover span {
+    transform: translate(4px, -4px);
 }
 .mega-column {
   min-width: 0;

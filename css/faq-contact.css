@@ -225,10 +225,18 @@ body {
 }
 
 .connect-with-us-cta:hover {
+  background-color: var(--ice-blue);
   transform: translate(3px, -3px);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.connect-with-us-cta span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.connect-with-us-cta:hover span {
+    transform: translate(4px, -4px);
 }
 
 /* Tablet Responsive*/
