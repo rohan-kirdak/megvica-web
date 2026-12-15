@@ -1,0 +1,302 @@
+/* Industry Directory Section */
+.industry-directory {
+    padding: 80px 60px;
+    background-color: #ffffff;
+}
+.section-label {
+    display: block;
+    color: #0066cc;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.industry-title {
+    color: #0f1c2e;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+.industry-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+.industry-subtitle {
+    color: #526071;
+    font-size: 15px;
+    white-space: nowrap;
+    line-height: 1.5;
+    margin: 0 0 8px 0;
+}
+/* Secondary Filter Buttons */
+.sector-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+}
+.filter-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e293b;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px; /* Creates the pill shape */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+/* Hover & Active States (Blue) */
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #0066cc;
+    color: #ffffff;
+    border-color: #0066cc;
+}
+/* 3-Column Responsive Grid */
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 32px; /* 56px vertical row spacing, 32px horizontal column spacing */
+    margin-top: 48px;
+}
+/* Individual Card */
+.industry-card {
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+}
+.card-image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #f1f5f9;
+}
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+/* Subtle image zoom when hovering card */
+.industry-card:hover .card-image-wrapper img {
+    transform: scale(1.03);
+}
+/* Card Typography */
+.card-category {
+    display: block;
+    color: #0066cc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.card-name {
+    color: #0f1c2e;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 10px 0;
+}
+.card-description {
+    color: #526071;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 22px 0;
+}
+/* Explore Industry Link & Hover Animation */
+.explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    color: #0066cc;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+    margin-top: auto;
+}
+/* Animated Underline */
+.explore-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #0066cc;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+.explore-link:hover::after {
+    transform: scaleX(1);
+}
+/* Arrow Pop-up Animation */
+.arrow-icon {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.explore-link:hover .arrow-icon {
+    transform: translate(3px, -3px);
+}
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 640px) {
+    .industry-directory {
+        padding: 48px 24px;
+    }
+    .industry-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Hide non-matching cards */
+.industry-card.hidden {
+    display: none;
+}
+/* Smooth fade-in animation when filtering */
+.industry-card:not(.hidden) {
+    animation: fadeInCard 0.3s ease forwards;
+}
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Laptops and smaller desktop screens */
+@media (max-width: 1200px) {
+    .industry-directory,
+    .faq-parent-container,
+    .cnt-us-parent-container {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .industry-grid {
+        gap: 44px 24px;
+    }
+}
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+    .industry-directory,
+    .faq-parent-container,
+    .cnt-us-parent-container {
+        padding: 52px 28px;
+    }
+    .industry-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .industry-subtitle {
+        white-space: normal;
+        margin-bottom: 0;
+    }
+    .industry-title {
+        font-size: clamp(34px, 4.5vw, 42px);
+    }
+    .industry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 24px;
+    }
+    .card-image-wrapper {
+        height: 200px;
+    }
+}
+/* Mobile screens */
+@media (max-width: 600px) {
+    .industry-directory,
+    .faq-parent-container,
+    .cnt-us-parent-container {
+        padding: 42px 20px;
+    }
+    .section-label {
+        font-size: 12px;
+    }
+    .industry-title {
+        font-size: clamp(28px, 7vw, 34px);
+        line-height: 1.15;
+    }
+    .industry-header {
+        gap: 10px;
+    }
+    .industry-subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .sector-filters {
+        margin-top: 24px;
+        gap: 8px;
+    }
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+    .industry-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 30px;
+    }
+    .industry-card {
+        min-width: 0;
+        width: 100%;
+    }
+    .card-image-wrapper {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 16px;
+    }
+    .card-name {
+        font-size: 22px;
+    }
+    .card-description {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+}
+/* Very small mobile screens */
+@media (max-width: 380px) {
+
+
+    .industry-directory
+    {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .card-name {
+        font-size: 20px;
+    }
+
+    .accordion {
+        font-size: 14px;
+    }
+}
