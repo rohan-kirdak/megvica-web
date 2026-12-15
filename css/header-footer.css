@@ -78,7 +78,7 @@
   align-items: center;
   min-height: 82px;
 }
-.nav-trigger::after {
+.nav-link::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -88,6 +88,7 @@
   background: var(--color-brand-secondary);
   transition: width 180ms ease;
 }
+.nav-link:hover::after, .nav-link:focus-visible::after,
 .nav-item:hover > .nav-trigger::after,
 .nav-item.is-open > .nav-trigger::after {
   width: 100%;
