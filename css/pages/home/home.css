@@ -97,7 +97,7 @@ a:focus-visible {
 }
 .home-services-container {
   width: 100%;
-  display: grid;
+  display:grid;
   grid-template-columns: 45% 55%;
   background: var(--color-footer-bg);
   border-radius: 10px;
@@ -381,7 +381,7 @@ a:focus-visible {
 }
 .hero-description {
   color: var(--color-text-light);
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1.55;
   max-width: 850px;
   margin-bottom: 36px;
@@ -440,10 +440,11 @@ a:focus-visible {
   max-width: 770px;
 }
 .prac-subtitle {
-  color: var(--color-brand-secondary);
-  font-size: 16px;
+  display: block;
+  color: var(--color-brand-accent);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   margin-bottom: 25px;
 }
 .prac-heading h2 {m
@@ -667,7 +668,7 @@ a:focus-visible {
   max-width: 380px;
   margin: 0;
   color: var(--color-text-light);
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.6;
 }
 .process-stage-navigation {
@@ -777,7 +778,7 @@ a:focus-visible {
 }
 .partners-section-intro {
   position: relative;
-  max-width: 320px;
+  max-width: 450px;
 }
 .partners-section-label {
   margin: 0 0 16px;
@@ -797,7 +798,7 @@ a:focus-visible {
 .partners-section-description {
   margin: 0 0 32px;
   color: var(--color-text-body);
-  font-size: clamp(16px, 1.2vw, 22px);
+  font-size:20px;
   line-height: 1.8;
 }
 .partners-section-note {
@@ -916,7 +917,7 @@ a:focus-visible {
   margin-left: auto;
   margin-bottom: 25px;
   color: var(--color-text-body);
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.7;
 }
 .recommendation-card {
@@ -1152,8 +1153,8 @@ a:focus-visible {
 }
 .Perspectives-eyebrow {
   grid-column: 1 / -1;
-  color: var(--color-brand-secondary);
-  font-size: 14px;
+  color: var(--color-brand-accent);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   margin-bottom: 24px;
@@ -1173,7 +1174,7 @@ a:focus-visible {
 .Perspectives-intro {
   align-self: end;
   color: var(--color-text-body);
-  font-size: clamp(15px, 1.3vw, 20px);
+  font-size: clamp(20px, 1.3vw, 20px);
   line-height: 1.6;
 }
 .Perspectives-note {
