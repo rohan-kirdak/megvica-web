@@ -1,0 +1,267 @@
+* {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.Practical-perpectives {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: clamp(24px, 6vw, 70px);
+}
+
+.prac-heading {
+    flex: 1 1 50%;
+    min-width: 0;
+    line-height: 1.5;
+}
+
+.prac-subtitle {
+    color: #0878d1;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.prac-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.prac-description {
+    font-size: clamp(18px, 2.2vw, 24px);
+    color: #66778d;
+    line-height: 1.3;
+    margin-top: 20px;
+}
+
+.subtitle {
+    margin-top: 15px;
+}
+
+.prac-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-weight: 700;
+    color: #0878d1;
+}
+
+.prac-link span {
+    display: inline-block;
+    transition: transform .3s;
+}
+
+.prac-link:hover span {
+    transform: translate(4px, -4px);
+}
+
+.prac-image {
+    flex: 0 1 500px;
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.prac-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+}
+
+.prac-image:hover img {
+    transform: scale(1.06);
+}
+
+/* 3rd section: connected perspective ---------- */
+.connectedpers {
+    padding: clamp(24px, 6vw, 70px);
+    background: #eef4fb;
+}
+
+.connectedpers1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.connectedpers1 h1 {
+    font-size: clamp(28px, 4.5vw, 48px);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.lines {
+    display: flex;
+    gap: 4rem;
+    margin: 24px 0;
+}
+
+.line {
+    flex: 1;
+    border: 0;
+    border-top: 2px solid #9db4d0;
+}
+
+.connectedpers3 {
+    display: flex;
+    gap: 4rem;
+}
+
+.perspect {
+    flex: 1;
+    min-width: 0;
+}
+.perspect h3{
+    margin-top: 15px;
+}
+.perspect p{
+    margin-top: 15px;
+}
+.perspect-number{
+    color: #0878d1;
+}
+
+.perspect 
+
+.connectedpers.connectedpers1 h1,
+.connectedpers.connectedpers1 p,
+.connectedpers.perspect h3,
+.connectedpers.perspect p {
+    color: #14233b;
+}
+
+
+@media (max-width: 768px) {
+    .page-hero {
+        min-height: 440px;
+    }
+
+    .page-hero__container {
+        width: calc(100% - 48px);
+    }
+
+    .page-hero__content {
+        padding: 56px 0;
+    }
+
+    .page-hero__content h1 {
+        font-size: clamp(38px, 6vw, 48px);
+    }
+
+    .page-hero__content p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-hero {
+        min-height: 390px;
+        background-position: 58% center;
+    }
+
+    .page-hero__container {
+        width: calc(100% - 40px);
+    }
+
+    .page-hero__content {
+        padding: 48px 0;
+    }
+
+    .page-hero__breadcrumb {
+        gap: 9px;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+    .page-hero__content h1 {
+        margin-bottom: 16px;
+        font-size: clamp(34px, 9vw, 44px);
+    }
+
+    .page-hero__content p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}
+
+
+@media (max-width: 992px) {
+    .Practical-perpectives {
+        gap: 28px;
+    }
+
+    .prac-image {
+        height: 340px;
+    }
+
+    .lines,
+    .connectedpers3 {
+        gap: 2rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+
+    .Practical-perpectives {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .prac-heading {
+        width: 100%;
+        flex: none;
+    }
+
+    .prac-image {
+        flex: none;
+        max-width: 100%;
+        height: 260px;
+    }
+
+
+    .connectedpers1 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .connectedpers1 h1 br {
+        display: none;
+    }
+
+    .lines {
+        display: none;
+    }
+
+    .connectedpers3 {
+        flex-direction: column;
+        gap: 0;
+        margin-top: 24px;
+    }
+
+    .perspect {
+        flex: none;
+        padding: 20px 0;
+        border-top: 2px solid #9db4d0;
+    }
+}
+
+@media (max-width: 480px) {
+    .prac-image {
+        height: 220px;
+    }
+
+    .prac-subtitle {
+        letter-spacing: 1px;
+        font-size: 14px;
+    }
+}

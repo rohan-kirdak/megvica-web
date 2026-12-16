@@ -1,20 +1,20 @@
 /* MEGVICA SHARED DESIGN SYSTEM */
 :root {
   /* BRAND COLORS */
-  --color-brand-primary: #142e53;   /* Navy */
+  --color-brand-primary: #142e53; /* Navy */
   --color-brand-secondary: #0872cf; /* Blue */
-  --color-brand-accent: #0068d9;    /* Accent Blue */
+  --color-brand-accent: #0068d9; /* Accent Blue */
 
   /* TEXT COLORS */
-  --color-text-heading: #14233b;    /* Main headings */
-  --color-text-body: #526479;       /* Paragraphs */
-  --color-text-light: #e2e8f0;      /* Light text */
-  --color-text-white: #ffffff;     /* White text */
+  --color-text-heading: #14233b; /* Main headings */
+  --color-text-body: #526479; /* Paragraphs */
+  --color-text-light: #e2e8f0; /* Light text */
+  --color-text-white: #ffffff; /* White text */
 
   /* BACKGROUND COLORS */
-  --color-bg-primary: #ffffff;      /* Main background */
-  --color-bg-secondary: #f1f5fc;    /* Soft background */
-  --color-bg-dark: #142e53;         /* Dark sections */
+  --color-bg-primary: #ffffff; /* Main background */
+  --color-bg-secondary: #f1f5fc; /* Soft background */
+  --color-bg-dark: #142e53; /* Dark sections */
 
   /* BORDER COLORS */
   --color-border-primary: #dce3ec;
@@ -39,20 +39,20 @@
   --radius-card: 14px;
   --radius-large: 20px;
   /* HEADER & FOOTER COLORS */
---color-footer-bg: #050d24;
---color-brand-cyan: #00b9e8;
+  --color-footer-bg: #050d24;
+  --color-brand-cyan: #00b9e8;
 
---color-dropdown-bg: #fbfcfe;
---color-dropdown-border: #eef2f7;
---color-dropdown-accent-border: #e6ecf5;
+  --color-dropdown-bg: #fbfcfe;
+  --color-dropdown-border: #eef2f7;
+  --color-dropdown-accent-border: #e6ecf5;
 
---color-footer-heading: #a9d9ff;
---color-footer-text: #c5d0e0;
---color-footer-muted: #aebbd0;
+  --color-footer-heading: #a9d9ff;
+  --color-footer-text: #c5d0e0;
+  --color-footer-muted: #aebbd0;
 
---color-focus-ring: rgba(0, 185, 232, 0.4);
---color-header-shadow: rgba(5, 13, 36, 0.14);
---color-footer-border: rgba(217, 223, 234, 0.2);
+  --color-focus-ring: rgba(0, 185, 232, 0.4);
+  --color-header-shadow: rgba(5, 13, 36, 0.14);
+  --color-footer-border: rgba(217, 223, 234, 0.2);
 }
 *,
 *::before,
