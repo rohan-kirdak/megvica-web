@@ -202,9 +202,9 @@ body {
 .connect-with-us-heading {
   color: var(--white);
   font-weight: 700;
-  font-size: 56px;
-  width: 100%;
-  max-width: 100%;
+  font-size: 42px;
+  width: max-content;
+  max-width: none;
 }
 
 .connect-with-us-description {
