@@ -18,16 +18,21 @@ body {
     gap: 0;
     padding: 0px;
     margin: 0;
+    margin-top: 70px;
 }
 /* 1st and 3rd: Image LEFT */
 .tech-services,
 .people-services {
+ 
     flex-direction: row;
 }
 /* 2nd and 4th: Image RIGHT */
 .design-services,
 .digital-service {
     flex-direction: row-reverse;
+}
+.design-services{
+    margin-top: 40px;
 }
 .service-image {
     width: 50%;
