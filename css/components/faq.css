@@ -13,7 +13,7 @@
   --sky-blue: #a9d9ff;
 
   --section-label-font-weight: 500;
-  --section-heading-font-weight: 600;
+  --section-heading-font-weight: 700;
   --section-body-paragrapgh-weight: 400;
 }
 
@@ -58,10 +58,13 @@ body {
 }
 
 .faq-section-label {
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
   color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0 0 24px;
+    
 }
-
 .faq-section-heading {
   font-size: 28px;
   color: var(--ink);
@@ -169,9 +172,6 @@ body {
 
 /* Connect With Us Section */
 .connect-with-us-section {
-  background-image:
-    linear-gradient(rgba(3, 29, 59, 0.65), rgba(3, 29, 59, 0.65)),
-    url("https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -193,7 +193,10 @@ body {
 
 .connect-with-us-label {
   color: var(--sky-blue);
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
+  font-size:12px;
+  letter-spacing: 2px;
+  margin: 0 0 24px;
 }
 
 .connect-with-us-heading {
