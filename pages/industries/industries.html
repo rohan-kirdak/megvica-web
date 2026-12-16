@@ -1,192 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industries</title>
-<!-- CSS -->
-<link rel="stylesheet" href="/css/base/design-system.css">
-<link rel="stylesheet" href="/css/layout/header-footer.css">
-<link rel="stylesheet" href="/css/components/faq.css">
-<link rel="stylesheet" href="/css/components/common-hero-section.css">
-<link rel="stylesheet" href="/css/pages/industries/industries.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industries</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/base/design-system.css">
+  <link rel="stylesheet" href="/css/layout/header-footer.css">
+  <link rel="stylesheet" href="/css/components/faq.css">
+  <link rel="stylesheet" href="/css/components/common-hero-section.css">
+  <link rel="stylesheet" href="/css/pages/industries/industries.css">
 
-<!-- COMMON JAVASCRIPT -->
-<script src="/javascript/layout/header-footer.js" defer></script>
-<script src="/javascript/components/faq.js" defer></script>
+  <!-- COMMON JAVASCRIPT -->
+  <script src="/javascript/layout/header-footer.js" defer></script>
+  <script src="/javascript/components/faq.js" defer></script>
 
-<!-- PAGE JAVASCRIPT -->
-<script src="/javascript/pages/industries.js" defer></script>
+  <!-- PAGE JAVASCRIPT -->
+  <script src="/javascript/pages/industries.js" defer></script>
 </head>
+
 <body>
+
   <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
 
-<header class="site-header">
-  <div class="header-inner">
-
-    <a class="brand" href="/index.html" aria-label="MEGVICA home">
+    <a class="brand" href="index.html" aria-label="MEGVICA home">
       <img src="https://www.megvica.com/logo.png"
-        alt="MEGVICA Globe Ventures Pvt Ltd">
+        alt="MEGVICA Globe Ventures Pvt Ltd" />
     </a>
 
     <button class="menu-toggle" type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="primary-navigation">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
 
-    <nav class="primary-navigation"
-      id="primary-navigation"
-      aria-label="Main navigation">
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
 
-      <a class="nav-link" href="/index.html">Home</a>
+      <a class="nav-link" href="index.html">Home</a>
 
       <!-- COMPANY -->
       <div class="nav-item has-mega-menu">
-
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Company <span class="chevron"></span>
         </button>
 
         <div class="mega-menu company-menu">
-
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Company</h2>
-            <a class="overview-link" href="/pages/company/company.html">
+            <a class="overview-link" href="company.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>COMPANY</h3>
-            <a href="/pages/company/company.html">About</a>
-            <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-            <a href="/pages/company/leadership.html">Leadership</a>
-            <a href="/pages/company/why-partner.html">Why Partner</a>
+            <a href="company.html">About</a>
+            <a href="visionMission.html">Vision &amp; Mission</a>
+            <a href="leadership.html">Leadership</a>
+            <a href="why-partner.html">Why Partner</a>
           </div>
-
         </div>
       </div>
 
       <!-- SERVICES -->
       <div class="nav-item has-mega-menu">
-
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Services <span class="chevron"></span>
         </button>
 
         <div class="mega-menu services-menu">
-
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Services</h2>
-            <a class="overview-link" href="/pages/services/technology-engineering/technology-engineering.html">
-              View services <span>↗</span>
+            <a class="overview-link" href="services.html">
+              View overview <span>↗</span>
             </a>
           </div>
 
-          <!-- TECHNOLOGY & ENGINEERING -->
           <div class="mega-column">
             <h3>TECHNOLOGY &amp; ENGINEERING</h3>
+            <a href="technology-engineering.html">Technology &amp; Engineering</a>
+            <a href="custom-software.html">Custom Software</a>
+            <a href="crp-crm.html">ERP &amp; CRM</a>
+            <a href="web-development.html">Web Development</a>
+            <a href="mobile-apps.html">Mobile Apps</a>
+            <a href="e-commerce.html">E-commerce</a>
+            <a href="automation-integrations.html">Automation &amp; Integrations</a>
 
-            <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
-            <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
-            <a href="/pages/services/technology-engineering/crp-crm.html">ERP &amp; CRM</a>
-            <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
-            <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
-            <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
-            <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+            <div class="mega-subgroup">
+              <h3>EXPLORE</h3>
+              <a href="services.html">All Services</a>
+              <a href="services.html">Solutions</a>
+            </div>
           </div>
 
-          <!-- DESIGN & DIGITAL EXPERIENCE -->
           <div class="mega-column">
             <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-
-            <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
-            <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
-            <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
-            <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
-            <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
-            <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
+            <a href="design-digital-experience.html">Design &amp; Digital Experience</a>
+            <a href="uiux-design.html">UI/UX Design</a>
+            <a href="website-design.html">Website Design</a>
+            <a href="product-design.html">Product Design</a>
+            <a href="design-systems.html">Design Systems</a>
+            <a href="brand-identity-creative.html">Brand Identity &amp; Creative</a>
           </div>
 
-          <!-- PEOPLE & CONSULTING -->
           <div class="mega-column">
             <h3>PEOPLE &amp; CONSULTING</h3>
-
-            <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
-            <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
-            <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
-            <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
+            <a href="people-consulting.html">People &amp; Consulting</a>
+            <a href="hr-consulting.html">HR Consulting</a>
+            <a href="hrms.html">HRMS</a>
+            <a href="employee-workflows.html">Employee Workflows</a>
           </div>
 
-          <!-- DIGITAL GROWTH -->
           <div class="mega-column">
             <h3>DIGITAL GROWTH</h3>
-
-            <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
-            <a href="/pages/services/digital-growth/seo.html">SEO</a>
-            <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
-            <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
-            <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
-            <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
+            <a href="digital-growth.html">Digital Growth</a>
+            <a href="seo.html">SEO</a>
+            <a href="social-content.html">Social &amp; Content</a>
+            <a href="paid-campaigns.html">Paid Campaigns</a>
+            <a href="advertising-creative.html">Advertising Creative</a>
+            <a href="analytics.html">Analytics</a>
           </div>
-
         </div>
       </div>
 
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
-
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Industries <span class="chevron"></span>
         </button>
 
         <div class="mega-menu industries-menu">
-
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Industries</h2>
-            <a class="overview-link" href="/pages/industries/industries.html">
+            <a class="overview-link" href="industries.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>DIRECTORY</h3>
-            <a href="/pages/industries/industries.html">All Industries</a>
-            <a href="/pages/industries/education.html">Education</a>
-            <a href="/pages/industries/finance.html">Finance</a>
-            <a href="/pages/industries/healthcare.html">Healthcare</a>
+            <a href="industries.html">All Industries</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="/pages/industries/hospitality.html">Hospitality</a>
-            <a href="/pages/industries/manufacturing.html">Manufacturing</a>
-            <a href="/pages/industries/professional-services.html">Professional Services</a>
+            <a href="retail-E-commerce.html">Retail &amp; E-commerce</a>
+            <a href="manufacturing.html">Manufacturing</a>
+            <a href="education.html">Education</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="/pages/industries/real-estate.html">Real Estate</a>
-            <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
-            <a href="/pages/industries/startups.html">Startups</a>
+            <a href="healthcare.html">Healthcare</a>
+            <a href="finance.html">Finance</a>
+            <a href="real-estate.html">Real Estate</a>
           </div>
 
+          <div class="mega-column">
+            <h3>FOCUS AREAS</h3>
+            <a href="professional-services.html">Professional Services</a>
+            <a href="hospitality.html">Hospitality</a>
+            <a href="startups.html">Startups</a>
+          </div>
         </div>
       </div>
 
-      <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
+      <a class="nav-link" href="our-work.html">Our Work</a>
 
-      <a class="header-cta" href="/pages/contact/contact-us.html">
+      <a class="header-cta" href="contact-us.html">
         Let's Talk <span>↗</span>
       </a>
 
@@ -194,24 +185,25 @@
   </div>
 </header>
 
-    <!-- Hero Section (banner)-->
-    <section class="hero-section">
-        <div class="hero-content">
-            <nav aria-label="Breadcrumb" class="hero-breadcrumb">
-                <a href="index.html">Home</a>
-                <span aria-hidden="true">/</span>
-                <span class="current-page">Industries</span>
-            </nav>
-            <h1>
-                Different sectors. Different decisions.
-            </h1>
-            <p class="hero-description">
-                Find your context among nine industry focus areas.
-            </p>
-        </div>
-    </section>
 
-    <!--Industry Directory-->
+  <!--HERO SECTION-->
+  <section class="page-hero" style="
+        --hero-image: url(&quot;https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=&quot;);
+      ">
+    <div class="site-container page-hero__container">
+      <div class="page-hero__content">
+        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+          <a href="business.html">Home</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Industries</span>
+        </nav>
+        <h1>Industry-Specific IT Solutions for Different Business Needs.</h1>
+        <p>Find digital solutions shaped around your sector, across nine industry focus areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!--Industry Directory-->
+      <!--Industry Directory-->
     <section class="industry-directory">
         <!-- SECTION HEADING -->
         <div class="industry-header">
@@ -220,11 +212,11 @@
                     INDUSTRY DIRECTORY
                 </span>
                 <h3 class="industry-title">
-                    Explore your Sectors
+                    Explore IT solutions for your industry
                 </h3>
             </div>
             <p class="industry-subtitle">
-                Filter by context, then open a sector-specific view.
+                Filter by category, then open your sector.
             </p>
         </div>
 
@@ -242,12 +234,12 @@
             <!-- 1. RETAIL & E-COMMERCE -->
             <article class="industry-card" data-category="commerce">
                 <div class="card-image-wrapper">
-                    <img src="https://i.pinimg.com/736x/22/0c/39/220c3980e5c74f2bedadb68677c66626.jpg" alt="Retail & E-commerce">
+                    <img src="https://i.pinimg.com/736x/22/0c/39/220c3980e5c74f2bedadb68677c66626.jpg" alt="Clothing on display in a retail store">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">COMMERCE</span>
                     <h4 class="card-name">Retail & E-commerce</h4>
-                    <p class="card-description">Make the path from discovery to order feel connected.</p>
+                    <p class="card-description">E-commerce and retail software solutions that connect product discovery, online shopping and order management for a smoother customer journey.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -258,12 +250,12 @@
             <!-- 2. MANUFACTURING -->
             <article class="industry-card" data-category="operations">
                 <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dbWUwYq2PyheeHfxG_zPmYehArbozv0CEm16uhden0oBxocIqsp1lFX-&s=10" alt="Manufacturing">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dbWUwYq2PyheeHfxG_zPmYehArbozv0CEm16uhden0oBxocIqsp1lFX-&s=10" alt="Team planning manufacturing operations">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">OPERATIONS</span>
                     <h4 class="card-name">Manufacturing</h4>
-                    <p class="card-description">Give planners a clearer view of business operations.</p>
+                    <p class="card-description">Manufacturing software solutions that give planners a clearer view of operations, production planning and daily business decisions.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -274,12 +266,12 @@
             <!-- 3. EDUCATION -->
             <article class="industry-card" data-category="services">
                 <div class="card-image-wrapper">
-                    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:313,cw:5017,ch:3763,q:80,w:2560/Z6AbdsaujR45gbsezMJxRk.jpg" alt="Education">
+                    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:313,cw:5017,ch:3763,q:80,w:2560/Z6AbdsaujR45gbsezMJxRk.jpg" alt="Teacher guiding students on laptops">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Education</h4>
-                    <p class="card-description">Make learning and administration easier to navigate.</p>
+                    <p class="card-description">Education software solutions that simplify digital learning and school administration for students, teachers and staff.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -290,12 +282,12 @@
             <!-- 4. HEALTHCARE -->
             <article class="industry-card" data-category="services">
                 <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7U4EhCYwJEawx7uNsgFVkXuWw5r--EQ21IkIDpaKziZo9_O6Zr-mOJbgv&s=10" alt="Healthcare">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7U4EhCYwJEawx7uNsgFVkXuWw5r--EQ21IkIDpaKziZo9_O6Zr-mOJbgv&s=10" alt="Healthcare service consultation">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Healthcare</h4>
-                    <p class="card-description">Simplify non-clinical service coordination.</p>
+                    <p class="card-description">Healthcare software solutions for non-clinical workflows, helping teams organise enquiries, appointment scheduling and follow-ups.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -306,12 +298,12 @@
             <!-- 5. FINANCE -->
             <article class="industry-card" data-category="professional">
                 <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRGMAQlQz7JS6vzecKn2uStYoOmMytO3SLIDkFWWwph0Bqo_mpZ9qD7p4&s=10" alt="Finance">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRGMAQlQz7JS6vzecKn2uStYoOmMytO3SLIDkFWWwph0Bqo_mpZ9qD7p4&s=10" alt="Finance team reviewing documents">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">PROFESSIONAL</span>
                     <h4 class="card-name">Finance</h4>
-                    <p class="card-description">Make trust-sensitive workflows easier to follow.</p>
+                    <p class="card-description">Finance software solutions that make trust-sensitive workflows clear, so customers and teams can easily follow every step.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -322,12 +314,12 @@
             <!-- 6. REAL ESTATE -->
             <article class="industry-card" data-category="commerce">
                 <div class="card-image-wrapper">
-                    <img src="https://images.squarespace-cdn.com/content/v1/6a3460e0bab66a3e338babe8/1781817572969-AK846FOJYF7J7YEB3HRU/pexels-magda-ehlers-pexels-32686113.jpg" alt="Real Estate">
+                    <img src="https://images.squarespace-cdn.com/content/v1/6a3460e0bab66a3e338babe8/1781817572969-AK846FOJYF7J7YEB3HRU/pexels-magda-ehlers-pexels-32686113.jpg" alt="Modern property interior for real estate">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">COMMERCE</span>
                     <h4 class="card-name">Real Estate</h4>
-                    <p class="card-description">Connect property discovery to a better enquiry journey.</p>
+                    <p class="card-description">Real estate digital solutions that improve online property discovery, listing comparison and lead enquiries.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -338,12 +330,12 @@
             <!-- 7. PROFESSIONAL SERVICES -->
             <article class="industry-card" data-category="professional">
                 <div class="card-image-wrapper">
-                    <img src="https://www.bny.com/content/dam/bnymellon/images/platforms/managed_professional-services-600x400.jpg" alt="Professional Services">
+                    <img src="https://www.bny.com/content/dam/bnymellon/images/platforms/managed_professional-services-600x400.jpg" alt="Professional services team in discussion">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">PROFESSIONAL</span>
                     <h4 class="card-name">Professional Services</h4>
-                    <p class="card-description">Bring clarity to client work across teams.</p>
+                    <p class="card-description">Professional services software that brings client management, team collaboration and project tracking into a clearer workflow.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -354,12 +346,12 @@
             <!-- 8. HOSPITALITY -->
             <article class="industry-card" data-category="services">
                 <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Cv7dKQu21yjERS-jnVeQPbuD-IsoRMaNzOED9c9SFhvTDwIedpU2pqdG&s=10" alt="Hospitality">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Cv7dKQu21yjERS-jnVeQPbuD-IsoRMaNzOED9c9SFhvTDwIedpU2pqdG&s=10" alt="Hotel interior for hospitality">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Hospitality</h4>
-                    <p class="card-description">Connect the guest journey to service delivery.</p>
+                    <p class="card-description">Hospitality software solutions that connect online booking, guest requests and service delivery for a better guest experience.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -370,12 +362,12 @@
             <!-- 9. STARTUPS -->
             <article class="industry-card" data-category="emerging">
                 <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJwPzAS2WkKncFzkNUqUheN7yVuIQ89I7ARAZSp-Fqx5fxx3uYLqs01HF5&s=10" alt="Startups">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJwPzAS2WkKncFzkNUqUheN7yVuIQ89I7ARAZSp-Fqx5fxx3uYLqs01HF5&s=10" alt="Startup team planning a product">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">EMERGING</span>
                     <h4 class="card-name">Startups</h4>
-                    <p class="card-description">Find the useful first version of your product.</p>
+                    <p class="card-description">Software development for startups that helps you build a focused MVP, test your idea and improve your product with user feedback.</p>
                     <a href="#" class="explore-link">
                         <span class="link-text">Explore industry</span>
                         <span class="arrow-icon">↗</span>
@@ -385,117 +377,129 @@
         </div>
     </section>
 
-    <!--faq-->
-    <section class="faq-section">
-            <div class="faq-section-left-container">
-                <p class="faq-section-label">INDUSTRY QUESTIONS</p>
-                <div class="faq-section-heading">
-                    <h2>Bringing your sector’s context.</h2>
-                </div>
-                <p class="faq-section-description">How industry focus shapes the conversation.</p>
-                <a href="index.html" class="faq-section-link"><span class="faq-link-text">Ask us something else</span><span class="faq-link-arrow">&nearr;</span></a>
-            </div>
-            <div class="faq-section-right-container">
-                <button class="accordion">Which industries does MEGVICA focus on?</button>
-                <div class="faq-panel">
-                    <p>Nine focus areas: Retail & E-commerce, Manufacturing, Education, Healthcare, Finance, Real Estate, Professional Services, Hospitality, Startups.</p>
-                </div>
-                <button class="accordion">How does industry context chage the work?</button>
-                <div class="faq-panel">
-                    <p>The starting point is the people, information and decisions involved in your sector, not a platform chosen before seeing the work.</p>
-                </div>
-                <button class="accordion">Are the industry scenarios real time projects?</button>
-                <div class="faq-panel">
-                        <p>No. Each industry page includes an illustrative scenario to show how a clearer journey could look. It is not a client project.</p>
-                    </div>
-                <button class="accordion">Which industries do you focus on?</button>
-                    <div class="faq-panel">
-                        <p>There are nine industry focus areas, from Retail & E-commerce and Manufacturing to Healthcare, Finance and Startups. You can browse them all in the <a class="faq-panel-link" href="">Industries</a> directory.</p>
-                    </div>    
-                <button class="accordion">My sector isn't listed.Can I get in touch?</button>
-                    <div class="faq-panel">
-                        <p>Yes. The directory reflects current focus areas. You can describe your situation through the <a class="faq-panel-link" href="">Contact</a>  page.</p>
-                    </div>
-            </div>
-        
-    </section>
-    <!-- Connect With Us Section -->
-    <section class="connect-with-us-section">
-            <div class="connect-with-us-content">
-                <p class="connect-with-us-label">START A CONVERSATION</p>
-                <h2 class="connect-with-us-heading">Bring your industry’s context.</h2>
-                <p class="connect-with-us-description">Let’s discuss the touchpoints and workflows that matter in your sector.</p>
-                <button class="connect-with-us-cta"><a href="contact-us.html" class="cta-link">Let's Talk</a> <span>&nearr;</span></button>
-            </div>
-    </section>
 
-<footer class="site-footer">
+  <!--faq-->
+  <section class="faq-section">
+    <div class="faq-section-left-container">
+      <p class="faq-section-label">INDUSTRY QUESTIONS</p>
+      <div class="faq-section-heading">
+        <h2>Digital solutions that fit your sector.</h2>
+      </div>
+      <p class="faq-section-description">See how your industry shapes our approach.</p>
+      <a href="index.html" class="faq-section-link"><span class="faq-link-text">Ask us something else</span><span
+          class="faq-link-arrow">&nearr;</span></a>
+    </div>
+    <div class="faq-section-right-container">
+      <button class="accordion">Which industries does MEGVICA focus on?</button>
+      <div class="faq-panel">
+        <p>Nine focus areas: Retail & E-commerce, Manufacturing, Education, Healthcare, Finance, Real Estate,
+          Professional Services, Hospitality and Startups.</p>
+      </div>
+      <button class="accordion">How does industry context change the work?</button>
+      <div class="faq-panel">
+        <p>We start with the people, information and decisions involved in your sector, and understand the work before
+          choosing a platform.</p>
+      </div>
+      <button class="accordion">Are the industry scenarios real client projects?</button>
+      <div class="faq-panel">
+        <p>No. Each industry page includes an illustrative scenario to show how a clearer journey could look. It is not
+          a client project.</p>
+      </div>
+      <button class="accordion">Where can I explore solutions for my industry?</button>
+      <div class="faq-panel">
+        <p>Browse all nine focus areas in the <a class="faq-panel-link" href="">Industries</a> directory and open the
+          one closest to your business.</p>
+      </div>
+      <button class="accordion">My sector isn't listed. Can I still get in touch?</button>
+      <div class="faq-panel">
+        <p>Yes. The directory shows our current focus areas. Describe your situation through the <a
+            class="faq-panel-link" href="">Contact</a> page.</p>
+      </div>
+    </div>
 
-  <div class="footer-main">
+  </section>
+  <!-- Connect With Us Section -->
+  <section class="connect-with-us-section">
+    <div class="connect-with-us-content">
+      <p class="connect-with-us-label">START A CONVERSATION</p>
+      <h2 class="connect-with-us-heading">Let’s build around your industry’s needs.</h2>
+      <p class="connect-with-us-description">Talk to our team about the customer touchpoints and workflows that
+        matter in your sector.</p>
+      <button class="connect-with-us-cta"><a href="contact-us.html" class="cta-link">Let's Talk</a>
+        <span>&nearr;</span></button>
+    </div>
+  </section>
+
+     <footer class="site-footer">
+
+    <div class="footer-main">
 
     <div class="footer-brand">
       <a href="/index.html">
-        <img src="/images/FooterLogo.png"
+        <img src../../images/FooterLogo.png"
           alt="MEGVICA Globe Ventures Pvt Ltd">
+
       </a>
     </div>
 
     <!-- COMPANY -->
     <div class="footer-column">
       <h2>COMPANY</h2>
-      <a href="/pages/company/company.html">About</a>
-      <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-      <a href="/pages/company/leadership.html">Leadership</a>
-      <a href="/pages/company/why-partner.html">Why Partner</a>
-      <a href="/pages/work/our-work.html">Our Work</a>
+      <a href="company.html">About</a>
+      <a href="visionMission.html">Vision &amp; Mission</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="why-partner.html">Why Partner</a>
+      <a href="our-work.html">Our Work</a>
     </div>
 
     <!-- SERVICES -->
     <div class="footer-column">
       <h2>SERVICES</h2>
-      <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
-      <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
-      <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
-      <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+      <a href="services.html">All Services</a>
+      <a href="technology-engineering.html">Engineering</a>
+      <a href="design-digital-experience.html">Design &amp; Experience</a>
+      <a href="people-consulting.html">People &amp; Consulting</a>
+      <a href="digital-growth.html">Digital Growth</a>
+      <a href="services.html">Solutions</a>
     </div>
 
     <!-- EXPLORE -->
     <div class="footer-column">
       <h2>EXPLORE</h2>
-      <a href="/pages/industries/industries.html">Industries</a>
-      <a href="/pages/work/our-work.html">Our Work</a>
-      <a href="/pages/contact/contact-us.html">Contact Us</a>
+      <a href="industries.html">Industries</a>
+      <a href="our-work.html">Insights</a>
+      <a href="contact-us.html">Contact</a>
     </div>
 
-    <!-- CONTACT -->
-    <div class="footer-column footer-contact">
-      <h2>CONTACT</h2>
+      <!-- CONTACT -->
+      <div class="footer-column footer-contact">
+        <h2>CONTACT</h2>
 
-      <a href="tel:+917249237880">
-        +91 724 923 7880
-      </a>
+        <a href="tel:+917249237880">
+          +91 724 923 7880
+        </a>
 
-      <a href="mailto:info@megvica.com">
-        info@megvica.com
-      </a>
+        <a href="mailto:info@megvica.com">
+          info@megvica.com
+        </a>
 
       <p>
-        Gera's Imperium Gateway, A Wing, 2nd Floor,
-        Office No. 229, Next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A wing 2nd Floor,
+        Office No -229, next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034
+        Maharashtra, India - 411034.
       </p>
     </div>
 
-  </div>
+    </div>
 
   <div class="footer-bottom">
-    <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
+    <p>© 2026 MEGVICA Global Ventures Pvt Ltd.</p>
     <p>Ideas Today. Impact Tomorrow.</p>
   </div>
 
 </footer>
 
-
 </body>
+
 </html>

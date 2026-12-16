@@ -29,7 +29,7 @@ body {
 }
 
 .vision-section-heading {
-  max-width: 5em;
+  max-width: 9em;
   color: var(--color-text-heading);
   font-size: clamp(34px, 4.6vw, 80px);;
   font-weight: 700;
@@ -39,6 +39,13 @@ body {
 .vision-description {
   color: var(--color-text-body);
   font-size: 20px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.vision-description-hr {
+  color: var(--color-text-body);
+  font-size: 16px;
   line-height: 1.8;
   margin-top: 20px;
 }
@@ -207,6 +214,104 @@ body {
     font-weight: 700;
     letter-spacing: -2.5px;
     margin: 0;
+}
+
+.mission-section-hr-consulting {
+    width: 100%;
+    height : 40%;
+    background-color: #e3f6fa;
+    color: var(--color-text-white);
+    padding: 70px 70px;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+
+.mission-section-hr-consulting {
+  width: 100%;
+  height: 40%;
+  background-color: #e3f6fa;
+  color: var(--color-text-white);
+  padding: 70px 70px;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+.description-small-text {
+    font-size: 14px;
+    color: var(--color-text-body);
+    display: block;
+    margin-top: 10px;
+}
+
+/* Tablets & Small Laptops */
+@media (max-width: 992px) {
+  .mission-section-hr-consulting {
+    padding: 56px 40px;
+  }
+}
+
+/* Mobile & Portrait Tablets */
+@media (max-width: 768px) {
+  .mission-section-hr-consulting {
+    padding: 44px 24px;
+    height: auto;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .mission-section-hr-consulting {
+    padding: 32px 18px;
+  }
+}
+
+
+
+.mission-heading-hr-consulting h2 {
+    color: #000103;
+    font-size: clamp(38px, 4.1vw, 70px);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.mission-card-hr-consulting h3 {
+    color: #000103;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 15px;
+}
+
+.mission-card-hr-consulting p {
+    color: var(--color-text-body);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.mission-description-hr-consulting p {
+    color: var(--color-text-body);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.card-number-hr-consulting {
+    display: block;
+    color: var(--color-brand-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.mission-card-hr-consulting {
+    border-top: 2px solid #b5c1d1;
+    padding-top: 25px;
+}
+
+.what-you-get-bold {
+    font-weight: 700;
 }
 
 .mission-description {
