@@ -5,11 +5,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="./css/Internal.css">
-  <link rel="stylesheet" href="./css/design-system.css">
-  <link rel="stylesheet" href="./css/header-footer.css">
-  <link rel="stylesheet" href="./css/common-hero-section.css">
-  <link rel="stylesheet" href="./css/faq-contact.css">
+ <!-- BASE -->
+<link rel="stylesheet" href="/css/base/design-system.css">
+
+<!-- LAYOUT -->
+<link rel="stylesheet" href="/css/layout/header-footer.css">
+
+<!-- COMPONENTS -->
+<link rel="stylesheet" href="/css/components/common-hero-section.css">
+<link rel="stylesheet" href="/css/components/faq.css">
+
+<!-- PAGE SPECIFIC -->
+<link rel="stylesheet" href="/css/pages/services/service-detail.css">
+
+<!-- COMMON JAVASCRIPT -->
+<script src="/javascript/layout/header-footer.js" defer></script>
+<script src="/javascript/components/faq.js" defer></script>
 </head>
 
 <body>
@@ -254,15 +265,21 @@
     
   </section>
    <!--Conversation with us Section-->
-    <section class="connect-us-section">
-        <div class="cnt-us-parent-container">
-            <div class="cnt-us-content">
-                <p class="cnt-us-title">START A CONVERSATION</p>
-                <p class="cnt-us-heading">Bring your industry’s context.</p>
-                <p class="cnt-us-desc">Let’s discuss the touchpoints and workflows that matter in your sector.</p>
-                <button class="cnt-us-cta">Let's Talk <span>&nearr;</span></button>
-            </div>
-        </div>
+    <section class="connect-with-us-section">
+      <div class="connect-with-us-content">
+        <p class="connect-with-us-label">START A CONVERSATION</p>
+
+        <h2 class="connect-with-us-heading">Let's build what's next.</h2>
+
+        <p class="connect-with-us-description">
+          Bring the complicated part. We’ll begin with the context behind it.
+        </p>
+
+        <button class="connect-with-us-cta">
+          <a href="contact-us.html" class="cta-link">Let's Talk</a>
+          <span>&nearr;</span>
+        </button>
+      </div>
     </section>
 
   <footer class="site-footer">
