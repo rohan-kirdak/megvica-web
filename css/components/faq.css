@@ -13,7 +13,7 @@
   --sky-blue: #a9d9ff;
 
   --section-label-font-weight: 500;
-  --section-heading-font-weight: 600;
+  --section-heading-font-weight: 700;
   --section-body-paragrapgh-weight: 400;
 }
 
@@ -58,10 +58,13 @@ body {
 }
 
 .faq-section-label {
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
   color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0 0 24px;
+    
 }
-
 .faq-section-heading {
   font-size: 28px;
   color: var(--ink);
@@ -181,7 +184,7 @@ body {
 
 .connect-with-us-content {
   min-width: 0;
-  width: 40%;
+  width: min(700px, 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -193,7 +196,10 @@ body {
 
 .connect-with-us-label {
   color: var(--sky-blue);
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
+  font-size:12px;
+  letter-spacing: 2px;
+  margin: 0 0 24px;
 }
 
 .connect-with-us-heading {
