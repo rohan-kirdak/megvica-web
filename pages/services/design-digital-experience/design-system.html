@@ -5,171 +5,209 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="./css/Internal.css">
-  <link rel="stylesheet" href="./css/design-system.css">
-  <link rel="stylesheet" href="./css/header-footer.css">
-  <link rel="stylesheet" href="./css/common-hero-section.css">
-  <link rel="stylesheet" href="./css/faq-cnt-us.css">
-</head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
+    <!-- CSS -->
+
+    <!-- LAYOUT -->
+    <link rel="stylesheet" href="/css/layout/header-footer.css" />
+
+    <!-- COMPONENTS -->
+    <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/faq.css" />
+
+    <!-- PAGE SPECIFIC -->
+    <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
+
+    <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
+
+
+    <!-- BASE -->
+    <link rel="stylesheet" href="/css/base/design-system.css" />
+    <link rel="stylesheet" href="/css/pages/home/home.css" />
+    <!-- LAYOUT -->
+    <script src="/javascript/layout/header-footer.js" defer></script>
+
+    <!-- COMPONENTS -->
+    <script src="/javascript/components/faq.js" defer></script>
+
+    <!-- PAGE SPECIFIC -->
+    <script src="/javascript/pages/home.js" defer></script>
+  </head>
 <body>
-  <header class="site-header">
+    <!--header-->
+
+    <header class="site-header">
   <div class="header-inner">
 
-    <a class="brand" href="index.html" aria-label="MEGVICA home">
+    <a class="brand" href="/index.html" aria-label="MEGVICA home">
       <img src="https://www.megvica.com/logo.png"
-        alt="MEGVICA Globe Ventures Pvt Ltd" />
+        alt="MEGVICA Globe Ventures Pvt Ltd">
     </a>
 
     <button class="menu-toggle" type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="primary-navigation">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
     <nav class="primary-navigation"
       id="primary-navigation"
       aria-label="Main navigation">
 
-      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="/index.html">Home</a>
 
       <!-- COMPANY -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Company <span class="chevron"></span>
         </button>
 
         <div class="mega-menu company-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Company</h2>
-            <a class="overview-link" href="company.html">
+            <a class="overview-link" href="/pages/company/company.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>COMPANY</h3>
-            <a href="company.html">About</a>
-            <a href="visionMission.html">Vision &amp; Mission</a>
-            <a href="leadership.html">Leadership</a>
-            <a href="why-partner.html">Why Partner</a>
+            <a href="/pages/company/company.html">About</a>
+            <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+            <a href="/pages/company/leadership.html">Leadership</a>
+            <a href="/pages/company/why-partner.html">Why Partner</a>
           </div>
+
         </div>
       </div>
 
       <!-- SERVICES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Services <span class="chevron"></span>
         </button>
 
         <div class="mega-menu services-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Services</h2>
-            <a class="overview-link" href="services.html">
-              View overview <span>↗</span>
+            <a class="overview-link" href="/pages/services/technology-engineering/technology-engineering.html">
+              View services <span>↗</span>
             </a>
           </div>
 
+          <!-- TECHNOLOGY & ENGINEERING -->
           <div class="mega-column">
             <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-            <a href="technology-engineering.html">Technology &amp; Engineering</a>
-            <a href="custom-software.html">Custom Software</a>
-            <a href="crp-crm.html">ERP &amp; CRM</a>
-            <a href="web-development.html">Web Development</a>
-            <a href="mobile-apps.html">Mobile Apps</a>
-            <a href="e-commerce.html">E-commerce</a>
-            <a href="automation-integrations.html">Automation &amp; Integrations</a>
 
-            <div class="mega-subgroup">
-              <h3>EXPLORE</h3>
-              <a href="services.html">All Services</a>
-              <a href="services.html">Solutions</a>
-            </div>
+            <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+            <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
+            <a href="/pages/services/technology-engineering/crp-crm.html">ERP &amp; CRM</a>
+            <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
+            <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
+            <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+            <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
           </div>
 
+          <!-- DESIGN & DIGITAL EXPERIENCE -->
           <div class="mega-column">
             <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-            <a href="design-digital-experience.html">Design &amp; Digital Experience</a>
-            <a href="uiux-design.html">UI/UX Design</a>
-            <a href="website-design.html">Website Design</a>
-            <a href="product-design.html">Product Design</a>
-            <a href="design-systems.html">Design Systems</a>
-            <a href="brand-identity-creative.html">Brand Identity &amp; Creative</a>
+
+            <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+            <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
+            <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
+            <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
+            <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
+            <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
           </div>
 
+          <!-- PEOPLE & CONSULTING -->
           <div class="mega-column">
             <h3>PEOPLE &amp; CONSULTING</h3>
-            <a href="people-consulting.html">People &amp; Consulting</a>
-            <a href="hr-consulting.html">HR Consulting</a>
-            <a href="hrms.html">HRMS</a>
-            <a href="employee-workflows.html">Employee Workflows</a>
+
+            <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+            <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+            <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+            <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
           </div>
 
+          <!-- DIGITAL GROWTH -->
           <div class="mega-column">
             <h3>DIGITAL GROWTH</h3>
-            <a href="digital-growth.html">Digital Growth</a>
-            <a href="seo.html">SEO</a>
-            <a href="social-content.html">Social &amp; Content</a>
-            <a href="paid-campaigns.html">Paid Campaigns</a>
-            <a href="advertising-creative.html">Advertising Creative</a>
-            <a href="analytics.html">Analytics</a>
+
+            <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+            <a href="/pages/services/digital-growth/seo.html">SEO</a>
+            <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
+            <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
+            <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
+            <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
           </div>
+
         </div>
       </div>
 
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Industries <span class="chevron"></span>
         </button>
 
         <div class="mega-menu industries-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Industries</h2>
-            <a class="overview-link" href="industries.html">
+            <a class="overview-link" href="/pages/industries/industries.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>DIRECTORY</h3>
-            <a href="industries.html">All Industries</a>
+            <a href="/pages/industries/industries.html">All Industries</a>
+            <a href="/pages/industries/education.html">Education</a>
+            <a href="/pages/industries/finance.html">Finance</a>
+            <a href="/pages/industries/healthcare.html">Healthcare</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="retail-E-commerce.html">Retail &amp; E-commerce</a>
-            <a href="manufacturing.html">Manufacturing</a>
-            <a href="education.html">Education</a>
+            <a href="/pages/industries/hospitality.html">Hospitality</a>
+            <a href="/pages/industries/manufacturing.html">Manufacturing</a>
+            <a href="/pages/industries/professional-services.html">Professional Services</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="healthcare.html">Healthcare</a>
-            <a href="finance.html">Finance</a>
-            <a href="real-estate.html">Real Estate</a>
+            <a href="/pages/industries/real-estate.html">Real Estate</a>
+            <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
+            <a href="/pages/industries/startups.html">Startups</a>
           </div>
 
-          <div class="mega-column">
-            <h3>FOCUS AREAS</h3>
-            <a href="professional-services.html">Professional Services</a>
-            <a href="hospitality.html">Hospitality</a>
-            <a href="startups.html">Startups</a>
-          </div>
         </div>
       </div>
 
-      <a class="nav-link" href="our-work.html">Our Work</a>
+      <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
 
-      <a class="header-cta" href="contact-us.html">
+      <a class="header-cta" href="/pages/contact/contact-us.html">
         Let's Talk <span>↗</span>
       </a>
 
@@ -177,131 +215,126 @@
   </div>
 </header>
   <!-- Hero -->
-  <section class="page-hero" style="--hero-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOFbjp5MEraVnepjyYHWg_APDtShhzvLnjApsye6L6rytHCdkE59oSE6_Q&s=10');">
-    <div class="site-container page-hero__container">
-      <div class="page-hero__content">
-        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">/</span>
-          <a href="index.html">Services</a><span aria-hidden="true">/</span>
-          <a href="index.html">Design & Digital Experience</a><span aria-hidden="true">/</span>
-          <span aria-current="page">Design System</span>
-        </nav>
-        <h1>Design Systems</h1>
-        <p>Create consistency without slowing teams down.</p>
+  <section class="page-hero" style="--hero-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkax5Cjkb9_GMivqp15u5KnNfYsdg8Tl9cK5rzFGgZSQ&s=10');">
+  <div class="site-container page-hero__container">
+    <div class="page-hero__content">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="/pages/services/services.html">Services</a><span aria-hidden="true">/</span>
+        <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design & Digital Experience</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Design Systems</span>
+      </nav>
+      <h1>Design System Services for Consistent Digital Products</h1>
+      <p>Give every digital interface a consistent foundation.</p>
+    </div>
+  </div>
+</section>
+<section class="Practical-perpectives">
+  <div class="prac-heading">
+    <p class="prac-subtitle">CONSISTENCY ACROSS DIGITAL EXPERIENCES</p>
+    <h2>Create Reusable Patterns Your Team Can Rely On</h2>
+    <p class="prac-description">As digital products grow, inconsistent components, spacing and styles make them harder to maintain. A design system gives teams shared foundations and reusable patterns.</p>
+    <p class="subtitle">Consistent interfaces with reusable design elements.</p>
+    <a href="/pages/contact/contact-us.html" class="prac-link">Talk about Design Systems <span>↗</span></a>
+  </div>
+  <div class="prac-image"><img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsxVPcyV2df6h21VfrAaooOr7C7l926d36uI_BebkLz_5Oj4PexVA-F9s&s=10"
+      alt="Design system board showing reusable interface components"></div>
+</section>
+<section class="connectedpers">
+  <p class="prac-subtitle">SCOPE & DELIVERABLES</p>
+  <div class="connectedpers1">
+    <h1>What Design Systems Can Include</h1>
+    <p>Shared design foundations that support consistent experiences.</p>
+  </div>
+  <div class="lines">
+    <hr class="line">
+    <hr class="line">
+    <hr class="line">
+  </div>
+  <div class="connectedpers2">
+    <div class="connectedpers3">
+      <div class="perspect">
+        <P class="perspect-number">01 / DELIVERABLE</P>
+        <h3>Design Foundations</h3>
+        <p>Define shared colours, typography, spacing and styles.</p>
+      </div>
+      <div class="perspect">
+        <P class="perspect-number">02 / DELIVERABLE</P>
+        <h3>Reusable UI Components</h3>
+        <p>Document interface elements and states for consistent use.</p>
+      </div>
+      <div class="perspect">
+        <P class="perspect-number">03 / DELIVERABLE</P>
+        <h3>Usage and Maintenance Guidance</h3>
+        <p>Guide teams in using and updating shared components.</p>
       </div>
     </div>
+  </div>
+</section>
+<section class="Practical-perpectives">
+  <div class="prac-image"><img
+      src="https://img.magnific.com/free-photo/programming-background-with-person-working-with-codes-computer_23-2150010125.jpg?semt=ais_hybrid&w=740&q=80"
+      alt="Design system planning and component development"></div>
+  <div class="prac-heading">
+    <p class="prac-subtitle">THE APPROACH</p>
+    <h2>Build Shared Foundations from Existing Patterns</h2>
+    <p class="prac-description">We review existing interfaces, identify inconsistencies and define useful design foundations and component priorities.</p>
+    <p class="subtitle"><strong>What you get:</strong> Reusable components, clear guidelines and consistent interfaces.</p>
+    <a href="/pages/work/our-work.html" class="prac-link">See a related illustrative case<span>↗</span></a>
+  </div>
+</section>
   </section>
-
-  <section class="Practical-perpectives">
-    <div class="prac-image"><img
-    src="https://static.vecteezy.com/system/resources/thumbnails/072/507/820/small/business-handshake-between-a-human-and-a-futuristic-robotic-hand-symbolizing-global-technology-collaboration-free-photo.jpg"
-    alt="Team collaborating around a whiteboard"></div>
-    <div class="prac-heading">
-      <p class="prac-subtitle">WHY IT MATTERS</p>
-      <h2>Create consistency without slowing teams down.</h2>
-      <p class="prac-description">Define reusable patterns, component rules, and accessible behavior.
+  <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%,rgba(3, 29, 59, 0.20) 100%), url('../../images/services-cta-image.jpg');">
+    <div class="connect-with-us-content">
+      <p class="connect-with-us-label">START A CONVERSATION</p>
+      <h2 class="connect-with-us-heading">Let’s make your digital experience easier to use.</h2>
+      <p class="connect-with-us-description">Tell us what your users need to do and where they face difficulty. Let’s discuss a better UI/UX design experience.
       </p>
-      <p class="subtitle">Illustrative situation: Different product pages feel like one coherent experience.</p>
-      <a href="#" class="prac-link">Talk about Design Systems<span>↗</span></a>
-    </div>
-
-  </section>
-
-  <section class="connectedpers">
-    <p>SCOPE & DELIVERABLES</p>
-    <div class="connectedpers1">
-      <h1>What this work can<br>include.</h1>
-      <p>A practical direction to refine around the realities of your team.</p>
-    </div>
-    <div class="lines">
-      <hr class="line">
-      <hr class="line">
-      <hr class="line">
-    </div>
-    <div class="connectedpers2">
-      <div class="connectedpers3">
-        <div class="perspect">
-          <P class="perspect-number">01 / DELIVERABLE</P>
-          <h3>Component library</h3>
-          <p>Make the current situation visible.p>
-        </div>
-        <div class="perspect">
-          <P class="perspect-number">02 / DELIVERABLE</P>
-          <h3>Usage guidance</h3>
-          <p>Turn the important decisions into something tangible.
-        </div>
-        <div class="perspect">
-          <P class="perspect-number">03 / DELIVERABLE</P>
-          <h3>Interaction states</h3>
-          <p>Give the next phase a clear, usable direction.
-        </div>
-      </div>
+      <button class="connect-with-us-cta">
+          <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
+          <span>&nearr;</span>
+        </button>
     </div>
   </section>
 
-  <section class="Practical-perpectives">
-    <div class="prac-image"><img
-        src="https://ellenkicet.ac.in/wp-content/uploads/2024/11/CSE3.png"
-        alt="Team collaborating around a whiteboard"></div>
-    <div class="prac-heading">
-      <p class="prac-subtitle">THE APPROACH</p>
-      <h2>From context to a working direction.</h2>
-      <p class="prac-description">First, understand the people and current process. Next, test a focused experience or system direction. Then agree on what should be built, measured, or handed over.
-      </p>
-      <p class="subtitle"><strong>What you get:</strong> a clearer scope, reviewable decisions, and deliverables tailored to custom software.</p>
-      <a href="#" class="prac-link">See a related illustrative case<span>↗</span></a>
-    </div>
+   <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="/index.html">
+            <img
+              src="/images/FooterLogo.png"
+              alt="MEGVICA Globe Ventures Pvt Ltd"
+            />
+          </a>
+        </div>
 
-  </section>
-  <!-- Connect With Us Section -->
-    <section class="connect-with-us-section">
-            <div class="connect-with-us-content">
-                <p class="connect-with-us-label">START A CONVERSATION</p>
-                <h2 class="connect-with-us-heading">Let’s make design systems useful..</h2>
-                <p class="connect-with-us-description">Share the context behind the brief and we can explore the right next step.</p>
-                <button class="connect-with-us-cta">Let's Talk <span>&nearr;</span></button>
-            </div>
-    </section>
-
-
-  <footer class="site-footer">
-
-  <div class="footer-main">
-
-    <div class="footer-brand">
-      <a href="index.html">
-        <img src=../../images/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd" />
-      </a>
-    </div>
 
     <!-- COMPANY -->
     <div class="footer-column">
       <h2>COMPANY</h2>
-      <a href="company.html">About</a>
-      <a href="visionMission.html">Vision &amp; Mission</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="why-partner.html">Why Partner</a>
-      <a href="our-work.html">Our Work</a>
+      <a href="/pages/company/company.html">About</a>
+      <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+      <a href="/pages/company/leadership.html">Leadership</a>
+      <a href="/pages/company/why-partner.html">Why Partner</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
     </div>
 
     <!-- SERVICES -->
     <div class="footer-column">
       <h2>SERVICES</h2>
-      <a href="services.html">All Services</a>
-      <a href="technology-engineering.html">Engineering</a>
-      <a href="design-digital-experience.html">Design &amp; Experience</a>
-      <a href="people-consulting.html">People &amp; Consulting</a>
-      <a href="digital-growth.html">Digital Growth</a>
-      <a href="services.html">Solutions</a>
+      <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+      <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+      <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
     </div>
 
     <!-- EXPLORE -->
     <div class="footer-column">
       <h2>EXPLORE</h2>
-      <a href="industries.html">Industries</a>
-      <a href="our-work.html">Insights</a>
-      <a href="contact-us.html">Contact</a>
+      <a href="/pages/industries/industries.html">Industries</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
+      <a href="/pages/contact/contact-us.html">Contact Us</a>
     </div>
 
     <!-- CONTACT -->
@@ -317,10 +350,10 @@
       </a>
 
       <p>
-        Gera's Imperium Gateway, A wing 2nd Floor,
-        Office No -229, next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034
+        Maharashtra 411034, India.
       </p>
     </div>
 
@@ -332,7 +365,6 @@
   </div>
 
 </footer>
-
 </body>
 
 </html>
