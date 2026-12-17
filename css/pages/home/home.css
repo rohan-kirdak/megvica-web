@@ -447,7 +447,7 @@ a:focus-visible {
   letter-spacing: 1.5px;
   margin-bottom: 25px;
 }
-.prac-heading h2 {m
+.prac-heading h2 {
   color: var(--color-text-heading);
   font-size: clamp(34px, 4vw, 54px);
   font-weight: 700;
@@ -1622,29 +1622,6 @@ a:focus-visible {
 }
 .work-row--middle .work-card:nth-child(3) {
   --reveal-delay: 300ms;
-}
-/* LARGE DESKTOP MEDIA QUERY (MIN-WIDTH: 1600PX) */
-@media (min-width: 1600px) {
-  .page-container {
-    max-width: 1800px;
-    padding: 85px 6%;
-  }
-  .business-layout {
-    gap: 85px;
-  }
-  .recommendation-card {
-    height: 450px;
-  }
-  .category-item {
-    min-height: 75px;
-    font-size: 19px;
-  }
-  .industry-card {
-    height: 400px;
-  }
-  .industry-card-content h3 {
-    font-size: 25px;
-  }
 }
 /* SMALL DESKTOP & LANDSCAPE TABLET MEDIA QUERY (MAX-WIDTH: 1199PX) */
 @media (max-width: 1199px) {
