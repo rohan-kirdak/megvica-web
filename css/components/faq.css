@@ -172,9 +172,6 @@ body {
 
 /* Connect With Us Section */
 .connect-with-us-section {
-  background-image:
-    linear-gradient(rgba(3, 29, 59, 0.65), rgba(3, 29, 59, 0.65)),
-    url("https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -205,9 +202,9 @@ body {
 .connect-with-us-heading {
   color: var(--white);
   font-weight: 700;
-  font-size: 56px;
-  width: 100%;
-  max-width: 100%;
+  font-size: 42px;
+  width: max-content;
+  max-width: none;
 }
 
 .connect-with-us-description {
