@@ -24,6 +24,7 @@
     z-index: 1;
     width: 46%;
     max-width: 520px;
+    margin-left: 70px;
 }
 
 .prac-subtitle {
@@ -151,6 +152,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
+    margin-left: 70px;
 }
 .industry-subtitle {
     color: #526071;
@@ -174,6 +176,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 0px 32px; 
     margin-top: 48px;
+    margin-left: 70px;
 }
 /* Individual Card */
 .industry-card {
