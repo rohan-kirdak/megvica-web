@@ -5,16 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <!-- CSS -->
-<link rel="stylesheet" href="/css/base/design-system.css">
-<link rel="stylesheet" href="/css/layout/header-footer.css">
-<link rel="stylesheet" href="/css/components/faq.css">
-<link rel="stylesheet" href="/css/components/common-hero-section.css">
-<link rel="stylesheet" href="/css/pages/company/leadership.css">
-<link rel="stylesheet" href="/css/pages/company/vision-mission.css">
 
-<!-- JavaScript -->
-<script src="/javascript/layout/header-footer.js" defer></script>
-<script src="/javascript/components/faq.js" defer></script>
+    <!-- LAYOUT -->
+    <link rel="stylesheet" href="/css/layout/header-footer.css" />
+
+    <!-- COMPONENTS -->
+    <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/faq.css" />
+
+    <!-- PAGE SPECIFIC -->
+    <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
+
+    <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
+    <link rel="stylesheet" href="/css/pages/company/leadership.css" />
+
+    <!-- BASE -->
+    <link rel="stylesheet" href="/css/base/design-system.css" />
+    <link rel="stylesheet" href="/css/pages/home/home.css" />
+    <!-- LAYOUT -->
+    <script src="/javascript/layout/header-footer.js" defer></script>
+
+    <!-- COMPONENTS -->
+    <script src="/javascript/components/faq.js" defer></script>
+
+    <!-- PAGE SPECIFIC -->
+    <script src="/javascript/pages/home.js" defer></script>
 
   </head>
   <body>
@@ -23,160 +38,169 @@
     <header class="site-header">
   <div class="header-inner">
 
-    <a class="brand" href="index.html" aria-label="MEGVICA home">
+    <a class="brand" href="/index.html" aria-label="MEGVICA home">
       <img src="https://www.megvica.com/logo.png"
-        alt="MEGVICA Globe Ventures Pvt Ltd" />
+        alt="MEGVICA Globe Ventures Pvt Ltd">
     </a>
 
     <button class="menu-toggle" type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="primary-navigation">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
     <nav class="primary-navigation"
       id="primary-navigation"
       aria-label="Main navigation">
 
-      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="/index.html">Home</a>
 
       <!-- COMPANY -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Company <span class="chevron"></span>
         </button>
 
         <div class="mega-menu company-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Company</h2>
-            <a class="overview-link" href="company.html">
+            <a class="overview-link" href="/pages/company/company.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>COMPANY</h3>
-            <a href="company.html">About</a>
-            <a href="visionMission.html">Vision &amp; Mission</a>
-            <a href="leadership.html">Leadership</a>
-            <a href="why-partner.html">Why Partner</a>
+            <a href="/pages/company/company.html">About</a>
+            <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+            <a href="/pages/company/leadership.html">Leadership</a>
+            <a href="/pages/company/why-partner.html">Why Partner</a>
           </div>
+
         </div>
       </div>
 
       <!-- SERVICES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Services <span class="chevron"></span>
         </button>
 
         <div class="mega-menu services-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Services</h2>
-            <a class="overview-link" href="services.html">
-              View overview <span>↗</span>
+            <a class="overview-link" href="/pages/services/technology-engineering/technology-engineering.html">
+              View services <span>↗</span>
             </a>
           </div>
 
+          <!-- TECHNOLOGY & ENGINEERING -->
           <div class="mega-column">
             <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-            <a href="technology-engineering.html">Technology &amp; Engineering</a>
-            <a href="custom-software.html">Custom Software</a>
-            <a href="crp-crm.html">ERP &amp; CRM</a>
-            <a href="web-development.html">Web Development</a>
-            <a href="mobile-apps.html">Mobile Apps</a>
-            <a href="e-commerce.html">E-commerce</a>
-            <a href="automation-integrations.html">Automation &amp; Integrations</a>
 
-            <div class="mega-subgroup">
-              <h3>EXPLORE</h3>
-              <a href="services.html">All Services</a>
-              <a href="services.html">Solutions</a>
-            </div>
+            <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+            <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
+            <a href="/pages/services/technology-engineering/crp-crm.html">ERP &amp; CRM</a>
+            <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
+            <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
+            <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+            <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
           </div>
 
+          <!-- DESIGN & DIGITAL EXPERIENCE -->
           <div class="mega-column">
             <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-            <a href="design-digital-experience.html">Design &amp; Digital Experience</a>
-            <a href="uiux-design.html">UI/UX Design</a>
-            <a href="website-design.html">Website Design</a>
-            <a href="product-design.html">Product Design</a>
-            <a href="design-systems.html">Design Systems</a>
-            <a href="brand-identity-creative.html">Brand Identity &amp; Creative</a>
+
+            <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+            <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
+            <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
+            <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
+            <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
+            <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
           </div>
 
+          <!-- PEOPLE & CONSULTING -->
           <div class="mega-column">
             <h3>PEOPLE &amp; CONSULTING</h3>
-            <a href="people-consulting.html">People &amp; Consulting</a>
-            <a href="hr-consulting.html">HR Consulting</a>
-            <a href="hrms.html">HRMS</a>
-            <a href="employee-workflows.html">Employee Workflows</a>
+
+            <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+            <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+            <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+            <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
           </div>
 
+          <!-- DIGITAL GROWTH -->
           <div class="mega-column">
             <h3>DIGITAL GROWTH</h3>
-            <a href="digital-growth.html">Digital Growth</a>
-            <a href="seo.html">SEO</a>
-            <a href="social-content.html">Social &amp; Content</a>
-            <a href="paid-campaigns.html">Paid Campaigns</a>
-            <a href="advertising-creative.html">Advertising Creative</a>
-            <a href="analytics.html">Analytics</a>
+
+            <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+            <a href="/pages/services/digital-growth/seo.html">SEO</a>
+            <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
+            <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
+            <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
+            <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
           </div>
+
         </div>
       </div>
 
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Industries <span class="chevron"></span>
         </button>
 
         <div class="mega-menu industries-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Industries</h2>
-            <a class="overview-link" href="industries.html">
+            <a class="overview-link" href="/pages/industries/industries.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>DIRECTORY</h3>
-            <a href="industries.html">All Industries</a>
+            <a href="/pages/industries/industries.html">All Industries</a>
+            <a href="/pages/industries/education.html">Education</a>
+            <a href="/pages/industries/finance.html">Finance</a>
+            <a href="/pages/industries/healthcare.html">Healthcare</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="retail-E-commerce.html">Retail &amp; E-commerce</a>
-            <a href="manufacturing.html">Manufacturing</a>
-            <a href="education.html">Education</a>
+            <a href="/pages/industries/hospitality.html">Hospitality</a>
+            <a href="/pages/industries/manufacturing.html">Manufacturing</a>
+            <a href="/pages/industries/professional-services.html">Professional Services</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="healthcare.html">Healthcare</a>
-            <a href="finance.html">Finance</a>
-            <a href="real-estate.html">Real Estate</a>
+            <a href="/pages/industries/real-estate.html">Real Estate</a>
+            <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
+            <a href="/pages/industries/startups.html">Startups</a>
           </div>
 
-          <div class="mega-column">
-            <h3>FOCUS AREAS</h3>
-            <a href="professional-services.html">Professional Services</a>
-            <a href="hospitality.html">Hospitality</a>
-            <a href="startups.html">Startups</a>
-          </div>
         </div>
       </div>
 
-      <a class="nav-link" href="our-work.html">Our Work</a>
+      <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
 
-      <a class="header-cta" href="contact-us.html">
+      <a class="header-cta" href="/pages/contact/contact-us.html">
         Let's Talk <span>↗</span>
       </a>
 
@@ -187,7 +211,7 @@
     <!--HERO SECTION-->
     <section
       class="page-hero"
-      style="background-image: url(&quot;./images/leadership-hero.png&quot;)"
+      style="--hero-image: url(&quot;./images/leadership-hero.png&quot;)"
     >
       <div class="site-container page-hero__container">
         <div class="page-hero__content">
@@ -198,10 +222,9 @@
             <span aria-hidden="true">/</span>
             <span aria-current="page">Leadership</span>
           </nav>
-          <h1>People behind the direction.</h1>
+          <h1>Meet the minds shaping the company.</h1>
           <p>
-            Meet the directors accountable for MEGVICA’s direction and the way
-            we work with clients.
+            An introduction to the directors responsible for guiding MEGVICA's business and priorities.
           </p>
         </div>
       </div>
@@ -213,14 +236,12 @@
         <div class="directors-heading">
           <span class="section-label">DIRECTORS</span>
           <h1>
-            Leadership you can<br />
-            speak to directly.
+            Leadership with complementary business perspectives.
           </h1>
         </div>
 
         <p class="directors-intro">
-          Good collaboration begins with knowing who is accountable for the
-          conversation.
+          MEGVICA brings together diverse expertise and perspectives to develop services, strengthen relationships and respond to business opportunities.
         </p>
       </div>
 
@@ -230,7 +251,7 @@
 <div class="director-image">
   <img
     src="./images/leader-profile.png"
-    alt="Portrait of Director Name"
+    alt="Pramod Behera, Director of MEGVICA Global Ventures."
     class="director-photo"
   />
 </div>
@@ -250,16 +271,7 @@
           <div class="director-divider"></div>
 
           <p class="director-description">
-            [Biography placeholder] A short introduction will appear here,
-            covering the director's confirmed professional background,
-            leadership responsibilities at MEGVICA, business perspective and
-            area of contribution. Final text to be supplied and approved by the
-            director before the website is published.
-          </p>
-
-          <p class="director-note">
-            Preview content. Biography and preferred headshot to be confirmed
-            before launch.
+            Pramod Behera is involved in business development and the strategic direction of MEGVICA. His focus includes identifying opportunities, developing professional relationships and considering how the company can build relevant services around changing business requirements. This commercial perspective contributes to the way MEGVICA approaches partnerships, evaluates possibilities and plans for its continued development.
           </p>
         </div>
       </div>
@@ -281,24 +293,15 @@
           <div class="director-divider"></div>
 
           <p class="director-description">
-            [Biography placeholder] A short introduction will appear here,
-            covering the director's confirmed professional background,
-            leadership responsibilities at MEGVICA, business perspective and
-            area of contribution. Final text to be supplied and approved by the
-            director before the website is published.
-          </p>
-
-          <p class="director-note">
-            Preview content. Biography and preferred headshot to be confirmed
-            before launch.
+            Meghna Sisodia contributes an operations and people-focused perspective to MEGVICA. Her areas of focus include organisational coordination, team-related requirements and the processes that support effective business operations. This viewpoint is important to a company working across technology and workforce services, where successful outcomes depend not only on the solution itself but also on how people and teams use it in practice.
           </p>
         </div>
 
         
-<div class="director-image">
+<div class="Director-image">
   <img
     src="./images/leader-profile.png"
-    alt="Portrait of Director Name"
+    alt="Meghna Sisodia, Director of MEGVICA Global Ventures."
     class="director-photo"
   />
 </div>
@@ -327,8 +330,9 @@
   <div class="footer-main">
 
     <div class="footer-brand">
+
       <a href="index.html">
-        <img src="./images/FooterLogo.png"
+        <img src="../../images/FooterLogo.png"
           alt="MEGVICA Globe Ventures Pvt Ltd" />
       </a>
     </div>
@@ -336,30 +340,28 @@
     <!-- COMPANY -->
     <div class="footer-column">
       <h2>COMPANY</h2>
-      <a href="company.html">About</a>
-      <a href="visionMission.html">Vision &amp; Mission</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="why-partner.html">Why Partner</a>
-      <a href="our-work.html">Our Work</a>
+      <a href="/pages/company/company.html">About</a>
+      <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+      <a href="/pages/company/leadership.html">Leadership</a>
+      <a href="/pages/company/why-partner.html">Why Partner</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
     </div>
 
     <!-- SERVICES -->
     <div class="footer-column">
       <h2>SERVICES</h2>
-      <a href="services.html">All Services</a>
-      <a href="technology-engineering.html">Engineering</a>
-      <a href="design-digital-experience.html">Design &amp; Experience</a>
-      <a href="people-consulting.html">People &amp; Consulting</a>
-      <a href="digital-growth.html">Digital Growth</a>
-      <a href="services.html">Solutions</a>
+      <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+      <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+      <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
     </div>
 
     <!-- EXPLORE -->
     <div class="footer-column">
       <h2>EXPLORE</h2>
-      <a href="industries.html">Industries</a>
-      <a href="our-work.html">Insights</a>
-      <a href="contact-us.html">Contact</a>
+      <a href="/pages/industries/industries.html">Industries</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
+      <a href="/pages/contact/contact-us.html">Contact Us</a>
     </div>
 
     <!-- CONTACT -->
@@ -375,8 +377,8 @@
       </a>
 
       <p>
-        Gera's Imperium Gateway, A wing 2nd Floor,
-        Office No -229, next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
         Maharashtra 411034
       </p>
