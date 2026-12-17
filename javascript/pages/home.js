@@ -574,7 +574,7 @@ if (industrySlider) {
 }
 
 //Kartik//
-let acc = document.getElementsByClassName("accordion");
+/*let acc = document.getElementsByClassName("accordion");
 
 for (let i = 0; i < acc.length; i++) {
     acc[i].addEventListener("click", function() {
@@ -601,4 +601,4 @@ window.addEventListener("resize", function () {
 
     }
 
-});
+});*/

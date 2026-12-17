@@ -5,171 +5,191 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="./css/Internal.css">
-  <link rel="stylesheet" href="./css/design-system.css">
-  <link rel="stylesheet" href="./css/header-footer.css">
-  <link rel="stylesheet" href="./css/common-hero-section.css">
-  <link rel="stylesheet" href="./css/faq-cnt-us.css">
+<!-- BASE -->
+<link rel="stylesheet" href="/css/base/design-system.css">
+
+<!-- LAYOUT -->
+<link rel="stylesheet" href="/css/layout/header-footer.css">
+
+<!-- COMPONENTS -->
+<link rel="stylesheet" href="/css/components/common-hero-section.css">
+<link rel="stylesheet" href="/css/components/faq.css">
+
+<!-- PAGE SPECIFIC -->
+<link rel="stylesheet" href="/css/pages/services/service-detail.css">
+
+<!-- COMMON JAVASCRIPT -->
+<script src="/javascript/layout/header-footer.js" defer></script>
+<script src="/javascript/components/faq.js" defer></script>
 </head>
 
 <body>
-  <header class="site-header">
+ <header class="site-header">
   <div class="header-inner">
 
-    <a class="brand" href="index.html" aria-label="MEGVICA home">
+    <a class="brand" href="/index.html" aria-label="MEGVICA home">
       <img src="https://www.megvica.com/logo.png"
-        alt="MEGVICA Globe Ventures Pvt Ltd" />
+        alt="MEGVICA Globe Ventures Pvt Ltd">
     </a>
 
     <button class="menu-toggle" type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="primary-navigation">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
     <nav class="primary-navigation"
       id="primary-navigation"
       aria-label="Main navigation">
 
-      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="/index.html">Home</a>
 
       <!-- COMPANY -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Company <span class="chevron"></span>
         </button>
 
         <div class="mega-menu company-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Company</h2>
-            <a class="overview-link" href="company.html">
+            <a class="overview-link" href="/pages/company/company.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>COMPANY</h3>
-            <a href="company.html">About</a>
-            <a href="visionMission.html">Vision &amp; Mission</a>
-            <a href="leadership.html">Leadership</a>
-            <a href="why-partner.html">Why Partner</a>
+            <a href="/pages/company/company.html">About</a>
+            <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+            <a href="/pages/company/leadership.html">Leadership</a>
+            <a href="/pages/company/why-partner.html">Why Partner</a>
           </div>
+
         </div>
       </div>
 
       <!-- SERVICES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Services <span class="chevron"></span>
         </button>
 
         <div class="mega-menu services-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Services</h2>
-            <a class="overview-link" href="services.html">
-              View overview <span>↗</span>
+            <a class="overview-link" href="/pages/services/technology-engineering/technology-engineering.html">
+              View services <span>↗</span>
             </a>
           </div>
 
+          <!-- TECHNOLOGY & ENGINEERING -->
           <div class="mega-column">
             <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-            <a href="technology-engineering.html">Technology &amp; Engineering</a>
-            <a href="custom-software.html">Custom Software</a>
-            <a href="crp-crm.html">ERP &amp; CRM</a>
-            <a href="web-development.html">Web Development</a>
-            <a href="mobile-apps.html">Mobile Apps</a>
-            <a href="e-commerce.html">E-commerce</a>
-            <a href="automation-integrations.html">Automation &amp; Integrations</a>
 
-            <div class="mega-subgroup">
-              <h3>EXPLORE</h3>
-              <a href="services.html">All Services</a>
-              <a href="services.html">Solutions</a>
-            </div>
+            <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+            <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
+            <a href="/pages/services/technology-engineering/crp-crm.html">ERP &amp; CRM</a>
+            <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
+            <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
+            <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+            <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
           </div>
 
+          <!-- DESIGN & DIGITAL EXPERIENCE -->
           <div class="mega-column">
             <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-            <a href="design-digital-experience.html">Design &amp; Digital Experience</a>
-            <a href="uiux-design.html">UI/UX Design</a>
-            <a href="website-design.html">Website Design</a>
-            <a href="product-design.html">Product Design</a>
-            <a href="design-systems.html">Design Systems</a>
-            <a href="brand-identity-creative.html">Brand Identity &amp; Creative</a>
+
+            <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+            <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
+            <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
+            <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
+            <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
+            <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
           </div>
 
+          <!-- PEOPLE & CONSULTING -->
           <div class="mega-column">
             <h3>PEOPLE &amp; CONSULTING</h3>
-            <a href="people-consulting.html">People &amp; Consulting</a>
-            <a href="hr-consulting.html">HR Consulting</a>
-            <a href="hrms.html">HRMS</a>
-            <a href="employee-workflows.html">Employee Workflows</a>
+
+            <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+            <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+            <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+            <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
           </div>
 
+          <!-- DIGITAL GROWTH -->
           <div class="mega-column">
             <h3>DIGITAL GROWTH</h3>
-            <a href="digital-growth.html">Digital Growth</a>
-            <a href="seo.html">SEO</a>
-            <a href="social-content.html">Social &amp; Content</a>
-            <a href="paid-campaigns.html">Paid Campaigns</a>
-            <a href="advertising-creative.html">Advertising Creative</a>
-            <a href="analytics.html">Analytics</a>
+
+            <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+            <a href="/pages/services/digital-growth/seo.html">SEO</a>
+            <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
+            <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
+            <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
+            <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
           </div>
+
         </div>
       </div>
 
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
+
         <button class="nav-link nav-trigger" type="button"
           aria-expanded="false">
           Industries <span class="chevron"></span>
         </button>
 
         <div class="mega-menu industries-menu">
+
           <div class="mega-intro">
             <p class="mega-eyebrow">EXPLORE MEGVICA</p>
             <h2>Industries</h2>
-            <a class="overview-link" href="industries.html">
+            <a class="overview-link" href="/pages/industries/industries.html">
               View overview <span>↗</span>
             </a>
           </div>
 
           <div class="mega-column">
             <h3>DIRECTORY</h3>
-            <a href="industries.html">All Industries</a>
+            <a href="/pages/industries/industries.html">All Industries</a>
+            <a href="/pages/industries/education.html">Education</a>
+            <a href="/pages/industries/finance.html">Finance</a>
+            <a href="/pages/industries/healthcare.html">Healthcare</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="retail-E-commerce.html">Retail &amp; E-commerce</a>
-            <a href="manufacturing.html">Manufacturing</a>
-            <a href="education.html">Education</a>
+            <a href="/pages/industries/hospitality.html">Hospitality</a>
+            <a href="/pages/industries/manufacturing.html">Manufacturing</a>
+            <a href="/pages/industries/professional-services.html">Professional Services</a>
           </div>
 
           <div class="mega-column">
             <h3>FOCUS AREAS</h3>
-            <a href="healthcare.html">Healthcare</a>
-            <a href="finance.html">Finance</a>
-            <a href="real-estate.html">Real Estate</a>
+            <a href="/pages/industries/real-estate.html">Real Estate</a>
+            <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
+            <a href="/pages/industries/startups.html">Startups</a>
           </div>
 
-          <div class="mega-column">
-            <h3>FOCUS AREAS</h3>
-            <a href="professional-services.html">Professional Services</a>
-            <a href="hospitality.html">Hospitality</a>
-            <a href="startups.html">Startups</a>
-          </div>
         </div>
       </div>
 
-      <a class="nav-link" href="our-work.html">Our Work</a>
+      <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
 
-      <a class="header-cta" href="contact-us.html">
+      <a class="header-cta" href="/pages/contact/contact-us.html">
         Let's Talk <span>↗</span>
       </a>
 
@@ -177,93 +197,91 @@
   </div>
 </header>
   <!-- Hero -->
-  <section class="page-hero" style="--hero-image: url('');">
-    <div class="site-container page-hero__container">
-      <div class="page-hero__content">
-        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">/</span>
-          <a href="index.html">Services</a><span aria-hidden="true">/</span>
-          <a href="index.html">Technology and Engineering</a><span aria-hidden="true">/</span>
-          <span aria-current="page">Custom Software</span>
-        </nav>
-        <h1>Custom Software</h1>
-        <p>Purpose-built applications for the work generic tools cannot fit.</p>
+<section class="page-hero" style="--hero-image: url('/images/customservices\(hero\).jpg');">
+  <div class="site-container page-hero__container">
+    <div class="page-hero__content">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="index.html">Services</a><span aria-hidden="true">/</span>
+        <a href="index.html">Technology and Engineering</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Custom Software</span>
+      </nav>
+      <h1>Custom Software Development for Your Business</h1>
+      <p>Software designed around your business needs.</p>
+    </div>
+  </div>
+</section>
+<section class="Practical-perpectives">
+  <div class="prac-heading">
+    <p class="prac-subtitle">SOFTWARE THAT FITS YOUR OPERATIONS</p>
+    <h2>Replace workarounds with smarter processes</h2>
+    <p class="prac-description">When standard tools fall short, teams rely on spreadsheets and disconnected workflows. Custom software helps bring these processes together.</p>
+    <p class="subtitle">MEGVICA builds solutions around your people, processes and business goals.</p>
+    <a href="contact-us.html" class="prac-link">Talk about Custom Software <span>↗</span></a>
+  </div>
+  <div class="prac-image"><img
+      src="/images/customservices(why it matters).jpg"
+      alt="Team collaborating around a whiteboard"></div>
+</section>
+<section class="connectedpers">
+  <p class =prac-subtitle>SCOPE & DELIVERABLES</p>
+  <div class="connectedpers1">
+    <h2>What can custom software improve?</h2>
+    <p>Every project starts with your business needs, not a predefined feature list.</p>
+  </div>
+  <div class="lines">
+    <hr class="line">
+    <hr class="line">
+    <hr class="line">
+  </div>
+  <div class="connectedpers2">
+    <div class="connectedpers3">
+      <div class="perspect">
+        <P class="perspect-number">01 / DELIVERABLE</P>
+        <h3>Business and workflow discovery</h3>
+        <p>Identify user needs, workflows and operational challenges.</p>
+      </div>
+      <div class="perspect">
+        <P class="perspect-number">02 / DELIVERABLE</P>
+        <h3>Custom Application Development</h3>
+        <p>Turn requirements into practical features and user-friendly applications.</p>
+      </div>
+      <div class="perspect">
+        <P class="perspect-number">03 / DELIVERABLE</P>
+        <h3>System Integration Planning</h3>
+        <p>Assess existing systems, data needs and integration opportunities.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+<section class="Practical-perpectives">
+  <div class="prac-image"><img
+      src="/images/customservices(the approach).jpg"
+      alt="Team collaborating around a whiteboard"></div>
+  <div class="prac-heading">
+    <p class="prac-subtitle">THE APPROACH</p>
+    <h2>From business challenges to software solutions</h2>
+    <p class="prac-description">We study existing workflows, identify gaps and prioritize essential features to define a practical development scope.</p>
+    <p class="subtitle"><strong>What you get:</strong> Clear requirements, defined priorities and tailored deliverables.</p>
+    <a href="#" class="prac-link">See a related illustrative case<span>↗</span></a>
+  </div>
+</section>
+<!-- Connect With Us Section -->
+<section class="connect-with-us-section">
+  <div class="connect-with-us-content">
+    <p class="connect-with-us-label">START A CONVERSATION</p>
+    <h2 class="connect-with-us-heading">Is your existing software slowing your team down?</h2>
+    <p class="connect-with-us-description">
+      Share your challenges, and let's find the right custom solution.
+    </p>
+    <button class="connect-with-us-cta">
+      <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
+      <span>&nearr;</span>
+    </button>
+  </div>
+</section>
 
-  <section class="Practical-perpectives">
-    <div class="prac-heading">
-      <p class="prac-subtitle">WHY IT MATTERS</p>
-      <h2>Purpose-built applications for the work generic tools cannot fit.</h2>
-      <p class="prac-description">Useful work connects what a business needs with what its people need to do every day.
-      </p>
-      <p class="subtitle">Illustrative situation: A team needs one reliable view of its requests and decisions.</p>
-      <a href="#" class="prac-link">Talk about Custom Software <span>↗</span></a>
-    </div>
-    <div class="prac-image"><img
-        src="https://plus.unsplash.com/premium_photo-1661281350976-59b9514e5364?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-        alt="Team collaborating around a whiteboard"></div>
-  </section>
-
-  <section class="connectedpers">
-    <p>SCOPE & DELIVERABLES</p>
-    <div class="connectedpers1">
-      <h1>What this work can<br>include.</h1>
-      <p>A practical direction to refine around the realities of your team.</p>
-    </div>
-    <div class="lines">
-      <hr class="line">
-      <hr class="line">
-      <hr class="line">
-    </div>
-    <div class="connectedpers2">
-      <div class="connectedpers3">
-        <div class="perspect">
-          <P class="perspect-number">01 / DELIVERABLE</P>
-          <h3>Discovery map</h3>
-          <p>Make the current situation visible.</p>
-        </div>
-        <div class="perspect">
-          <P class="perspect-number">02 / DELIVERABLE</P>
-          <h3>Application architecture</h3>
-          <p>Turn the important decisions into something tangible.
-        </div>
-        <div class="perspect">
-          <P class="perspect-number">03 / DELIVERABLE</P>
-          <h3>Working product scope</h3>
-          <p>Give the next phase a clear, usable direction.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="Practical-perpectives">
-    <div class="prac-image"><img
-        src="https://plus.unsplash.com/premium_photo-1661281350976-59b9514e5364?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-        alt="Team collaborating around a whiteboard"></div>
-    <div class="prac-heading">
-      <p class="prac-subtitle">THE APPROACH</p>
-      <h2>From context to a working direction.</h2>
-      <p class="prac-description">First, understand the people and current process. Next, test a focused experience or system direction. Then agree on what should be built, measured, or handed over.
-      </p>
-      <p class="subtitle"><strong>What you get:</strong> a clearer scope, reviewable decisions, and deliverables tailored to custom software.</p>
-      <a href="#" class="prac-link">See a related illustrative case<span>↗</span></a>
-    </div>
-
-  </section>
-  <!-- Connect With Us Section -->
-    <section class="connect-with-us-section">
-            <div class="connect-with-us-content">
-                <p class="connect-with-us-label">START A CONVERSATION</p>
-                <h2 class="connect-with-us-heading">Let’s make custom software useful..</h2>
-                <p class="connect-with-us-description">Share the context behind the brief and we can explore the right next step.</p>
-                <button class="connect-with-us-cta">Let's Talk <span>&nearr;</span></button>
-            </div>
-    </section>
-
-
-  <footer class="site-footer">
+ <footer class="site-footer">
 
   <div class="footer-main">
 
@@ -277,30 +295,28 @@
     <!-- COMPANY -->
     <div class="footer-column">
       <h2>COMPANY</h2>
-      <a href="company.html">About</a>
-      <a href="visionMission.html">Vision &amp; Mission</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="why-partner.html">Why Partner</a>
-      <a href="our-work.html">Our Work</a>
+      <a href="/pages/company/company.html">About</a>
+      <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+      <a href="/pages/company/leadership.html">Leadership</a>
+      <a href="/pages/company/why-partner.html">Why Partner</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
     </div>
 
     <!-- SERVICES -->
     <div class="footer-column">
       <h2>SERVICES</h2>
-      <a href="services.html">All Services</a>
-      <a href="technology-engineering.html">Engineering</a>
-      <a href="design-digital-experience.html">Design &amp; Experience</a>
-      <a href="people-consulting.html">People &amp; Consulting</a>
-      <a href="digital-growth.html">Digital Growth</a>
-      <a href="services.html">Solutions</a>
+      <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+      <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+      <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
     </div>
 
     <!-- EXPLORE -->
     <div class="footer-column">
       <h2>EXPLORE</h2>
-      <a href="industries.html">Industries</a>
-      <a href="our-work.html">Insights</a>
-      <a href="contact-us.html">Contact</a>
+      <a href="/pages/industries/industries.html">Industries</a>
+      <a href="/pages/work/our-work.html">Our Work</a>
+      <a href="/pages/contact/contact-us.html">Contact Us</a>
     </div>
 
     <!-- CONTACT -->
@@ -316,8 +332,8 @@
       </a>
 
       <p>
-        Gera's Imperium Gateway, A wing 2nd Floor,
-        Office No -229, next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
         Maharashtra 411034
       </p>
