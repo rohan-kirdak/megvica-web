@@ -1,259 +1,348 @@
-
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>HR Consulting - MEGVICA</title>
+    <title>HR Consulting - MEGVICA</title>
 
-  <!-- GOOGLE FONTS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- BASE CSS -->
-  <link rel="stylesheet" href="/css/base/design-system.css" />
+    <!-- BASE CSS -->
+    <link rel="stylesheet" href="/css/base/design-system.css" />
 
-  <!-- LAYOUT CSS -->
-  <link rel="stylesheet" href="/css/layout/header-footer.css" />
+    <!-- LAYOUT CSS -->
+    <link rel="stylesheet" href="/css/layout/header-footer.css" />
 
-  <!-- COMPONENT CSS -->
-  <link rel="stylesheet" href="/css/components/common-hero-section.css" />
-  <link rel="stylesheet" href="/css/components/faq.css" />
+    <!-- COMPONENT CSS -->
+    <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/faq.css" />
 
-  <!-- PAGE CSS -->
-  <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
-  <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
-  <link rel="stylesheet" href="/css/pages/home/home.css" />
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
+    <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
+    <link rel="stylesheet" href="/css/pages/home/home.css" />
 
-  <!-- LAYOUT JAVASCRIPT -->
-  <script src="/javascript/layout/header-footer.js" defer></script>
+    <!-- LAYOUT JAVASCRIPT -->
+    <script src="/javascript/layout/header-footer.js" defer></script>
 
-  <!-- COMPONENT JAVASCRIPT -->
-  <script src="/javascript/components/faq.js" defer></script>
+    <!-- COMPONENT JAVASCRIPT -->
+    <script src="/javascript/components/faq.js" defer></script>
 
-  <!-- PAGE JAVASCRIPT -->
-  <script src="/javascript/pages/home.js" defer></script>
-</head>
+    <!-- PAGE JAVASCRIPT -->
+    <script src="/javascript/pages/home.js" defer></script>
+  </head>
 
-<body>
+  <body>
+    <!-- HEADER START -->
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- LOGO -->
+        <a class="brand" href="/index.html" aria-label="MEGVICA home">
+          <img
+            src="https://www.megvica.com/logo.png"
+            alt="MEGVICA Globe Ventures Pvt Ltd"
+          />
+        </a>
 
-  <!-- HEADER START -->
-  <header class="site-header">
+        <!-- MOBILE MENU BUTTON -->
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-    <div class="header-inner">
+        <!-- NAVIGATION -->
+        <nav
+          class="primary-navigation"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <a class="nav-link" href="/index.html">Home</a>
 
-      <!-- LOGO -->
-      <a class="brand" href="/index.html" aria-label="MEGVICA home">
-        <img
-          src="https://www.megvica.com/logo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd"
-        />
+          <!-- COMPANY -->
+          <div class="nav-item has-mega-menu">
+            <button
+              class="nav-link nav-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              Company <span class="chevron"></span>
+            </button>
+
+            <div class="mega-menu company-menu">
+              <div class="mega-intro">
+                <p class="mega-eyebrow">EXPLORE MEGVICA</p>
+                <h2>Company</h2>
+
+                <a class="overview-link" href="/pages/company/company.html">
+                  View overview <span>↗</span>
+                </a>
+              </div>
+
+              <div class="mega-column">
+                <h3>COMPANY</h3>
+
+                <a href="/pages/company/company.html">About</a>
+                <a href="/pages/company/vision-mission.html"
+                  >Vision &amp; Mission</a
+                >
+                <a href="/pages/company/leadership.html">Leadership</a>
+                <a href="/pages/company/why-partner.html">Why Partner</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SERVICES -->
+          <div class="nav-item has-mega-menu">
+            <button
+              class="nav-link nav-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              Services <span class="chevron"></span>
+            </button>
+
+            <div class="mega-menu services-menu">
+              <div class="mega-intro">
+                <p class="mega-eyebrow">EXPLORE MEGVICA</p>
+                <h2>Services</h2>
+
+                <a
+                  class="overview-link"
+                  href="/pages/services/technology-engineering/technology-engineering.html"
+                >
+                  View services <span>↗</span>
+                </a>
+              </div>
+
+              <!-- TECHNOLOGY & ENGINEERING -->
+              <div class="mega-column">
+                <h3>TECHNOLOGY &amp; ENGINEERING</h3>
+
+                <a
+                  href="/pages/services/technology-engineering/technology-engineering.html"
+                  >Technology &amp; Engineering</a
+                >
+                <a
+                  href="/pages/services/technology-engineering/custom-software.html"
+                  >Custom Software</a
+                >
+                <a href="/pages/services/technology-engineering/crp-crm.html"
+                  >ERP &amp; CRM</a
+                >
+                <a
+                  href="/pages/services/technology-engineering/web-development.html"
+                  >Web Development</a
+                >
+                <a
+                  href="/pages/services/technology-engineering/mobile-apps.html"
+                  >Mobile Apps</a
+                >
+                <a href="/pages/services/technology-engineering/e-commerce.html"
+                  >E-commerce</a
+                >
+                <a
+                  href="/pages/services/technology-engineering/automation-integrations.html"
+                  >Automation &amp; Integrations</a
+                >
+              </div>
+
+              <!-- DESIGN & DIGITAL EXPERIENCE -->
+              <div class="mega-column">
+                <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
+
+                <a
+                  href="/pages/services/design-digital-experience/design-digital-experience.html"
+                  >Design &amp; Digital Experience</a
+                >
+                <a
+                  href="/pages/services/design-digital-experience/ui-ux-design.html"
+                  >UI/UX Design</a
+                >
+                <a
+                  href="/pages/services/design-digital-experience/website-design.html"
+                  >Website Design</a
+                >
+                <a href="/pages/services/design-digital-experience/product.html"
+                  >Product Design</a
+                >
+                <a
+                  href="/pages/services/design-digital-experience/design-system.html"
+                  >Design Systems</a
+                >
+                <a
+                  href="/pages/services/design-digital-experience/brand-identity-creative.html"
+                  >Brand Identity &amp; Creative</a
+                >
+              </div>
+
+              <!-- PEOPLE & CONSULTING -->
+              <div class="mega-column">
+                <h3>PEOPLE &amp; CONSULTING</h3>
+
+                <a
+                  href="/pages/services/people-consulting/people-consulting.html"
+                  >People &amp; Consulting</a
+                >
+                <a href="/pages/services/people-consulting/hr-consulting.html"
+                  >HR Consulting</a
+                >
+                <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+                <a
+                  href="/pages/services/people-consulting/employee-workflows.html"
+                  >Employee Workflows</a
+                >
+              </div>
+
+              <!-- DIGITAL GROWTH -->
+              <div class="mega-column">
+                <h3>DIGITAL GROWTH</h3>
+
+                <a href="/pages/services/digital-growth/digital-growth.html"
+                  >Digital Growth</a
+                >
+                <a href="/pages/services/digital-growth/seo.html">SEO</a>
+                <a href="/pages/services/digital-growth/social-content.html"
+                  >Social &amp; Content</a
+                >
+                <a href="/pages/services/digital-growth/paid-campaigns.html"
+                  >Paid Campaigns</a
+                >
+                <a
+                  href="/pages/services/digital-growth/advertising-creative.html"
+                  >Advertising Creative</a
+                >
+                <a href="/pages/services/digital-growth/analytics.html"
+                  >Analytics</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- INDUSTRIES -->
+          <div class="nav-item has-mega-menu">
+            <button
+              class="nav-link nav-trigger"
+              type="button"
+              aria-expanded="false"
+            >
+              Industries <span class="chevron"></span>
+            </button>
+
+            <div class="mega-menu industries-menu">
+              <div class="mega-intro">
+                <p class="mega-eyebrow">EXPLORE MEGVICA</p>
+                <h2>Industries</h2>
+
+                <a
+                  class="overview-link"
+                  href="/pages/industries/industries.html"
+                >
+                  View overview <span>↗</span>
+                </a>
+              </div>
+
+              <div class="mega-column">
+                <h3>DIRECTORY</h3>
+
+                <a href="/pages/industries/industries.html">All Industries</a>
+                <a href="/pages/industries/education.html">Education</a>
+                <a href="/pages/industries/finance.html">Finance</a>
+                <a href="/pages/industries/healthcare.html">Healthcare</a>
+              </div>
+
+              <div class="mega-column">
+                <h3>FOCUS AREAS</h3>
+
+                <a href="/pages/industries/hospitality.html">Hospitality</a>
+                <a href="/pages/industries/manufacturing.html">Manufacturing</a>
+                <a href="/pages/industries/professional-services.html"
+                  >Professional Services</a
+                >
+              </div>
+
+              <div class="mega-column">
+                <h3>FOCUS AREAS</h3>
+
+                <a href="/pages/industries/real-estate.html">Real Estate</a>
+                <a href="/pages/industries/retail-ecommerce.html"
+                  >Retail &amp; E-commerce</a
+                >
+                <a href="/pages/industries/startups.html">Startups</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- OTHER LINKS -->
+          <a class="nav-link" href="/pages/work/our-work.html"> Our Work </a>
+
+          <a class="header-cta" href="/pages/contact/contact-us.html">
+            Let's Talk <span>↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <!-- HEADER END -->
+
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        class="page-hero"
+        style="--hero-image: url(&quot;../../images/hr-consult-hero.jpg&quot;)"
+      >
+        <div class="site-container page-hero__container">
+          <div class="page-hero__content">
+            <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+              <a href="/index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/pages/services/services.html">Services</a>
+              <span aria-hidden="true">/</span>
+              <a href="/pages/services/people-consulting/people-consulting.html">
+                People &amp; Consulting
+              </a>
+
+              <span aria-hidden="true">/</span>
+
+              <span aria-current="page">HR Consulting</span>
+            </nav>
+
+            <h1>HR Consulting Services to Strengthen Your People Operations</h1>
+
+            <p>
+              Build people processes that support the way your business works.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- OUR WORK -->
+      <a class="nav-link" href="/pages/work/our-work.html">
+        Our Work
       </a>
 
-      <!-- MOBILE MENU BUTTON -->
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
 
-      <!-- NAVIGATION -->
-      <nav
-        class="primary-navigation"
-        id="primary-navigation"
-        aria-label="Main navigation"
-      >
+      <!-- LET'S TALK -->
+      <a class="header-cta" href="/pages/contact/contact-us.html">
+        Let's Talk <span>↗</span>
+      </a>
 
-        <a class="nav-link" href="/index.html">Home</a>
-
-        <!-- COMPANY -->
-        <div class="nav-item has-mega-menu">
-
-          <button
-            class="nav-link nav-trigger"
-            type="button"
-            aria-expanded="false"
-          >
-            Company <span class="chevron"></span>
-          </button>
-
-          <div class="mega-menu company-menu">
-
-            <div class="mega-intro">
-              <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-              <h2>Company</h2>
-
-              <a
-                class="overview-link"
-                href="/pages/company/company.html"
-              >
-                View overview <span>↗</span>
-              </a>
-            </div>
-
-            <div class="mega-column">
-              <h3>COMPANY</h3>
-
-              <a href="/pages/company/company.html">About</a>
-              <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-              <a href="/pages/company/leadership.html">Leadership</a>
-              <a href="/pages/company/why-partner.html">Why Partner</a>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- SERVICES -->
-        <div class="nav-item has-mega-menu">
-
-          <button
-            class="nav-link nav-trigger"
-            type="button"
-            aria-expanded="false"
-          >
-            Services <span class="chevron"></span>
-          </button>
-
-          <div class="mega-menu services-menu">
-
-            <div class="mega-intro">
-              <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-              <h2>Services</h2>
-
-              <a
-                class="overview-link"
-                href="/pages/services/technology-engineering/technology-engineering.html"
-              >
-                View services <span>↗</span>
-              </a>
-            </div>
-
-            <!-- TECHNOLOGY & ENGINEERING -->
-            <div class="mega-column">
-              <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-
-              <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
-              <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
-              <a href="/pages/services/technology-engineering/crp-crm.html">ERP &amp; CRM</a>
-              <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
-              <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
-              <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
-              <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
-            </div>
-
-            <!-- DESIGN & DIGITAL EXPERIENCE -->
-            <div class="mega-column">
-              <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-
-              <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
-              <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
-              <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
-              <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
-              <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
-              <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
-            </div>
-
-            <!-- PEOPLE & CONSULTING -->
-            <div class="mega-column">
-              <h3>PEOPLE &amp; CONSULTING</h3>
-
-              <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
-              <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
-              <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
-              <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
-            </div>
-
-            <!-- DIGITAL GROWTH -->
-            <div class="mega-column">
-              <h3>DIGITAL GROWTH</h3>
-
-              <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
-              <a href="/pages/services/digital-growth/seo.html">SEO</a>
-              <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
-              <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
-              <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
-              <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- INDUSTRIES -->
-        <div class="nav-item has-mega-menu">
-
-          <button
-            class="nav-link nav-trigger"
-            type="button"
-            aria-expanded="false"
-          >
-            Industries <span class="chevron"></span>
-          </button>
-
-          <div class="mega-menu industries-menu">
-
-            <div class="mega-intro">
-              <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-              <h2>Industries</h2>
-
-              <a
-                class="overview-link"
-                href="/pages/industries/industries.html"
-              >
-                View overview <span>↗</span>
-              </a>
-            </div>
-
-            <div class="mega-column">
-              <h3>DIRECTORY</h3>
-
-              <a href="/pages/industries/industries.html">All Industries</a>
-              <a href="/pages/industries/education.html">Education</a>
-              <a href="/pages/industries/finance.html">Finance</a>
-              <a href="/pages/industries/healthcare.html">Healthcare</a>
-            </div>
-
-            <div class="mega-column">
-              <h3>FOCUS AREAS</h3>
-
-              <a href="/pages/industries/hospitality.html">Hospitality</a>
-              <a href="/pages/industries/manufacturing.html">Manufacturing</a>
-              <a href="/pages/industries/professional-services.html">Professional Services</a>
-            </div>
-
-            <div class="mega-column">
-              <h3>FOCUS AREAS</h3>
-
-              <a href="/pages/industries/real-estate.html">Real Estate</a>
-              <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
-              <a href="/pages/industries/startups.html">Startups</a>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- OTHER LINKS -->
-        <a class="nav-link" href="/pages/work/our-work.html">
-          Our Work
-        </a>
-
-        <a class="header-cta" href="/pages/contact/contact-us.html">
-          Let's Talk <span>↗</span>
-        </a>
-
-      </nav>
-    </div>
-  </header>
+    </nav>
+  </div>
+</header>
   <!-- HEADER END -->
 
 
@@ -262,8 +351,7 @@
     <!-- HERO SECTION -->
     <section
       class="page-hero"
-      style="--hero-image: url('../../images/hr-consult-hero.jpg')"
-    >
+      style="--hero-image: url('/images/hr-consult-hero.jpg');">
 
       <div class="site-container page-hero__container">
 
@@ -289,43 +377,22 @@
             HR Consulting Services to Strengthen Your People Operations
           </h1>
 
-          <p>
-            Build people processes that support the way your business works.
+      <!-- INTRODUCTION SECTION -->
+      <div class="vision-content-container">
+        <div class="vision-text-content">
+          <p class="vision-section-label">
+            PEOPLE PROCESSES THAT WORK IN PRACTICE
           </p>
 
-        </div>
-      </div>
-    </section>
+          <h2 class="vision-section-heading">
+            Make people responsibilities easier to coordinate
+          </h2>
 
-
-    <!-- INTRODUCTION SECTION -->
-    <div class="vision-content-container">
-
-      <div class="vision-text-content">
-
-        <p class="vision-section-label">
-          PEOPLE PROCESSES THAT WORK IN PRACTICE
-        </p>
-
-        <h2 class="vision-section-heading">
-          Make people responsibilities easier to coordinate
-        </h2>
-
-        <p class="vision-description">
-          As an organisation grows, hiring needs, employee processes,
-          workplace policies and HR administration can become harder to
-          coordinate. Unclear roles or inconsistent processes can affect
-          both employee experience and day-to-day operations.
-
-          <span class="description-small-text">
-            MEGVICA starts by understanding your workforce context and the
-            HR priorities that need attention.
-          </span>
-        </p>
-
-        <a href="/pages/company/why-partner.html" class="prac-link">
-          Why partner with us <span>↗</span>
-        </a>
+          <p class="vision-description">
+            As an organisation grows, hiring needs, employee processes,
+            workplace policies and HR administration can become harder to
+            coordinate. Unclear roles or inconsistent processes can affect both
+            employee experience and day-to-day operations.
 
       </div>
 
@@ -333,7 +400,7 @@
 
         <img
           class="vision-section-image"
-          src="../../images/hr-consulting2rd.png"
+          src="/images/hr-consulting2rd.png"
           alt="Team reviewing a transformation plan"
         />
 
@@ -354,72 +421,76 @@
             <span class="section-label">
               Scope &amp; deliverables
             </span>
+          </p>
 
-            <h2>
-              What can HR consulting help your business improve?
-            </h2>
-
-          </div>
-
-          <div class="mission-description-hr-consulting">
-
-            <p>
-              HR recommendations should reflect your organisation's size,
-              workforce, responsibilities and operating environment.
-            </p>
-
-          </div>
+          <a href="/pages/contact/contact-us.html" class="prac-link">
+            Why partner with us <span>↗</span>
+          </a>
         </div>
 
+        <div class="vision-image-wrapper">
+          <img
+            class="vision-section-image"
+            src="../../images/hr-consulting2rd.png"
+            alt="Team reviewing a transformation plan"
+          />
+        </div>
+      </div>
 
-        <!-- DELIVERABLE CARDS -->
-        <div class="mission-cards">
+      <!-- SCOPE & DELIVERABLES -->
+      <section class="mission-section-hr-consulting">
+        <div class="mission-container">
+          <!-- SECTION HEADER -->
+          <div class="mission-header">
+            <div class="mission-heading-hr-consulting">
+              <span class="section-label"> Scope &amp; deliverables </span>
 
-          <div class="mission-card-hr-consulting">
+              <h2>What can HR consulting help your business improve?</h2>
+            </div>
 
-            <span class="card-number-hr-consulting">
-              01 / Deliverable
-            </span>
-
-            <h3>HR process review</h3>
-
-            <p>
-              Review current people processes, documentation and
-              responsibilities to identify gaps and improvement priorities.
-            </p>
-
+            <div class="mission-description-hr-consulting">
+              <p>
+                HR recommendations should reflect your organisation's size,
+                workforce, responsibilities and operating environment.
+              </p>
+            </div>
           </div>
 
-          <div class="mission-card-hr-consulting">
+          <!-- DELIVERABLE CARDS -->
+          <div class="mission-cards">
+            <div class="mission-card-hr-consulting">
+              <span class="card-number-hr-consulting"> 01 / Deliverable </span>
 
-            <span class="card-number-hr-consulting">
-              02 / Deliverable
-            </span>
+              <h3>HR process review</h3>
 
-            <h3>Workforce and role planning</h3>
+              <p>
+                Review current people processes, documentation and
+                responsibilities to identify gaps and improvement priorities.
+              </p>
+            </div>
 
-            <p>
-              Discuss manpower needs, organisational structure, job
-              descriptions and role clarity.
-            </p>
+            <div class="mission-card-hr-consulting">
+              <span class="card-number-hr-consulting"> 02 / Deliverable </span>
 
+              <h3>Workforce and role planning</h3>
+
+              <p>
+                Discuss manpower needs, organisational structure, job
+                descriptions and role clarity.
+              </p>
+            </div>
+
+            <div class="mission-card-hr-consulting">
+              <span class="card-number-hr-consulting"> 03 / Deliverable </span>
+
+              <h3>People operations planning</h3>
+
+              <p>
+                Explore HR policies, employee processes, performance frameworks
+                and practical operating procedures.
+              </p>
+            </div>
           </div>
-
-          <div class="mission-card-hr-consulting">
-
-            <span class="card-number-hr-consulting">
-              03 / Deliverable
-            </span>
-
-            <h3>People operations planning</h3>
-
-            <p>
-              Explore HR policies, employee processes, performance
-              frameworks and practical operating procedures.
-            </p>
-
-          </div>
-
         </div>
       </div>
     </section>
@@ -432,7 +503,7 @@
 
         <img
           class="vision-section-image"
-          src="../../images/hr-consulting3rd.png"
+          src="/images/hr-consulting3rd.png"
           alt="Team discussing HR consulting and workforce planning"
         />
 
@@ -444,166 +515,209 @@
           The approach
         </p>
 
-        <h2 class="vision-section-heading">
-          Start with your people and operating context
-        </h2>
+        <div class="vision-text-content">
+          <p class="vision-section-label">The approach</p>
 
-        <p class="vision-description-hr">
-          We understand your organisation, workforce context and immediate
-          HR priorities. Together, we identify processes needing attention
-          and clarify appropriate support, ownership and next steps.
+          <h2 class="vision-section-heading">
+            Start with your people and operating context
+          </h2>
 
-          <br />
+          <p class="vision-description-hr">
+            We understand your organisation, workforce context and immediate HR
+            priorities. Together, we identify processes needing attention and
+            clarify appropriate support, ownership and next steps.
 
-          <span class="what-you-get-bold">What you get:</span>
-          Practical HR guidance shaped around your workforce,
-          organisational priorities and people processes.
-        </p>
+            <br />
 
-        <a
-          href="/pages/work/our-work.html#possible-deliverables"
-          class="prac-link"
-        >
-          See a related illustrative case <span>↗</span>
-        </a>
+            <span class="what-you-get-bold">What you get:</span>
+            Practical HR guidance shaped around your workforce, organisational
+            priorities and people processes.
+          </p>
 
+          <a
+            href="/pages/work/our-work.html#possible-deliverables"
+            class="prac-link"
+          >
+            See a related illustrative case <span>↗</span>
+          </a>
+        </div>
       </div>
-    </div>
-
 
     <!-- CONVERSATION WITH US -->
-    <section class="connect-with-us-section">
+    <!-- Connect With Us Section -->
+<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('/images/hr-consult-hero.jpg');">
+    <div class="connect-with-us-content">
+        <p class="connect-with-us-label">START A CONVERSATION</p>
 
-      <div class="connect-with-us-content">
+        <h2 class="connect-with-us-heading">Let's create better journeys.</h2>
 
-        <p class="connect-with-us-label">
-          START A CONVERSATION
-        </p>
+        <p class="connect-with-us-description">Explore HR policies, employee processes, performance
+              frameworks and practical operating procedures.</p>
 
-        <h2 class="connect-with-us-heading">
-          Bring us your next question.
-        </h2>
-
-        <p class="connect-with-us-description">
-          A focused conversation can help clarify where to begin.
-        </p>
-
-        <a
-          href="/pages/contact/contact-us.html"
-          class="connect-with-us-cta"
-        >
-          Let's Talk <span>&nearr;</span>
-        </a>
-
+        <button class="connect-with-us-cta">
+            <a href="/pages/contact/contact-us.html" class="cta-link">Let`s Talk</a> <span>&nearr;</span>
+        </button>
       </div>
     </section>
+    </main>
 
-  </main>
+    <!-- FOOTER START -->
+    <footer class="site-footer">
+      <div class="footer-main">
+        <!-- FOOTER LOGO -->
+        <div class="footer-brand">
+          <a href="/index.html">
+            <img
+              src="../../images/FooterLogo.png"
+              alt="MEGVICA Globe Ventures Pvt Ltd"
+            />
+          </a>
+        </div>
 
+        <!-- COMPANY -->
+        <div class="footer-column">
+          <h2>COMPANY</h2>
 
-  <!-- FOOTER START -->
-  <footer class="site-footer">
+          <a href="/pages/company/company.html">About</a>
+          <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+          <a href="/pages/company/leadership.html">Leadership</a>
+          <a href="/pages/company/why-partner.html">Why Partner</a>
+          <a href="/pages/work/our-work.html">Our Work</a>
+        </div>
 
-    <div class="footer-main">
+        <!-- SERVICES -->
+        <div class="footer-column">
+          <h2>SERVICES</h2>
 
-      <!-- FOOTER LOGO -->
-      <div class="footer-brand">
+          <a
+            href="/pages/services/technology-engineering/technology-engineering.html"
+          >
+            Technology &amp; Engineering
+          </a>
 
-        <a href="/index.html">
-          <img
-            src="../../images/FooterLogo.png"
-            alt="MEGVICA Globe Ventures Pvt Ltd"
-          />
-        </a>
+          <a
+            href="/pages/services/design-digital-experience/design-digital-experience.html"
+          >
+            Design &amp; Digital Experience
+          </a>
 
+          <a href="/pages/services/people-consulting/people-consulting.html">
+            People &amp; Consulting
+          </a>
+
+          <a href="/pages/services/digital-growth/digital-growth.html">
+            Digital Growth
+          </a>
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="footer-column">
+          <h2>EXPLORE</h2>
+
+          <a href="/pages/industries/industries.html">Industries</a>
+          <a href="/pages/work/our-work.html">Our Work</a>
+          <a href="/pages/contact/contact-us.html">Contact Us</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-column footer-contact">
+          <h2>CONTACT</h2>
+
+          <a href="tel:+917249237880"> +91 724 923 7880 </a>
+
+          <a href="mailto:info@megvica.com"> info@megvica.com </a>
+
+          <p>
+            Gera's Imperium Gateway, A Wing, 2nd Floor, Office No. 229, Next to
+            Bhosari Metro Station, Kasarwadi, Pimpri-Chinchwad, Pune,
+            Maharashtra 411034
+          </p>
+        </div>
       </div>
 
-
-      <!-- COMPANY -->
-      <div class="footer-column">
-
-        <h2>COMPANY</h2>
-
-        <a href="/pages/company/company.html">About</a>
-        <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-        <a href="/pages/company/leadership.html">Leadership</a>
-        <a href="/pages/company/why-partner.html">Why Partner</a>
-        <a href="/pages/work/our-work.html">Our Work</a>
-
-      </div>
+      <!-- FOOTER BOTTOM -->
+      <div class="footer-bottom">
+        <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
 
 
-      <!-- SERVICES -->
-      <div class="footer-column">
+    <!-- SERVICES -->
+    <div class="footer-column">
 
-        <h2>SERVICES</h2>
+      <h2>SERVICES</h2>
 
-        <a href="/pages/services/technology-engineering/technology-engineering.html">
-          Technology &amp; Engineering
-        </a>
+      <a href="/pages/services/technology-engineering/technology-engineering.html">
+        Technology &amp; Engineering
+      </a>
 
-        <a href="/pages/services/design-digital-experience/design-digital-experience.html">
-          Design &amp; Digital Experience
-        </a>
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
+        Design &amp; Digital Experience
+      </a>
 
-        <a href="/pages/services/people-consulting/people-consulting.html">
-          People &amp; Consulting
-        </a>
+      <a href="/pages/services/people-consulting/people-consulting.html">
+        People &amp; Consulting
+      </a>
 
-        <a href="/pages/services/digital-growth/digital-growth.html">
-          Digital Growth
-        </a>
-
-      </div>
-
-
-      <!-- EXPLORE -->
-      <div class="footer-column">
-
-        <h2>EXPLORE</h2>
-
-        <a href="/pages/industries/industries.html">Industries</a>
-        <a href="/pages/work/our-work.html">Our Work</a>
-        <a href="/pages/contact/contact-us.html">Contact Us</a>
-
-      </div>
-
-
-      <!-- CONTACT -->
-      <div class="footer-column footer-contact">
-
-        <h2>CONTACT</h2>
-
-        <a href="tel:+917249237880">
-          +91 724 923 7880
-        </a>
-
-        <a href="mailto:info@megvica.com">
-          info@megvica.com
-        </a>
-
-        <p>
-          Gera's Imperium Gateway, A Wing, 2nd Floor,
-          Office No. 229, Next to Bhosari Metro Station,
-          Kasarwadi, Pimpri-Chinchwad, Pune,
-          Maharashtra 411034
-        </p>
-
-      </div>
+      <a href="/pages/services/digital-growth/digital-growth.html">
+        Digital Growth
+      </a>
 
     </div>
 
 
-    <!-- FOOTER BOTTOM -->
-    <div class="footer-bottom">
+    <!-- EXPLORE -->
+    <div class="footer-column">
 
-      <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
+      <h2>EXPLORE</h2>
 
-      <p>Ideas Today. Impact Tomorrow.</p>
+      <a href="/pages/industries/industries.html">
+        Industries
+      </a>
+
+      <a href="/pages/work/our-work.html">
+        Our Work
+      </a>
+
+      <a href="/pages/contact/contact-us.html">
+        Contact Us
+      </a>
 
     </div>
 
-  </footer>
+
+    <!-- CONTACT -->
+    <div class="footer-column footer-contact">
+
+      <h2>CONTACT</h2>
+
+      <a href="tel:+917249237880">
+        +91 724 923 7880
+      </a>
+
+      <a href="mailto:info@megvica.com">
+        info@megvica.com
+      </a>
+
+      <p>
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
+        Kasarwadi, Pimpri-Chinchwad, Pune,
+        Maharashtra 411034, <strong>India</strong>
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom">
+
+    <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
+
+    <p>Ideas Today. Impact Tomorrow.</p>
+
+  </div>
+
+</footer>
   <!-- FOOTER END -->
 
 </body>

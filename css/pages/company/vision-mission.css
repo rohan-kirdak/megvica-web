@@ -35,7 +35,7 @@ body {
 .vision-section-heading {
     max-width: 9em;
     color: var(--color-text-heading);
-    font-size: 64px;
+    font-size: 42px;
     font-weight: 700;
     line-height: 1.1;
 }
@@ -111,7 +111,7 @@ body {
 }
 
 .mission-heading h2 {
-    font-size: 64px;
+    font-size: 42px;
     line-height: 1.15;
     font-weight: 700;
     letter-spacing: -2.5px;
@@ -185,7 +185,7 @@ body {
 
 .mission-heading-hr-consulting h2 {
     color: #000103;
-    font-size: 64px;
+    font-size: 42px;
     line-height: 1.15;
     font-weight: 700;
 }
@@ -243,7 +243,7 @@ body {
     .vision-section-heading,
     .mission-heading h2,
     .mission-heading-hr-consulting h2 {
-        font-size: 48px;
+        font-size: 42px;
     }
 
     .vision-image-wrapper {
@@ -282,7 +282,7 @@ body {
     .vision-section-heading,
     .mission-heading h2,
     .mission-heading-hr-consulting h2 {
-        font-size: 36px;
+        font-size: 35px;
         letter-spacing: -1px;
     }
 
