@@ -219,6 +219,7 @@ body {
 }
 
 .connect-with-us-cta {
+  background-color: var(--white);
   width: fit-content;
   padding: 12px 20px;
   border: 1px solid var(--warm-white);
