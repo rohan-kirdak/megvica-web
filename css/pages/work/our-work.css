@@ -406,3 +406,133 @@
   }
 
 }
+
+/* =========================================
+   MEGVICA - PAGE ANIMATIONS
+   Animation Only - No Layout Changes
+========================================= */
+
+/* HERO ANIMATION */
+.page-hero__breadcrumb,
+.page-hero__content h1,
+.page-hero__content > p {
+    animation: heroReveal 0.9s ease both;
+}
+
+.page-hero__content h1 {
+    animation-delay: 0.15s;
+}
+
+.page-hero__content > p {
+    animation-delay: 0.3s;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   SCROLL REVEAL BASE
+========================================= */
+
+body.reveal-ready [data-reveal] {
+    opacity: 0;
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+body.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+
+/* =========================================
+   FEATURED SECTION
+========================================= */
+
+body.reveal-ready [data-reveal="left"] {
+    transform: translateX(-55px);
+}
+
+body.reveal-ready [data-reveal="right"] {
+    transform: translateX(55px);
+}
+
+
+/* =========================================
+   CONCEPT GALLERY
+========================================= */
+
+body.reveal-ready [data-reveal="up"] {
+    transform: translateY(40px);
+}
+
+body.reveal-ready .gallery-card[data-reveal] {
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+body.reveal-ready .gallery-card[data-reveal] .gallery-card__visual img {
+    transition: transform 0.8s ease;
+}
+
+body.reveal-ready .gallery-card.is-visible .gallery-card__visual img {
+    transform: scale(1);
+}
+
+
+/* =========================================
+   FAQ SECTION
+========================================= */
+
+body.reveal-ready [data-reveal="faq-left"] {
+    transform: translateX(-45px);
+}
+
+body.reveal-ready [data-reveal="faq-right"] {
+    transform: translateX(45px);
+}
+
+
+/* =========================================
+   CONNECT WITH US
+========================================= */
+
+body.reveal-ready [data-reveal="cta"] {
+    transform: translateY(35px) scale(0.98);
+}
+
+body.reveal-ready [data-reveal="cta"].is-visible {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    body.reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}
