@@ -26,23 +26,35 @@
    <!-- BASE -->
 <link rel="stylesheet" href="/css/base/design-system.css">
 
-<!-- LAYOUT -->
-<link rel="stylesheet" href="/css/layout/header-footer.css">
+    <!-- LAYOUT -->
+    <link rel="stylesheet" href="/css/layout/header-footer.css" />
 
-<!-- COMPONENTS -->
-<link rel="stylesheet" href="/css/components/common-hero-section.css">
-<link rel="stylesheet" href="/css/components/faq.css">
+    <!-- COMPONENTS -->
+    <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/faq.css" />
 
-<!-- PAGE SPECIFIC -->
-<link rel="stylesheet" href="/css/pages/services/service-detail.css">
-<link rel="stylesheet" href="/css/pages/services/technology-engineering.css">
+    <!-- PAGE SPECIFIC -->
+    <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
 
-<!-- COMMON JAVASCRIPT -->
-<script src="/javascript/layout/header-footer.js" defer></script>
-<script src="/javascript/components/faq.js" defer></script>
+    <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
 
+
+    <!-- BASE -->
+    <link rel="stylesheet" href="/css/base/design-system.css" />
+    <link rel="stylesheet" href="/css/pages/home/home.css" />
+    <!-- LAYOUT -->
+    <script src="/javascript/layout/header-footer.js" defer></script>
+
+    <!-- COMPONENTS -->
+    <script src="/javascript/components/faq.js" defer></script>
+
+    <!-- PAGE SPECIFIC -->
+    <script src="/javascript/pages/home.js" defer></script>
+  </head>
 <body>
-  <header class="site-header">
+    <!--header-->
+
+    <header class="site-header">
   <div class="header-inner">
 
     <a class="brand" href="/index.html" aria-label="MEGVICA home">
@@ -347,41 +359,35 @@
     </nav>
   </div>
 </header>
-  <!-- Hero -->
-  <section class="page-hero" style="--hero-image: url('https://img.magnific.com/free-photo/programming-background-with-person-working-with-codes-computer_23-2150010125.jpg?semt=ais_hybrid&w=740&q=80');">
+<section class="page-hero" style="--hero-image: url('https://assets.zyrosite.com/cdn-cgi/image/format%3Dauto%2Cw%3D768%2Ch%3D476%2Cfit%3Dcrop/cyFlmIo57IRUTCV0/0joofe-VIzuxwjLG9ZxarMS.png');">
     <div class="site-container page-hero__container">
       <div class="page-hero__content">
         <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">/</span>
-          <a href="index.html">Services</a><span aria-hidden="true">/</span>
-          <a href="index.html">Technology and Engineering</a><span aria-hidden="true">/</span>
-          <span aria-current="page">Custom Software</span>
+          <a href="/index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="/pages/services/services.html">Services</a><span aria-hidden="true">/</span>
+          <a href="/pages/services/technology-engineering/technology-engineering.html">Technology & Engineering</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Custom Software Development</span>
         </nav>
-        <h1>Custom Software</h1>
-        <p>Purpose-built applications for the work generic tools cannot fit.</p>
+        <h1>Custom Software Development for Your Business</h1>
+        <p>Software built around your business, not the other way around.</p>
       </div>
     </div>
   </section>
-
   <section class="Practical-perpectives">
     <div class="prac-heading">
-      <p class="prac-subtitle">WHY IT MATTERS</p>
-      <h2>Purpose-built applications for the work generic tools cannot fit.</h2>
-      <p class="prac-description">Useful work connects what a business needs with what its people need to do every day.
-      </p>
-      <p class="subtitle">Illustrative situation: A team needs one reliable view of its requests and decisions.</p>
-      <a href="/pages/contact/contact-us.html" class="prac-link">Talk about Custom Software <span>↗</span></a>
+      <p class="prac-subtitle">SOFTWARE THAT FITS YOUR OPERATIONS</p>
+      <h2>Replace workarounds with processes that fit.</h2>
+      <p class="prac-description">When generic tools fall short, teams rely on spreadsheets and disconnected processes. MEGVICA shapes custom software around your people, workflows and business goals.</p>
+      <p class="subtitle">A practical solution starts with understanding how your business works.</p>
+      <a href="/pages/contact/contact-us.html" class="prac-link">Discuss Your Software Needs <span>↗</span></a>
     </div>
-    <div class="prac-image"><img
-        src="https://plus.unsplash.com/premium_photo-1661281350976-59b9514e5364?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-        alt="Team collaborating around a whiteboard"></div>
+    <div class="prac-image"><img src="https://blukode.com/hcgi/platform/api/files/pbc_5808236781/iciefydyfbubt9y/chat_gpt_image_17_03_2026_16_04_13_psj5p8wmjg.png" alt="Business team reviewing workflows on a computer dashboard"></div>
   </section>
-
   <section class="connectedpers">
     <p class="prac-subtitle">SCOPE & DELIVERABLES</p>
     <div class="connectedpers1">
-      <h1>What this work can<br>include.</h1>
-      <p>A practical direction to refine around the realities of your team.</p>
+      <h1>What custom software can<br>help improve.</h1>
+      <p>Every project starts with your business needs, not a fixed feature list.</p>
     </div>
     <div class="lines">
       <hr class="line">
@@ -391,37 +397,32 @@
     <div class="connectedpers2">
       <div class="connectedpers3">
         <div class="perspect">
-          <P class="perspect-number">01 / DELIVERABLE</P>
-          <h3>Discovery map</h3>
-          <p>Make the current situation visible.</p>
+          <P class="perspect-number">01 / DISCOVERY</P>
+          <h3>Business and workflow discovery</h3>
+          <p>Understand users, tasks and operational challenges.</p>
         </div>
         <div class="perspect">
-          <P class="perspect-number">02 / DELIVERABLE</P>
-          <h3>Application architecture</h3>
-          <p>Turn the important decisions into something tangible.
+          <P class="perspect-number">02 / DEVELOPMENT</P>
+          <h3>Custom application design</h3>
+          <p>Turn requirements into useful features and user journeys.</p>
         </div>
         <div class="perspect">
-          <P class="perspect-number">03 / DELIVERABLE</P>
-          <h3>Working product scope</h3>
-          <p>Give the next phase a clear, usable direction.
+          <P class="perspect-number">03 / INTEGRATION</P>
+          <h3>Integration and future-readiness</h3>
+          <p>Assess existing systems, data needs and potential integrations.</p>
         </div>
       </div>
     </div>
   </section>
-
   <section class="Practical-perpectives">
-    <div class="prac-image"><img
-        src="https://media.istockphoto.com/id/2196235576/photo/marketing-team-analyzing-data-and-planning-new-strategy.jpg?s=612x612&w=0&k=20&c=MJJgesc4zdZDDIZc2chN1FiFMWBiW3uGSwU-xCDtJC4="
-        alt="Team collaborating around a whiteboard"></div>
+    <div class="prac-image"><img src="https://img.magnific.com/free-photo/millennial-asia-businessmen-businesswomen-meeting-brainstorming-ideas-about-new-paperwork-project-colleagues-working-together-planning-success-strategy-enjoy-teamwork-small-modern-night-office_7861-2386.jpg?semt=ais_hybrid&w=740&q=80" alt="Business professionals planning project workflows and software requirements"></div>
     <div class="prac-heading">
-      <p class="prac-subtitle">THE APPROACH</p>
-      <h2>From context to a working direction.</h2>
-      <p class="prac-description">First, understand the people and current process. Next, test a focused experience or system direction. Then agree on what should be built, measured, or handed over.
-      </p>
-      <p class="subtitle"><strong>What you get:</strong> a clearer scope, reviewable decisions, and deliverables tailored to custom software.</p>
-      <a href="#" class="prac-link">See a related illustrative case<span>↗</span></a>
+      <p class="prac-subtitle">MEGVICA'S APPROACH</p>
+      <h2>From business challenge to a defined software scope.</h2>
+      <p class="prac-description">We map existing workflows, identify bottlenecks and prioritise essential requirements. Together, we define dependencies and a practical scope before development begins.</p>
+      <p class="subtitle"><strong>Our focus:</strong> Clear priorities, defined requirements and a scope aligned with your business.</p>
+      <a href="/pages/contact/contact-us.html" class="prac-link">Discuss Your Project <span>↗</span></a>
     </div>
-
   </section>
   <!-- Connect With Us Section -->
 <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('https://img.magnific.com/free-photo/programming-background-with-person-working-with-codes-computer_23-2150010125.jpg?semt=ais_hybrid&w=740&q=80');">
@@ -439,8 +440,7 @@
     </div>
 </section>
 
-
-  <footer class="site-footer">
+<footer class="site-footer">
 
   <div class="footer-main">
 
