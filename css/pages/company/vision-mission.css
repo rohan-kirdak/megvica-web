@@ -15,12 +15,17 @@ body {
 ========================================= */
 
 .vision-content-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 80px;
     margin: 70px;
     background: var(--color-white);
+}
+
+.vision-content-container > * {
+    flex: 1;
+    min-width: 0;
 }
 
 .vision-section-label {
@@ -35,7 +40,7 @@ body {
 .vision-section-heading {
     max-width: 9em;
     color: var(--color-text-heading);
-    font-size: 42px;
+    font-size: 64px;
     font-weight: 700;
     line-height: 1.1;
 }
@@ -61,7 +66,8 @@ body {
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    justify-self: end;
+    margin-left: auto;
+    flex: 1;
 }
 
 .vision-image-wrapper img {
@@ -94,34 +100,31 @@ body {
 }
 
 .mission-header {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: end;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
     gap: 60px;
     margin-bottom: 52px;
 }
 
-.section-label {
-    display: block;
-    color: var(--color-brand-secondary);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    margin-bottom: 27px;
-}
-
-.mission-heading h2 {
-    font-size: 42px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -2.5px;
-    margin: 0;
+.mission-heading {
+    flex: 1.5;
+    min-width: 0;
 }
 
 .mission-description {
     width: 100%;
     max-width: 570px;
     padding-bottom: 5px;
+    flex: 1;
+}
+
+.mission-heading h2 {
+    font-size: 64px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -2.5px;
+    margin: 0;
 }
 
 .mission-description p {
@@ -132,14 +135,17 @@ body {
 }
 
 .mission-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 32px;
 }
 
 .mission-card {
     border-top: 2px solid #b5c1d1;
     padding-top: 25px;
+    flex: 1 1 calc((100% - 64px) / 3);
+    min-width: 0;
 }
 
 .card-number {
@@ -185,7 +191,7 @@ body {
 
 .mission-heading-hr-consulting h2 {
     color: #000103;
-    font-size: 42px;
+    font-size: 64px;
     line-height: 1.15;
     font-weight: 700;
 }
@@ -193,6 +199,8 @@ body {
 .mission-card-hr-consulting {
     border-top: 2px solid #b5c1d1;
     padding-top: 25px;
+    flex: 1 1 calc((100% - 64px) / 3);
+    min-width: 0;
 }
 
 .mission-card-hr-consulting h3 {
@@ -235,21 +243,26 @@ body {
 
 @media (max-width: 992px) {
     .vision-content-container {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         gap: 40px;
         margin: 40px;
+    }
+
+    .vision-content-container > * {
+        width: 100%;
     }
 
     .vision-section-heading,
     .mission-heading h2,
     .mission-heading-hr-consulting h2 {
-        font-size: 42px;
+        font-size: 48px;
     }
 
     .vision-image-wrapper {
         max-width: 100%;
         height: 360px;
-        justify-self: stretch;
+        margin-left: 0;
+        align-self: stretch;
     }
 
     .mission-section,
@@ -258,14 +271,21 @@ body {
     }
 
     .mission-header {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 24px;
         margin-bottom: 40px;
     }
 
-    .mission-cards {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
+    .mission-heading,
+    .mission-description {
+        width: 100%;
+        flex: none;
+    }
+
+    .mission-card,
+    .mission-card-hr-consulting {
+        flex: 1 1 calc((100% - 28px) / 2);
     }
 }
 
@@ -282,7 +302,7 @@ body {
     .vision-section-heading,
     .mission-heading h2,
     .mission-heading-hr-consulting h2 {
-        font-size: 35px;
+        font-size: 36px;
         letter-spacing: -1px;
     }
 
@@ -305,7 +325,13 @@ body {
     }
 
     .mission-cards {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         gap: 24px;
+    }
+
+    .mission-card,
+    .mission-card-hr-consulting {
+        flex: 1 1 100%;
+        width: 100%;
     }
 }
