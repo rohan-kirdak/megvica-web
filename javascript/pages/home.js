@@ -371,11 +371,10 @@ selectStage(1);
 startAutoSlide();
 
 //Shravani-Buisness//
+
 const categoryButtons = document.querySelectorAll(".category-item");
 const recommendationCards = document.querySelectorAll(".recommendation-card");
-
 let activeCardIndex = 0;
-
 // Show the selected recommendation card
 function showRecommendation(index) {
     if (
