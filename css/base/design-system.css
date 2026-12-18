@@ -1,4 +1,5 @@
 /* MEGVICA SHARED DESIGN SYSTEM */
+@import url('/css/components/animations.css');
 :root {
   /* BRAND COLORS */
   --color-brand-primary: #142e53; /* Navy */
