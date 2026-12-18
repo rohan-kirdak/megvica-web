@@ -1,0 +1,209 @@
+/* ==========================================================================
+   MEGVICA - PRODUCTION MOTION & SCROLL REVEAL SYSTEM
+   Animation-only enhancements (transform & opacity only, zero layout shifts)
+   ========================================================================== */
+
+:root {
+  --mgv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mgv-duration: 650ms;
+  --mgv-duration-fast: 480ms;
+  --mgv-delay: 0ms;
+}
+
+/* --------------------------------------------------------------------------
+   1. KEYFRAME HERO ENTRANCE (Plays immediately on load, never hides content)
+   -------------------------------------------------------------------------- */
+@keyframes mgvHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.mgv-anim-ready .hero-section .hero-subtitle,
+html.mgv-anim-ready .page-hero .page-hero__breadcrumb {
+  animation: mgvHeroFadeUp 600ms var(--mgv-ease) 40ms both;
+}
+
+html.mgv-anim-ready .hero-section h1,
+html.mgv-anim-ready .page-hero h1 {
+  animation: mgvHeroFadeUp 700ms var(--mgv-ease) 110ms both;
+}
+
+html.mgv-anim-ready .hero-section .hero-description,
+html.mgv-anim-ready .page-hero .page-hero__content > p {
+  animation: mgvHeroFadeUp 680ms var(--mgv-ease) 190ms both;
+}
+
+html.mgv-anim-ready .hero-section .hero-btn-container,
+html.mgv-anim-ready .page-hero .page-hero__actions {
+  animation: mgvHeroFadeUp 680ms var(--mgv-ease) 260ms both;
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLL-TRIGGERED REVEAL STATES (Only active when JS initializes)
+   -------------------------------------------------------------------------- */
+html.mgv-anim-ready [data-mgv-reveal] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--mgv-duration);
+  transition-timing-function: var(--mgv-ease);
+  transition-delay: var(--mgv-delay, 0ms);
+}
+
+html.mgv-anim-ready [data-mgv-reveal="up"] {
+  transform: translate3d(0, 22px, 0);
+}
+
+html.mgv-anim-ready [data-mgv-reveal="left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+html.mgv-anim-ready [data-mgv-reveal="right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+html.mgv-anim-ready [data-mgv-reveal="scale"] {
+  transform: scale(0.97);
+}
+
+html.mgv-anim-ready [data-mgv-reveal="fade"] {
+  transform: none;
+}
+
+html.mgv-anim-ready [data-mgv-reveal].mgv-is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   3. CONNECT WITH US STAGGERED CHILDREN
+   -------------------------------------------------------------------------- */
+html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal] > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 600ms var(--mgv-ease), transform 600ms var(--mgv-ease);
+}
+
+html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal].mgv-is-visible > *:nth-child(1) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 40ms;
+}
+
+html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal].mgv-is-visible > *:nth-child(2) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 120ms;
+}
+
+html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal].mgv-is-visible > *:nth-child(3) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 200ms;
+}
+
+html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal].mgv-is-visible > *:nth-child(4) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 280ms;
+}
+
+/* --------------------------------------------------------------------------
+   4. REFINED INTERACTIVE HOVER TRANSITIONS (Transform / Opacity only)
+   -------------------------------------------------------------------------- */
+.connect-with-us-cta,
+.header-cta,
+.cta-buttons {
+  transition: transform 240ms var(--mgv-ease), opacity 240ms var(--mgv-ease);
+}
+
+.connect-with-us-cta:hover,
+.header-cta:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.connect-with-us-cta:active,
+.header-cta:active {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle card hover lift & image scale where cards exist */
+[data-mgv-card] {
+  transition: transform 320ms var(--mgv-ease), opacity var(--mgv-duration) var(--mgv-ease);
+}
+
+[data-mgv-card].mgv-is-visible:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+[data-mgv-zoom] {
+  transition: transform 480ms var(--mgv-ease);
+}
+
+[data-mgv-card]:hover [data-mgv-zoom] {
+  transform: scale(1.03);
+}
+
+/* Subtle footer link micro-shift */
+.site-footer .footer-column a {
+  transition: color 180ms ease, transform 220ms var(--mgv-ease);
+}
+
+.site-footer .footer-column a:hover {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE / TABLET MOTION SIMPLIFICATION (Prevents horizontal overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html.mgv-anim-ready [data-mgv-reveal="left"],
+  html.mgv-anim-ready [data-mgv-reveal="right"] {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  html.mgv-anim-ready [data-mgv-reveal="up"] {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  :root {
+    --mgv-duration: 500ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.mgv-anim-ready .hero-section .hero-subtitle,
+  html.mgv-anim-ready .page-hero .page-hero__breadcrumb,
+  html.mgv-anim-ready .hero-section h1,
+  html.mgv-anim-ready .page-hero h1,
+  html.mgv-anim-ready .hero-section .hero-description,
+  html.mgv-anim-ready .page-hero .page-hero__content > p,
+  html.mgv-anim-ready .hero-section .hero-btn-container,
+  html.mgv-anim-ready .page-hero .page-hero__actions {
+    animation: none !important;
+  }
+
+  html.mgv-anim-ready [data-mgv-reveal],
+  html.mgv-anim-ready .connect-with-us-content[data-mgv-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-mgv-card],
+  [data-mgv-zoom],
+  .connect-with-us-cta,
+  .header-cta,
+  .site-footer .footer-column a {
+    transition: none !important;
+    transform: none !important;
+  }
+}

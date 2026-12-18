@@ -536,3 +536,20 @@ body.reveal-ready [data-reveal="cta"].is-visible {
         transform: none;
     }
 }
+
+/* GALLERY FILTER */
+
+.gallery-card.is-hidden {
+    display: none !important;
+}
+
+/* GALLERY IMAGE ZOOM */
+
+body.reveal-ready .gallery-card[data-reveal] .gallery-card__visual img {
+    transform: scale(1.05);
+    transition: transform 0.8s ease;
+}
+
+body.reveal-ready .gallery-card.is-visible .gallery-card__visual img {
+    transform: scale(1);
+}
