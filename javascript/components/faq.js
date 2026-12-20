@@ -10,3 +10,12 @@ for (let i = 0; i < acc.length; i++) {
     }
   }); 
 }
+
+(function () {
+  if (window.__megvicaAnimationsLoaded) return;
+  window.__megvicaAnimationsLoaded = true;
+  const animScript = document.createElement("script");
+  animScript.src = "/javascript/components/animations.js";
+  animScript.defer = true;
+  document.head.appendChild(animScript);
+})();

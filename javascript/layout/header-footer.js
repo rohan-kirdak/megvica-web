@@ -72,3 +72,12 @@ if (document.readyState === "loading") {
 } else {
     initializeNavigation();
 }
+
+(function () {
+    if (window.__megvicaAnimationsLoaded) return;
+    window.__megvicaAnimationsLoaded = true;
+    const animScript = document.createElement("script");
+    animScript.src = "/javascript/components/animations.js";
+    animScript.defer = true;
+    document.head.appendChild(animScript);
+})();
