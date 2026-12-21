@@ -1,11 +1,11 @@
 /* Industry Directory Section */
 .industry-directory {
     padding: 80px 72px;
-    background-color: #ffffff;
+    background-color: var(--color-white);
 }
 .section-label {
     display: block;
-    color: #0066cc;
+    color: var(--color-blue-600);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -13,7 +13,7 @@
     margin-bottom: 14px;
 }
 .industry-title {
-    color: #0f1c2e;
+    color: var(--color-navy-900);
     font-size: 48px;
     font-weight: 700;
     line-height: 1.1;
@@ -45,8 +45,8 @@
     font-size: 15px;
     font-weight: 500;
     color: #1e293b;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: 9999px; /* Creates the pill shape */
     cursor: pointer;
     transition: all 0.2s ease;
@@ -54,9 +54,9 @@
 /* Hover & Active States (Blue) */
 .filter-btn:hover,
 .filter-btn.active {
-    background-color: #0066cc;
-    color: #ffffff;
-    border-color: #0066cc;
+    background-color: var(--color-blue-600);
+    color: var(--color-white);
+    border-color: var(--color-blue-600);
 }
 .industry-grid {
     display: grid;
@@ -102,7 +102,7 @@
 }
 
 .card-front {
-    background-color: #0f1c2e;
+    background-color: var(--color-navy-900);
     transform: rotateY(0deg);
 }
 
@@ -139,13 +139,13 @@
 }
 
 .card-front .card-name {
-    color: #ffffff;
+    color: var(--color-white);
     margin: 0;
 }
 
 .card-back {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     transform: rotateY(180deg);
     display: flex;
     flex-direction: column;
@@ -155,11 +155,11 @@
 }
 
 .card-back .card-category {
-    color: #0066cc;
+    color: var(--color-blue-600);
 }
 
 .card-back .card-name {
-    color: #0f1c2e;
+    color: var(--color-navy-900);
 }
 
 .card-back .card-description {
@@ -167,11 +167,11 @@
 }
 
 .card-back .explore-link {
-    color: #0066cc;
+    color: var(--color-blue-600);
 }
 
 .card-back .explore-link::after {
-    background-color: #0066cc;
+    background-color: var(--color-blue-600);
 }
 
 .card-category {

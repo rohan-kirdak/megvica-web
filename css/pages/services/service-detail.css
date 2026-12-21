@@ -13,7 +13,7 @@
 }
 
 .prac-subtitle {
-    color: #0878d1;
+    color: var(--color-blue-600);
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 20px;
@@ -42,7 +42,7 @@
     display: inline-block;
     margin-top: 16px;
     font-weight: 700;
-    color: #0878d1;
+    color: var(--color-blue-600);
 }
 
 .prac-link span {
@@ -125,16 +125,16 @@
 
 }
 .perspect-number{
-    color: #0878d1;
+    color: var(--color-blue-600);
 }
 
 .perspect 
 
-.connectedpers.connectedpers1 h1,
+.connectedpers.connectedpers1 h2,
 .connectedpers.connectedpers1 p,
 .connectedpers.perspect h3,
 .connectedpers.perspect p {
-    color: #14233b;
+    color: var(--color-text-heading);
 }
 .prac-image video {
   width: 100%;
@@ -241,7 +241,7 @@
         gap: 12px;
     }
 
-    .connectedpers1 h1 br {
+    .connectedpers1 h2 br {
         display: none;
     }
 
