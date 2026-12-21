@@ -23,11 +23,6 @@
     <meta name="twitter:title" content="Vision &amp; Mission | MEGVICA">
     <meta name="twitter:description" content="Explore MEGVICA's vision and mission: building technology, design, and consulting solutions that create lasting, recognizable value for businesses and people.">
     <meta name="twitter:image" content="https://www.megvica.com/logo.png">
-    <!-- COMMON SEO META TAGS -->
-
-    <!-- OPEN GRAPH -->
-
-    <!-- TWITTER -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,154 +32,193 @@
     />
 
     <!-- CSS -->
-
-    <!-- LAYOUT -->
     <link rel="stylesheet" href="/css/layout/header-footer.css" />
-
-    <!-- COMPONENTS -->
     <link rel="stylesheet" href="/css/components/common-hero-section.css" />
     <link rel="stylesheet" href="/css/components/faq.css" />
-
-    <!-- PAGE SPECIFIC -->
     <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
-
     <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
-
-    <!-- BASE -->
     <link rel="stylesheet" href="/css/base/design-system.css" />
     <link rel="stylesheet" href="/css/pages/home/home.css" />
-    <!-- LAYOUT -->
+
+    <!-- JS -->
     <script src="/javascript/layout/header-footer.js" defer></script>
-
-    <!-- COMPONENTS -->
     <script src="/javascript/components/faq.js" defer></script>
-
-    <!-- PAGE SPECIFIC -->
     <script src="/javascript/pages/home.js" defer></script>
+    <script src="/javascript/pages/vision-mission-animations.js" defer></script>
   </head>
   <body>
     <header class="site-header"></header>
 
     <!-- Vision and Mission -->
+ <!-- HERO SECTION -->
+    <section
+        class="vision-hero"
+        data-bg-video="/assets/videos/vision/vision-hero.mp4"
+        style="
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            --hero-video: url('/assets/videos/vision/vision-hero.mp4');
+        "
+    >
 
-    
-<!-- Vision and Mission -->
+        <video
+            class="vision-hero__video section-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-hidden="true"
+            style="
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: 0;
+                pointer-events: none;
+                opacity: 0.45;
+            "
+        >
+            <source
+                src="/assets/videos/vision/vision-hero.mp4"
+                type="video/mp4"
+            />
+        </video>
 
+        <div
+            class="vision-hero__overlay section-bg-overlay"
+            aria-hidden="true"
+            style="
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                background: linear-gradient(
+                    180deg,
+                    rgba(20, 48, 120, 0.58) 0%,
+                    rgba(5, 13, 34, 0.82) 100%
+                );
+            "
+        ></div>
+
+        <div
+            class="site-container page-hero__container"
+            style="position: relative; z-index: 2;"
+        >
+            <div class="page-hero__content">
+
+                <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+                    <a href="/index.html">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="/pages/company/company.html">Company</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Vision &amp; Mission</span>
+                </nav>
+
+                <h1>Progress should create value people can recognise.</h1>
+
+                <p>
+                    Our direction is shaped by practical outcomes, thoughtful
+                    decisions and respect for the people involved.
+                </p>
+
+            </div>
+        </div>
+
+    </section>
 <section class="vision-mission-section">
+    <!-- VISION SECTION -->
+    <section
+        class="vision-section"
+    >
 
-  <!-- HERO SECTION -->
-  <section
-    class="page-hero"
-    style="--hero-image: url('/assets/images/company/vision-hero.jpg')"
-  >
-    <div class="site-container page-hero__container">
-      <div class="page-hero__content">
-        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-          <a href="/index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="/pages/company/company.html">Company</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Vision &amp; Mission</span>
-        </nav>
+        <div class="vision-content-container">
 
-        <h1>Progress should create value people can recognise.</h1>
+            <div class="vision-text-content">
 
-        <p>
-          Our direction is shaped by practical outcomes, thoughtful decisions
-          and respect for the people involved.
-        </p>
-      </div>
-    </div>
-  </section>
+                <p class="vision-section-label">OUR VISION</p>
 
+                <h2 class="vision-section-heading">
+                    A future where capability creates opportunity.
+                </h2>
 
+                <p class="vision-description">
+                    We see businesses achieving more when useful technology,
+                    capable teams and meaningful customer connections work
+                    together. MEGVICA's vision is to contribute to that
+                    environment—where organisations can access relevant
+                    expertise, respond to change and make improvements that
+                    matter to their customers, employees and operations.
+                </p>
 
-  <!-- VISION SECTION -->
-  <div class="vision-content-container">
+            </div>
 
-    <div class="vision-text-content">
-      <p class="vision-section-label">OUR VISION</p>
+            <div class="vision-image-wrapper">
 
-      <h2 class="vision-section-heading">
-        A future where capability creates opportunity.
-      </h2>
+                <img
+                    class="vision-section-image"
+                    src="/assets/images/company/vision-mission-ou-vision.jpg"
+                    alt="Team reviewing a transformation plan"
+                />
 
-      <p class="vision-description">
-        We see businesses achieving more when useful technology, capable
-        teams and meaningful customer connections work together. MEGVICA's
-        vision is to contribute to that environment—where organisations can
-        access relevant expertise, respond to change and make improvements
-        that matter to their customers, employees and operations.
-      </p>
-    </div>
+            </div>
 
-    <div class="vision-image-wrapper">
-      <img
-        class="vision-section-image"
-        src="/assets/images/company/vision-mission-ou-vision.jpg"
-        alt="Team reviewing a transformation plan"
-      />
-    </div>
-
-  </div>
-
-  <!-- MISSION SECTION -->
-  <section class="mission-section">
-
-    <div class="mission-container">
-
-      <div class="mission-header">
-
-        <div class="mission-heading">
-          <span class="section-label">OUR MISSION</span>
-
-          <h2>
-            Turn business requirements into considered solutions.
-          </h2>
         </div>
 
-        <div class="mission-description">
-          <p>
-            Our mission is to understand organisational goals, bring the
-            right expertise, and deliver tailored solutions across digital
-            engineering, HR, workforce services, and digital marketing.
-          </p>
+    </section>
+    <!-- MISSION SECTION -->
+    <section
+        class="mission-section"
+        data-bg-video="/assets/videos/vision/vision2.mp4"
+    >
+        <div class="mission-container">
+
+            <div class="mission-header">
+                <div class="mission-heading">
+                    <span class="section-label">OUR MISSION</span>
+                    <h2>
+                        Turn business requirements into considered solutions.
+                    </h2>
+                </div>
+                <div class="mission-description">
+                    <p>
+                        Our mission is to understand organisational goals,
+                        bring the right expertise, and deliver tailored
+                        solutions across digital engineering, HR, workforce
+                        services, and digital marketing.
+                    </p>
+                </div>
+            </div>
+            <div class="mission-cards">
+                <div class="mission-card">
+                    <span class="card-number">01</span>
+                    <h3>Listen with intent</h3>
+                    <p>
+                        Understand the context, not just the requested
+                        deliverable.
+                    </p>
+                </div>
+                <div class="mission-card">
+                    <span class="card-number">02</span>
+                    <h3>Apply the right expertise</h3>
+                    <p>
+                        Match the response to the need rather than defaulting
+                        to a standard package.
+                    </p>
+                </div>
+                <div class="mission-card">
+                    <span class="card-number">03</span>
+                    <h3>Keep outcomes in view</h3>
+                    <p>
+                        Consider how the solution will be used, managed and
+                        improved.
+                    </p>
+                </div>
+              </div>
         </div>
 
-      </div>
-
-      <div class="mission-cards">
-
-        <div class="mission-card">
-          <span class="card-number">01</span>
-          <h3>Listen with intent</h3>
-          <p>
-            Understand the context, not just the requested deliverable.
-          </p>
-        </div>
-
-        <div class="mission-card">
-          <span class="card-number">02</span>
-          <h3>Apply the right expertise</h3>
-          <p>
-            Match the response to the need rather than defaulting to a
-            standard package.
-          </p>
-        </div>
-
-        <div class="mission-card">
-          <span class="card-number">03</span>
-          <h3>Keep outcomes in view</h3>
-          <p>
-            Consider how the solution will be used, managed and improved.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
+    </section>
 
 </section>
 

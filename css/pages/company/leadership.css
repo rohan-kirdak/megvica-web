@@ -10,6 +10,11 @@
   --color-text-muted: #858e99;
   --color-brand-accent: #3979bd;
   --color-border: #d7dce3;
+
+  /* Scoped leader motion tokens */
+  --leader-cyan: #38bdf8;
+  --leader-blue: #0077ff;
+  --leader-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -49,7 +54,7 @@ body {
 
 .section-label {
   display: block;
-  margin: 0px;
+  margin: 0;
   color: var(--color-brand-accent);
   font-size: 12px;
   font-weight: 700;
@@ -98,7 +103,7 @@ body {
 }
 
 /* =====================================================
-   04. DIRECTOR IMAGE & PLACEHOLDER
+   04. DIRECTOR IMAGE & MOTION
 ===================================================== */
 
 .director-image {
@@ -107,7 +112,40 @@ body {
   max-width: 430px;
   aspect-ratio: 0.85 / 1;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(23, 38, 59, 0.12);
+  border: 1px solid rgba(57, 121, 189, 0.22);
+  transition:
+    box-shadow 0.5s var(--leader-ease),
+    border-color 0.5s var(--leader-ease);
+}
+
+/* Subtle cyan rim sheen on hover */
+.director-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.28) 0%,
+    transparent 45%,
+    rgba(0, 119, 255, 0.18) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--leader-ease);
+}
+
+.director-image:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow:
+    0 24px 56px rgba(0, 119, 255, 0.22),
+    0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+
+.director-image:hover::after {
+  opacity: 1;
 }
 
 .director-photo {
@@ -116,16 +154,32 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.45s ease;
-  transform-origin: center;
+  transform-origin: 50% 20%;
+  will-change: transform;
+  animation: leaderKenBurns 14s ease-in-out infinite alternate;
+  transition: transform 0.65s var(--leader-ease);
 }
 
-/* Move or zoom only the photo inside the frame */
-.director-image:hover .director-photo {
-  transform: scale(1.06) translateY(-6px);
+.director-profile-second .director-photo {
+  animation-delay: -7s;
 }
+
+.director-image:hover .director-photo {
+  animation-play-state: paused;
+  transform: scale(1.07) translateY(-6px);
+}
+
+@keyframes leaderKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0, -1.8%, 0);
+  }
+}
+
 /* =====================================================
-   05. DIRECTOR INFORMATION
+   05. DIRECTOR INFORMATION & STAGGERED TRANSITIONS
 ===================================================== */
 
 .director-information {
@@ -137,10 +191,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px; /* Controls both top and bottom spacing equally */
+  gap: 12px;
 }
 
-/* Remove all conflicting margins & extra line-height space */
 .director-heading-group .section-label,
 .director-heading-group .director-name,
 .director-heading-group h2,
@@ -154,7 +207,7 @@ body {
 .director-information h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(26px, 3.0vw, 36px);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.8px;
@@ -169,11 +222,15 @@ body {
   line-height: 1.4;
 }
 
+/* Animated cyan divider rule */
 .director-divider {
   width: 100%;
-  height: 1px;
+  height: 2px;
   margin: 18px 0;
-  background-color: var(--color-border);
+  background: linear-gradient(90deg, var(--leader-blue), var(--leader-cyan), transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.8s var(--leader-ease) 0.22s;
 }
 
 .director-description {
@@ -190,6 +247,65 @@ body {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
+}
+
+/* Reveal states (only active when JS adds .leader-motion-ready) */
+.leader-motion-ready .director-image,
+.leader-motion-ready .director-heading-group .section-label,
+.leader-motion-ready .director-heading-group .director-name,
+.leader-motion-ready .director-heading-group .director-role,
+.leader-motion-ready .director-description {
+  opacity: 0;
+  transition:
+    opacity 0.75s var(--leader-ease),
+    transform 0.75s var(--leader-ease);
+}
+
+.leader-motion-ready .director-image {
+  transform: translate3d(-28px, 18px, 0) scale(0.98);
+}
+
+.leader-motion-ready .director-profile-second .director-image {
+  transform: translate3d(28px, 18px, 0) scale(0.98);
+}
+
+.leader-motion-ready .director-heading-group .section-label,
+.leader-motion-ready .director-heading-group .director-name,
+.leader-motion-ready .director-heading-group .director-role,
+.leader-motion-ready .director-description {
+  transform: translate3d(24px, 0, 0);
+}
+
+.leader-motion-ready .director-profile-second .director-heading-group .section-label,
+.leader-motion-ready .director-profile-second .director-heading-group .director-name,
+.leader-motion-ready .director-profile-second .director-heading-group .director-role,
+.leader-motion-ready .director-profile-second .director-description {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.leader-motion-ready .director-profile.is-revealed .director-image,
+.leader-motion-ready .director-profile.is-revealed .director-heading-group .section-label,
+.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-name,
+.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-role,
+.leader-motion-ready .director-profile.is-revealed .director-description {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-name {
+  transition-delay: 0.08s;
+}
+
+.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-role {
+  transition-delay: 0.16s;
+}
+
+.leader-motion-ready .director-profile.is-revealed .director-divider {
+  transform: scaleX(1);
+}
+
+.leader-motion-ready .director-profile.is-revealed .director-description {
+  transition-delay: 0.28s;
 }
 
 /* =====================================================
@@ -227,10 +343,26 @@ body {
 }
 
 /* =====================================================
-   07. RESPONSIVE BREAKPOINTS
+   07. RESPONSIVE & REDUCED MOTION
 ===================================================== */
 
-/* Tablets & Small Laptops */
+@media (prefers-reduced-motion: reduce) {
+  .director-photo {
+    animation: none;
+  }
+
+  .leader-motion-ready .director-image,
+  .leader-motion-ready .director-heading-group .section-label,
+  .leader-motion-ready .director-heading-group .director-name,
+  .leader-motion-ready .director-heading-group .director-role,
+  .leader-motion-ready .director-description,
+  .leader-motion-ready .director-divider {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 900px) {
   .directors-header {
     gap: 24px;
@@ -246,7 +378,6 @@ body {
   }
 }
 
-/* Mobile & Portrait Tablets */
 @media (max-width: 768px) {
   .directors-header {
     grid-template-columns: 1fr;
@@ -264,7 +395,6 @@ body {
     gap: 28px;
   }
 
-  /* Stack image above text on mobile for alternating layouts */
   .director-profile-second .director-image {
     order: 1;
   }
@@ -283,7 +413,6 @@ body {
   }
 }
 
-/* Small Mobile */
 @media (max-width: 480px) {
   .leadership-hero {
     min-height: 400px;
