@@ -237,7 +237,62 @@ body {
     object-position: center;
 }
 
-/*FAQ section CSS*/
+/* Contact Us - Video Hero */
+.page-hero--video {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: none;
+}
+
+.page-hero--video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(7, 19, 43, 0.88),
+        rgba(7, 19, 43, 0.48)
+    );
+
+    pointer-events: none;
+}
+
+.page-hero__video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.page-hero--video .page-hero__container {
+    position: relative;
+    z-index: 2;
+}
+
+.iti {
+    width: 100%;
+}
+
+.iti input[type="tel"] {
+    width: 100%;
+}
+
+.iti__country-list {
+    z-index: 20;
+}
+
+.iti__search-input::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+}
 
 /* RESPONSIVE LAYOUT */
 @media (max-width: 1100px) {
@@ -245,7 +300,7 @@ body {
         gap: clamp(32px, 4vw, 48px);
     }
 
-    .left-container {
+    .cnt-us-form-section-left-container {
         padding: 48px 32px;
     }
 }
@@ -290,7 +345,7 @@ body {
         padding-left: 0;
     }
 
-    .scnt-us-form-section-right-container-image {
+    .cnt-us-form-section-right-container-image {
         width: 100%;
     }
 }
@@ -340,7 +395,7 @@ body {
         justify-content: center;
     }
 
-    .right-container {
+    .cnt-us-form-section-right-container {
         gap: 0.9rem;
     }
 

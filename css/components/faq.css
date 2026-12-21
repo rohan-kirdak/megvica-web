@@ -13,7 +13,7 @@
   --sky-blue: #a9d9ff;
 
   --section-label-font-weight: 500;
-  --section-heading-font-weight: 600;
+  --section-heading-font-weight: 700;
   --section-body-paragrapgh-weight: 400;
 }
 
@@ -58,10 +58,13 @@ body {
 }
 
 .faq-section-label {
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
   color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0 0 24px;
+    
 }
-
 .faq-section-heading {
   font-size: 28px;
   color: var(--ink);
@@ -127,7 +130,7 @@ body {
 
 .accordion {
   font-weight: var(--section-body-paragrapgh-weight);
-  color: #14233b;
+  color: var(--ink);
   background-color: var(--white);
   cursor: pointer;
   padding: 20px;
@@ -137,10 +140,16 @@ body {
   outline: none;
 }
 
-.panel-active,
 .accordion:hover {
   background-color: var(--soft-platinum);
   color: var(--blue);
+  font-weight: var(--section-heading-font-weight);
+}
+
+.accordion.panel-active, .accordion.panel-active:hover {
+  background-color: var(--soft-platinum);
+  font-weight: var(--section-heading-font-weight);
+  color: var(--navy-deep);
 }
 
 .accordion:after {
@@ -169,11 +178,8 @@ body {
 
 /* Connect With Us Section */
 .connect-with-us-section {
-  background-image:
-    linear-gradient(rgba(3, 29, 59, 0.65), rgba(3, 29, 59, 0.65)),
-    url("https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=");
   background-size: cover;
-  background-position: center;
+  background-position: center 48%;
   background-repeat: no-repeat;
   position: relative;
   z-index: 0;
@@ -181,7 +187,7 @@ body {
 
 .connect-with-us-content {
   min-width: 0;
-  width: 40%;
+  width: min(700px, 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -193,13 +199,16 @@ body {
 
 .connect-with-us-label {
   color: var(--sky-blue);
-  font-weight: var(--section-label-font-weight);
+  font-weight: var(--section-heading-font-weight);
+  font-size:12px;
+  letter-spacing: 2px;
+  margin: 0 0 24px;
 }
 
 .connect-with-us-heading {
   color: var(--white);
   font-weight: 700;
-  font-size: 56px;
+  font-size: 42px;
   width: max-content;
   max-width: none;
 }
@@ -210,6 +219,7 @@ body {
 }
 
 .connect-with-us-cta {
+  background-color: var(--white);
   width: fit-content;
   padding: 12px 20px;
   border: 1px solid var(--warm-white);
