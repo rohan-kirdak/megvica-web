@@ -205,37 +205,37 @@ const processStages = [
     {
         title: "Discover",
         description: "Understand the people, decisions, and constraints behind the brief.",
-        image: "images/Discover.jpg"
+        image: "/assets/images/home/Discover.jpg"
     },
     {
         title: "Strategize",
         description: "Define the goals, scope, and roadmap that guide every decision.",
-        image: "images/Strategize.jpg"
+        image: "/assets/images/home/Strategize.jpg"
     },
     {
         title: "Design",
         description: "Shape the experience, interface, and structure before any build begins.",
-        image: "images/Design.jpg"
+        image: "/assets/images/home/Design.jpg"
     },
     {
         title: "Develop",
         description: "Build around the agreed experience and integrations.",
-        image: "images/Develop.jpg"
+        image: "/assets/images/home/Develop.jpg"
     },
     {
         title: "Validate",
         description: "Test performance, accessibility, and quality against the brief.",
-        image: "images/Validate.jpg"
+        image: "/assets/images/home/Validate.jpg"
     },
     {
         title: "Deploy",
         description: "Release carefully with monitoring and a clear rollback path.",
-        image: "images/Deploy.jpg"
+        image: "/assets/images/home/Deploy.jpg"
     },
     {
         title: "Support",
         description: "Maintain, measure, and improve after launch.",
-        image: "images/Support.jpg"
+        image: "/assets/images/home/Support.jpg"
     }
 ];
 
