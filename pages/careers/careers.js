@@ -71,3 +71,27 @@ document.querySelectorAll(".seat.open").forEach((s) => {
 });
 
 show("All");
+
+// Scroll-triggered one-by-one reveal for "How hiring works"
+const hireSection = document.querySelector(".hire");
+if (hireSection) {
+  const reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    hireSection.classList.add("is-anim-ready");
+    const hireObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            hireSection.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    hireObserver.observe(hireSection);
+  }
+}

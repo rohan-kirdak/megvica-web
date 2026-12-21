@@ -1,4 +1,4 @@
-// INITIAL MEGVICA REUSABLE HEADER FOOTER & RESPONSIVE NAVIGATION
+// MEGVICA REUSABLE HEADER, FOOTER & RESPONSIVE NAVIGATION
 const HEADER_TEMPLATE = `
   <div class="header-inner">
     <a class="brand" href="/index.html" aria-label="MEGVICA home">
@@ -23,114 +23,140 @@ const HEADER_TEMPLATE = `
       id="primary-navigation"
       aria-label="Main navigation"
     >
-      <a class="nav-link" href="/index.html">Home</a>
-
       <!-- COMPANY -->
       <div class="nav-item has-mega-menu">
-        <button class="nav-link nav-trigger" type="button" aria-expanded="false">
-          Company <span class="chevron" aria-hidden="true"></span>
-        </button>
+        <div class="nav-trigger-row">
+          <a class="nav-link" href="/pages/company/company.html">Company</a>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-label="Toggle Company menu">
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
 
         <div class="mega-menu company-menu">
           <div class="mega-column">
-            <h3>COMPANY</h3>
-            <a href="/pages/company/company.html">About</a>
-            <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-            <a href="/pages/company/leadership.html">Leadership</a>
-            <a href="/pages/company/why-partner.html">Why Partner</a>
-            <a href="/pages/careers/careers.html">Careers</a>
+            <div class="mega-links">
+              <a href="/pages/company/company.html">About</a>
+              <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+              <a href="/pages/company/leadership.html">Leadership</a>
+              <a href="/pages/company/why-partner.html">Why Partner</a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- SERVICES -->
       <div class="nav-item has-mega-menu">
-        <button class="nav-link nav-trigger" type="button" aria-expanded="false">
-          Services <span class="chevron" aria-hidden="true"></span>
-        </button>
+        <div class="nav-trigger-row">
+          <a class="nav-link" href="/pages/services/services.html">Services</a>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-label="Toggle Services menu">
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
 
         <div class="mega-menu services-menu">
-          <!-- TECHNOLOGY & ENGINEERING -->
-          <div class="mega-column is-active">
-            <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-            <div class="mega-links">
-              <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
-              <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
-              <a href="/pages/services/technology-engineering/erp-crm.html">ERP &amp; CRM</a>
-              <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
-              <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
-              <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
-              <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+          <div class="services-grid">
+            <!-- 1. IT SOLUTIONS (WIDEST, TWO SUB-COLUMNS) -->
+            <div class="services-col services-col--it">
+              <div class="services-col__head">
+                <a class="mega-col-title" href="/pages/services/technology-engineering/technology-engineering.html">IT Solutions</a>
+                <button class="mega-acc-toggle" type="button" aria-expanded="false" aria-label="Toggle IT Solutions menu">
+                  <span class="chevron" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="services-col__body services-subgrid">
+                <div class="services-subcol">
+                  <a class="mega-sub-title" href="/pages/services/technology-engineering/technology-engineering.html">TECHNOLOGY &amp; ENGINEERING</a>
+                  <div class="mega-links">
+                    <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
+                    <a href="/pages/services/technology-engineering/erp-crm.html">ERP &amp; CRM</a>
+                    <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
+                    <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
+                    <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+                    <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+                  </div>
+                </div>
+
+                <div class="services-subcol">
+                  <a class="mega-sub-title" href="/pages/services/design-digital-experience/design-digital-experience.html">DESIGN &amp; EXPERIENCE</a>
+                  <div class="mega-links">
+                    <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
+                    <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
+                    <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
+                    <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. HR SOLUTIONS -->
+            <div class="services-col services-col--hr">
+              <div class="services-col__head">
+                <a class="mega-col-title" href="/pages/services/people-consulting/people-consulting.html">HR Solutions</a>
+                <button class="mega-acc-toggle" type="button" aria-expanded="false" aria-label="Toggle HR Solutions menu">
+                  <span class="chevron" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="services-col__body">
+                <div class="mega-links">
+                  <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+                  <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+                  <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. DIGITAL MARKETING -->
+            <div class="services-col services-col--growth">
+              <div class="services-col__head">
+                <a class="mega-col-title" href="/pages/services/digital-growth/digital-growth.html">Digital Marketing</a>
+                <button class="mega-acc-toggle" type="button" aria-expanded="false" aria-label="Toggle Digital Marketing menu">
+                  <span class="chevron" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="services-col__body">
+                <div class="mega-links">
+                  <a href="/pages/services/digital-growth/seo.html">SEO</a>
+                  <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
+                  <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
+                  <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
+                  <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
+                  <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- DESIGN & DIGITAL EXPERIENCE -->
-          <div class="mega-column">
-            <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-            <div class="mega-links">
-              <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
-              <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
-              <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
-              <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
-              <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
-              <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
-            </div>
-          </div>
-
-          <!-- PEOPLE & CONSULTING -->
-          <div class="mega-column">
-            <h3>PEOPLE &amp; CONSULTING</h3>
-            <div class="mega-links">
-              <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
-              <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
-              <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
-              <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
-            </div>
-          </div>
-
-          <!-- DIGITAL GROWTH -->
-          <div class="mega-column">
-            <h3>DIGITAL GROWTH</h3>
-            <div class="mega-links">
-              <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
-              <a href="/pages/services/digital-growth/seo.html">SEO</a>
-              <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
-              <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
-              <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
-              <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
-            </div>
-          </div>
-
-          <!-- EXPLORE -->
-          <div class="mega-column">
-            <h3>EXPLORE</h3>
-            <div class="mega-links">
-              <a href="/pages/services/services.html">All Services</a>
-              <a href="/pages/services/solutions.html">Solutions</a>
-            </div>
+          <div class="services-bottom-strip">
+            <a href="/pages/services/solutions.html">Solutions <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
 
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
-        <button class="nav-link nav-trigger" type="button" aria-expanded="false">
-          Industries <span class="chevron" aria-hidden="true"></span>
-        </button>
+        <div class="nav-trigger-row">
+          <a class="nav-link" href="/pages/industries/industries.html">Industries</a>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-label="Toggle Industries menu">
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
 
         <div class="mega-menu industries-menu">
           <div class="mega-column">
-            <h3>OUR FOCUS</h3>
-            <a href="/pages/industries/industries.html">All Industries</a>
-            <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
-            <a href="/pages/industries/manufacturing.html">Manufacturing</a>
-            <a href="/pages/industries/education.html">Education</a>
-            <a href="/pages/industries/healthcare.html">Healthcare</a>
-            <a href="/pages/industries/finance.html">Finance</a>
-            <a href="/pages/industries/real-estate.html">Real Estate</a>
-            <a href="/pages/industries/professional-services.html">Professional Services</a>
-            <a href="/pages/industries/hospitality.html">Hospitality</a>
-            <a href="/pages/industries/startups.html">Startups</a>
+            <div class="mega-links industries-links">
+              <a href="/pages/industries/retail-ecommerce.html">Retail &amp; E-commerce</a>
+              <a href="/pages/industries/manufacturing.html">Manufacturing</a>
+              <a href="/pages/industries/education.html">Education</a>
+              <a href="/pages/industries/healthcare.html">Healthcare</a>
+              <a href="/pages/industries/finance.html">Finance</a>
+              <a href="/pages/industries/real-estate.html">Real Estate</a>
+              <a href="/pages/industries/professional-services.html">Professional Services</a>
+              <a href="/pages/industries/hospitality.html">Hospitality</a>
+              <a href="/pages/industries/startups.html">Startups</a>
+            </div>
           </div>
         </div>
       </div>
@@ -143,15 +169,16 @@ const HEADER_TEMPLATE = `
 
       <!-- LET'S TALK -->
       <a class="header-cta" href="/pages/contact/contact-us.html">
-      Let's Talk
-
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd"
+        Let's Talk
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd"
             d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
             clip-rule="evenodd">
-        </path>
-    </svg>
-</a>
+          </path>
+        </svg>
+      </a>
+    </nav>
+  </div>
 `;
 
 const FOOTER_TEMPLATE = `
@@ -247,47 +274,39 @@ function initializeNavigation() {
 
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNavigation = document.querySelector(".primary-navigation");
-  const dropdownItems = document.querySelectorAll(".has-mega-menu");
-  const serviceColumns = document.querySelectorAll(".services-menu .mega-column");
-  const MOBILE_BREAKPOINT = 1024;
+  const dropdownItems = Array.from(document.querySelectorAll(".has-mega-menu"));
+  const serviceCols = Array.from(document.querySelectorAll(".services-col"));
+  const MOBILE_BREAKPOINT = 1199;
+  const HOVER_CLOSE_DELAY = 160;
 
-  function setActiveServiceColumn(activeColumn) {
-    serviceColumns.forEach((column) => {
-      column.classList.toggle("is-active", column === activeColumn);
+  let hoverCloseTimer = null;
+
+  function closeServiceAccordions(exceptCol = null) {
+    serviceCols.forEach((col) => {
+      if (col !== exceptCol) {
+        col.classList.remove("is-open");
+        col.querySelector(".mega-acc-toggle")?.setAttribute("aria-expanded", "false");
+      }
     });
   }
-
-  serviceColumns.forEach((column) => {
-    column.addEventListener("mouseenter", () => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) {
-        setActiveServiceColumn(column);
-      }
-    });
-
-    column.addEventListener("focusin", () => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) {
-        setActiveServiceColumn(column);
-      }
-    });
-
-    column.querySelector("h3")?.addEventListener("click", (event) => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) {
-        event.stopPropagation();
-        setActiveServiceColumn(column);
-      }
-    });
-  });
 
   function closeDropdowns(exceptItem = null) {
     dropdownItems.forEach((item) => {
       if (item !== exceptItem) {
         item.classList.remove("is-open");
         item.querySelector(".nav-trigger")?.setAttribute("aria-expanded", "false");
-        if (item.querySelector(".services-menu") && serviceColumns.length) {
-          setActiveServiceColumn(serviceColumns[0]);
-        }
       }
     });
+    if (!exceptItem) {
+      closeServiceAccordions();
+    }
+  }
+
+  function openDropdown(item) {
+    clearTimeout(hoverCloseTimer);
+    closeDropdowns(item);
+    item.classList.add("is-open");
+    item.querySelector(".nav-trigger")?.setAttribute("aria-expanded", "true");
   }
 
   function setMobileMenuState(isOpen) {
@@ -313,13 +332,46 @@ function initializeNavigation() {
   dropdownItems.forEach((item) => {
     const trigger = item.querySelector(".nav-trigger");
     if (!trigger) return;
+
+    item.addEventListener("mouseenter", () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        openDropdown(item);
+      }
+    });
+
+    item.addEventListener("mouseleave", () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = setTimeout(() => {
+          item.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }, HOVER_CLOSE_DELAY);
+      }
+    });
+
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
       const willOpen = !item.classList.contains("is-open");
-      closeDropdowns(item);
-      item.classList.toggle("is-open", willOpen);
-      trigger.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen) {
+        openDropdown(item);
+      } else {
+        closeDropdowns();
+      }
+    });
+  });
+
+  // Below 1200px: Services shows 3 accordions, one open at a time, via separate arrow button
+  serviceCols.forEach((col) => {
+    const accBtn = col.querySelector(".mega-acc-toggle");
+    if (!accBtn) return;
+    accBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const willOpen = !col.classList.contains("is-open");
+      closeServiceAccordions(col);
+      col.classList.toggle("is-open", willOpen);
+      accBtn.setAttribute("aria-expanded", String(willOpen));
     });
   });
 
@@ -341,7 +393,7 @@ function initializeNavigation() {
     }
   });
 
-  // Reset mobile menu state cleanly when resizing above tablet breakpoint
+  // Reset mobile menu state cleanly when resizing above 1200px breakpoint
   window.addEventListener("resize", () => {
     if (window.innerWidth > MOBILE_BREAKPOINT) {
       setMobileMenuState(false);

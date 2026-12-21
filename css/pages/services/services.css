@@ -73,7 +73,7 @@
 WHITE BACKGROUND*/
 .tech-services .service-content,
 .people-services .service-content {
-    background-color: #FFFFFF;
+    background-color: var(--color-white);
 }
 .tech-services .sub-heading,
 .people-services .sub-heading {
@@ -81,11 +81,11 @@ WHITE BACKGROUND*/
 }
 .tech-services .section-heading1,
 .people-services .section-heading1 {
-    color: #14233B;
+    color: var(--color-text-heading);
 }
 .tech-services .body-para,
 .people-services .body-para {
-    color: #526479;
+    color: var(--color-text-body);
 }
 .tech-services .service-type a,
 .people-services .service-type a {
@@ -103,7 +103,7 @@ WHITE BACKGROUND*/
 }
 .design-services .section-heading2,
 .digital-service .section-heading2 {
-    color: #FFFFFF;
+    color: var(--color-white);
 }
 .design-services .body-para,
 .digital-service .body-para {
@@ -111,7 +111,7 @@ WHITE BACKGROUND*/
 }
 .design-services .service-type a,
 .digital-service .service-type a {
-    color: #FFFFFF;
+    color: var(--color-white);
     text-decoration-color: #AABCD0;
 }
 /*SUBHEADINGS*/

@@ -2,62 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* =========================================
-       1. HERO BLUEPRINT SPLIT REVEAL & SCALING
-    ========================================= */
-    const heroStage = document.querySelector(".our-work-hero__stage");
-    const heroRange = document.querySelector(".our-work-hero__range");
-    if (heroStage) {
-        function updateHeroScale() {
-            const w = heroStage.clientWidth;
-            if (w > 0) {
-                heroStage.style.setProperty("--erp-scale", String(w / 1000));
-            }
-        }
-
-        function setSplit(percent) {
-            const clamped = Math.max(0, Math.min(100, percent));
-            heroStage.style.setProperty("--split", `${clamped.toFixed(2)}%`);
-            if (heroRange) {
-                heroRange.value = String(Math.round(clamped));
-            }
-        }
-
-        function updateFromClientX(clientX) {
-            const rect = heroStage.getBoundingClientRect();
-            if (!rect.width) return;
-            const pct = ((clientX - rect.left) / rect.width) * 100;
-            setSplit(pct);
-        }
-
-        heroStage.addEventListener("pointermove", (e) => {
-            if (e.pointerType === "mouse" || e.buttons > 0) {
-                updateFromClientX(e.clientX);
-            }
-        });
-
-        heroStage.addEventListener("pointerdown", (e) => {
-            updateFromClientX(e.clientX);
-        });
-
-        if (heroRange) {
-            heroRange.addEventListener("input", () => {
-                setSplit(Number(heroRange.value));
-            });
-        }
-
-        updateHeroScale();
-        setSplit(50);
-
-        if ("ResizeObserver" in window) {
-            const heroResizeObs = new ResizeObserver(updateHeroScale);
-            heroResizeObs.observe(heroStage);
-        } else {
-            window.addEventListener("resize", updateHeroScale);
-        }
-    }
-
-    /* =========================================
-       2. FEATURED ERP — CHAOS TO CONTROL
+       1. FEATURED ERP — CHAOS TO CONTROL
     ========================================= */
     const featuredSection = document.querySelector(".our-work-featured");
     const erpStage = document.querySelector(".erp-stage");

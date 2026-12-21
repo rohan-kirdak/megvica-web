@@ -3,34 +3,16 @@
 ===================================================== */
 
 :root {
-  --color-bg-page: #ffffff;
-  --color-bg-section: #f7f9fc;
-  --color-text-primary: #17263b;
-  --color-text-secondary: #606b79;
-  --color-text-muted: #858e99;
-  --color-brand-accent: #3979bd;
-  --color-border: #d7dce3;
+  --color-bg-page: var(--color-white);
+  --color-bg-section: var(--color-platinum);
+  --color-text-primary: var(--color-text-heading);
+  --color-text-secondary: var(--color-text-body);
+  --color-brand-accent: var(--color-blue-600);
 
   /* Scoped leader motion tokens */
-  --leader-cyan: #38bdf8;
-  --leader-blue: #0077ff;
+  --leader-cyan: var(--color-cyan-500);
+  --leader-blue: var(--color-blue-600);
   --leader-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-page);
 }
 
 /* =====================================================
@@ -39,7 +21,7 @@ body {
 
 .directors-section {
   width: 100%;
-  padding: clamp(50px, 7vw, 105px) clamp(20px, 5vw, 96px);
+  padding: var(--section-space) var(--page-gutter);
   background-color: var(--color-bg-section);
 }
 
@@ -47,38 +29,38 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 40px;
-  max-width: 1440px;
-  margin: 0 auto 55px;
+  gap: var(--space-12);
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-12);
 }
 
 .section-label {
   display: block;
-  margin: 0;
-  color: var(--color-brand-accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  color: var(--color-blue-600);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  line-height: var(--lh-eyebrow);
   text-transform: uppercase;
 }
 
-.directors-heading h1 {
+.directors-heading h2 {
   margin: 0;
-  color: var(--color-text-primary);
-  font-size: clamp(30px, 4vw, 55px);
+  color: var(--color-text-heading);
+  font-size: var(--fs-section-h2);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -1.3px;
+  line-height: var(--lh-section-h2);
+  letter-spacing: -0.025em;
 }
 
 .directors-intro {
-  max-width: 480px;
+  max-width: 60ch;
   margin: 0 0 0 auto;
-  color: var(--color-text-secondary);
-  font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--color-text-body);
+  font-size: var(--fs-lead);
   font-weight: 400;
-  line-height: 1.7;
+  line-height: var(--lh-lead);
 }
 
 /* =====================================================
@@ -89,8 +71,8 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(40px, 7vw, 110px);
-  max-width: 1440px;
+  column-gap: clamp(32px, 6vw, 96px);
+  max-width: var(--container-width);
   margin: 0 auto;
 }
 
