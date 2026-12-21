@@ -29,16 +29,38 @@
 
     <!-- TWITTER -->
     <!-- CSS -->
-<link rel="stylesheet" href="/css/base/design-system.css">
-<link rel="stylesheet" href="/css/layout/header-footer.css">
-<link rel="stylesheet" href="/css/components/faq.css">
-<link rel="stylesheet" href="/css/components/common-hero-section.css">
-<link rel="stylesheet" href="/css/pages/company/leadership.css">
-<link rel="stylesheet" href="/css/pages/company/vision-mission.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-<!-- JavaScript -->
-<script src="/javascript/layout/header-footer.js" defer></script>
-<script src="/javascript/components/faq.js" defer></script>
+    <!-- CSS -->
+    <!-- LAYOUT -->
+    <link rel="stylesheet" href="/css/layout/header-footer.css" />
+
+    <!-- COMPONENTS -->
+    <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/faq.css" />
+
+    <!-- PAGE SPECIFIC -->
+    <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
+
+    <link rel="stylesheet" href="/css/pages/company/vision-mission.css" />
+    <link rel="stylesheet" href="/css/pages/company/leadership.css" />
+
+    <!-- BASE -->
+    <link rel="stylesheet" href="/css/base/design-system.css" />
+    <link rel="stylesheet" href="/css/pages/home/home.css" />
+    <!-- LAYOUT -->
+    <script src="/javascript/layout/header-footer.js" defer></script>
+
+    <!-- COMPONENTS -->
+    <script src="/javascript/components/faq.js" defer></script>
+
+    <!-- PAGE SPECIFIC -->
+    <script src="/javascript/pages/home.js" defer></script>
 
   </head>
   <body>
@@ -49,21 +71,21 @@
     <!--HERO SECTION-->
     <section
       class="page-hero"
-      style="background-image: url(&quot;./images/leadership-hero.png&quot;)"
+      style="--hero-image: url(&quot;../../images/leadership-hero.png&quot;)"
+
     >
       <div class="site-container page-hero__container">
         <div class="page-hero__content">
           <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a>
+            <a href="/index.html">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="company.html">Company</a>
+            <a href="/pages/company/company.html">Company</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Leadership</span>
           </nav>
-          <h1>People behind the direction.</h1>
+          <h1>Meet the minds shaping the company.</h1>
           <p>
-            Meet the directors accountable for MEGVICA’s direction and the way
-            we work with clients.
+            An introduction to the directors responsible for guiding MEGVICA's business and priorities.
           </p>
         </div>
       </div>
@@ -75,14 +97,12 @@
         <div class="directors-heading">
           <span class="section-label">DIRECTORS</span>
           <h1>
-            Leadership you can<br />
-            speak to directly.
+            Leadership with complementary business perspectives.
           </h1>
         </div>
 
         <p class="directors-intro">
-          Good collaboration begins with knowing who is accountable for the
-          conversation.
+          MEGVICA brings together diverse expertise and perspectives to develop services, strengthen relationships and respond to business opportunities.
         </p>
       </div>
 
@@ -91,8 +111,8 @@
         
 <div class="director-image">
   <img
-    src="./images/leader-profile.png"
-    alt="Portrait of Director Name"
+    src="../../images/Pramod-Behara.png"
+    alt="Pramod Behera, Director of MEGVICA Global Ventures."
     class="director-photo"
   />
 </div>
@@ -112,16 +132,7 @@
           <div class="director-divider"></div>
 
           <p class="director-description">
-            [Biography placeholder] A short introduction will appear here,
-            covering the director's confirmed professional background,
-            leadership responsibilities at MEGVICA, business perspective and
-            area of contribution. Final text to be supplied and approved by the
-            director before the website is published.
-          </p>
-
-          <p class="director-note">
-            Preview content. Biography and preferred headshot to be confirmed
-            before launch.
+            Pramod Behera is involved in business development and the strategic direction of MEGVICA. His focus includes identifying opportunities, developing professional relationships and considering how the company can build relevant services around changing business requirements. This commercial perspective contributes to the way MEGVICA approaches partnerships, evaluates possibilities and plans for its continued development.
           </p>
         </div>
       </div>
@@ -143,24 +154,15 @@
           <div class="director-divider"></div>
 
           <p class="director-description">
-            [Biography placeholder] A short introduction will appear here,
-            covering the director's confirmed professional background,
-            leadership responsibilities at MEGVICA, business perspective and
-            area of contribution. Final text to be supplied and approved by the
-            director before the website is published.
-          </p>
-
-          <p class="director-note">
-            Preview content. Biography and preferred headshot to be confirmed
-            before launch.
+            Meghna Sisodia contributes an operations and people-focused perspective to MEGVICA. Her areas of focus include organisational coordination, team-related requirements and the processes that support effective business operations. This viewpoint is important to a company working across technology and workforce services, where successful outcomes depend not only on the solution itself but also on how people and teams use it in practice.
           </p>
         </div>
 
         
-<div class="director-image">
+<div class="Director-image">
   <img
-    src="./images/leader-profile.png"
-    alt="Portrait of Director Name"
+    src="../../images/leader-profile2.png"
+    alt="Meghna Sisodia, Director of MEGVICA Global Ventures."
     class="director-photo"
   />
 </div>
@@ -169,18 +171,19 @@
     </section>
 
     <!--Conversation with us Section-->
-    <section class="connect-with-us-section">
+    <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%,rgba(3, 29, 59, 0.20) 100%), url('../../images/leadership-connect.png');">
       <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
-        <h2 class="connect-with-us-heading">Connect with MEGVICA.</h2>
-        <p class="connect-with-us-description">
-          Start a direct conversation about your next project.
-        </p>
+
+        <h2 class="connect-with-us-heading">Let's create better learning journeys.</h2>
+
+        <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
+
         <button class="connect-with-us-cta">
-          Let's Talk <span>&nearr;</span>
+            <a href="/pages/contact/contact-us.html" class="cta-link">Let`s Talk</a> <span>&nearr;</span>
         </button>
-      </div>
-    </section>
+    </div>
+</section>
 
     <!--Footer-->
 
@@ -189,43 +192,88 @@
   <div class="footer-main">
 
     <div class="footer-brand">
-      <a href="index.html">
-        <img src="./images/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd" />
+      <a href="/index.html">
+        <img
+          src="/images/FooterLogo.png"
+          alt="MEGVICA Globe Ventures Pvt Ltd"
+        >
       </a>
     </div>
 
+
     <!-- COMPANY -->
     <div class="footer-column">
+
       <h2>COMPANY</h2>
-      <a href="company.html">About</a>
-      <a href="visionMission.html">Vision &amp; Mission</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="why-partner.html">Why Partner</a>
-      <a href="our-work.html">Our Work</a>
+
+      <a href="/pages/company/company.html">About</a>
+
+      <a href="/pages/company/vision-mission.html">
+        Vision &amp; Mission
+      </a>
+
+      <a href="/pages/company/leadership.html">
+        Leadership
+      </a>
+
+      <a href="/pages/company/why-partner.html">
+        Why Partner
+      </a>
+
+      <a href="/pages/work/our-work.html">
+        Our Work
+      </a>
+
     </div>
+
 
     <!-- SERVICES -->
     <div class="footer-column">
+
       <h2>SERVICES</h2>
-      <a href="services.html">All Services</a>
-      <a href="technology-engineering.html">Engineering</a>
-      <a href="design-digital-experience.html">Design &amp; Experience</a>
-      <a href="people-consulting.html">People &amp; Consulting</a>
-      <a href="digital-growth.html">Digital Growth</a>
-      <a href="services.html">Solutions</a>
+
+      <a href="/pages/services/technology-engineering/technology-engineering.html">
+        Technology &amp; Engineering
+      </a>
+
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
+        Design &amp; Digital Experience
+      </a>
+
+      <a href="/pages/services/people-consulting/people-consulting.html">
+        People &amp; Consulting
+      </a>
+
+      <a href="/pages/services/digital-growth/digital-growth.html">
+        Digital Growth
+      </a>
+
     </div>
+
 
     <!-- EXPLORE -->
     <div class="footer-column">
+
       <h2>EXPLORE</h2>
-      <a href="industries.html">Industries</a>
-      <a href="our-work.html">Insights</a>
-      <a href="contact-us.html">Contact</a>
+
+      <a href="/pages/industries/industries.html">
+        Industries
+      </a>
+
+      <a href="/pages/work/our-work.html">
+        Our Work
+      </a>
+
+      <a href="/pages/contact/contact-us.html">
+        Contact Us
+      </a>
+
     </div>
+
 
     <!-- CONTACT -->
     <div class="footer-column footer-contact">
+
       <h2>CONTACT</h2>
 
       <a href="tel:+917249237880">
@@ -237,18 +285,23 @@
       </a>
 
       <p>
-        Gera's Imperium Gateway, A wing 2nd Floor,
-        Office No -229, next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034
+        Maharashtra 411034, <strong>India</strong>
       </p>
+
     </div>
 
   </div>
 
+
   <div class="footer-bottom">
+
     <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
+
     <p>Ideas Today. Impact Tomorrow.</p>
+
   </div>
 
 </footer>

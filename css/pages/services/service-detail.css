@@ -16,17 +16,19 @@
     color: #0878d1;
     font-weight: 700;
     letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-size: 12px;
 }
 
 .prac-heading h2 {
     font-size: clamp(28px, 4vw, 42px);
     line-height: 1;
-    margin-top: 10px;
+    margin-top: 20px;
     margin-bottom: 5px;
 }
 
 .prac-description {
-    font-size: clamp(18px, 2.2vw, 24px);
+    font-size: clamp(18px, 2.2vw, 20px);
     color: #66778d;
     line-height: 1.3;
     margin-top: 20px;
@@ -86,10 +88,10 @@
     gap: 24px;
 }
 
-.connectedpers1 h1 {
-    font-size: clamp(28px, 4.5vw, 48px);
+.connectedpers1 h2 {
+    font-size: clamp(28px, 4.5vw, 42px);
     line-height: 1.15;
-    margin: 0;
+    margin-top:20 px ;
 }
 
 .lines {
@@ -115,9 +117,12 @@
 }
 .perspect h3{
     margin-top: 15px;
+    margin-bottom: 15px;
 }
 .perspect p{
     margin-top: 15px;
+    margin-bottom: 15px;
+
 }
 .perspect-number{
     color: #0878d1;

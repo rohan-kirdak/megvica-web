@@ -23,58 +23,66 @@
     <meta name="twitter:title" content="Contact Us | MEGVICA">
     <meta name="twitter:description" content="Get in touch with MEGVICA in Pune, India. Share your operational challenge and map a practical roadmap across software, design, HR, or digital growth.">
     <meta name="twitter:image" content="https://www.megvica.com/logo.png">
-    <!-- COMMON SEO META TAGS -->
-
-    <!-- OPEN GRAPH -->
-
-    <!-- TWITTER -->
-    <!-- CSS -->
-<link rel="stylesheet" href="/css/base/design-system.css">
-<link rel="stylesheet" href="/css/layout/header-footer.css">
-<link rel="stylesheet" href="/css/components/faq.css">
-<link rel="stylesheet" href="/css/components/common-hero-section.css">
-<link rel="stylesheet" href="/css/pages/contact/contact-us.css">
-
-<!-- JavaScript -->
-<script src="/javascript/layout/header-footer.js" defer></script>
-<script src="/javascript/pages/contact-us.js" defer></script>
-<script src="/javascript/components/faq.js" defer></script>
   
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/base/design-system.css">
+    <link rel="stylesheet" href="/css/layout/header-footer.css">
+    <link rel="stylesheet" href="/css/components/faq.css">
+    <link rel="stylesheet" href="/css/components/common-hero-section.css">
+    <link rel="stylesheet" href="/css/pages/contact/contact-us.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5/dist/css/intlTelInput.css"/>
 
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5/dist/js/intlTelInput.min.js" defer></script>
+    <script src="/javascript/pages/contact-us.js" defer></script>
+    <script src="/javascript/components/faq.js" defer></script>
+  
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+      <script src="/javascript/layout/header-footer.js" defer></script>
+</head>
 
   <body>
   
 <header class="site-header"></header>
 
+
     <!--Contact Us Hero Section-->
 
-    <section
-      class="page-hero"
-      style="
-        --hero-image: url(&quot;https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=&quot;);
-      "
-    >
-      <div class="site-container page-hero__container">
-        <div class="page-hero__content">
-          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Home</a><span aria-hidden="true">/</span>
-            <span aria-current="page">Contact</span>
-          </nav>
-          <h1>Tell us what you’d like to solve.</h1>
-          <p>
-            Reach MEGVICA directly, or prepare a local enquiry draft you can
-            copy and send yourself.
-          </p>
-        </div>
-      </div>
-    </section>
+    <section class="page-hero page-hero--video">
+
+      <video
+        class="page-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="url('https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=&')">
+    <source src="/videos/contact-us-webpage-hero.mp4" type="video/mp4">
+  </video>
+
+  <div class="site-container page-hero__container">
+    <div class="page-hero__content">
+
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+
+      <h1>Tell us what you’d like to solve.</h1>
+
+      <p>
+        Reach MEGVICA directly, or prepare a local enquiry draft you can
+        copy and send yourself.
+      </p>
+
+    </div>
+  </div>
+
+</section>
 
     <!-- Second Section: Contact US Form -->
     <section class="cnt-us-form-section">
@@ -135,7 +143,7 @@
                   id="number"
                   name="number"
                   placeholder="Enter your phone number"
-                />
+                  autocomplete="tel-national"/>
               </div>
             </div>
 
@@ -324,48 +332,93 @@
     </section>
 
     <!-- FOOTER -->
-   <footer class="site-footer">
+<footer class="site-footer">
 
   <div class="footer-main">
 
     <div class="footer-brand">
-      <a href="index.html">
-        <img src="./images/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd" />
+      <a href="/index.html">
+        <img
+          src="/images/FooterLogo.png"
+          alt="MEGVICA Globe Ventures Pvt Ltd"
+        >
       </a>
     </div>
 
+
     <!-- COMPANY -->
     <div class="footer-column">
+
       <h2>COMPANY</h2>
-      <a href="company.html">About</a>
-      <a href="visionMission.html">Vision &amp; Mission</a>
-      <a href="leadership.html">Leadership</a>
-      <a href="why-partner.html">Why Partner</a>
-      <a href="our-work.html">Our Work</a>
+
+      <a href="/pages/company/company.html">About</a>
+
+      <a href="/pages/company/vision-mission.html">
+        Vision &amp; Mission
+      </a>
+
+      <a href="/pages/company/leadership.html">
+        Leadership
+      </a>
+
+      <a href="/pages/company/why-partner.html">
+        Why Partner
+      </a>
+
+      <a href="/pages/work/our-work.html">
+        Our Work
+      </a>
+
     </div>
+
 
     <!-- SERVICES -->
     <div class="footer-column">
+
       <h2>SERVICES</h2>
-      <a href="services.html">All Services</a>
-      <a href="technology-engineering.html">Engineering</a>
-      <a href="design-digital-experience.html">Design &amp; Experience</a>
-      <a href="people-consulting.html">People &amp; Consulting</a>
-      <a href="digital-growth.html">Digital Growth</a>
-      <a href="services.html">Solutions</a>
+
+      <a href="/pages/services/technology-engineering/technology-engineering.html">
+        Technology &amp; Engineering
+      </a>
+
+      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
+        Design &amp; Digital Experience
+      </a>
+
+      <a href="/pages/services/people-consulting/people-consulting.html">
+        People &amp; Consulting
+      </a>
+
+      <a href="/pages/services/digital-growth/digital-growth.html">
+        Digital Growth
+      </a>
+
     </div>
+
 
     <!-- EXPLORE -->
     <div class="footer-column">
+
       <h2>EXPLORE</h2>
-      <a href="industries.html">Industries</a>
-      <a href="our-work.html">Insights</a>
-      <a href="contact-us.html">Contact</a>
+
+      <a href="/pages/industries/industries.html">
+        Industries
+      </a>
+
+      <a href="/pages/work/our-work.html">
+        Our Work
+      </a>
+
+      <a href="/pages/contact/contact-us.html">
+        Contact Us
+      </a>
+
     </div>
+
 
     <!-- CONTACT -->
     <div class="footer-column footer-contact">
+
       <h2>CONTACT</h2>
 
       <a href="tel:+917249237880">
@@ -377,20 +430,26 @@
       </a>
 
       <p>
-        Gera's Imperium Gateway, A wing 2nd Floor,
-        Office No -229, next to Bhosari Metro Station,
+        Gera's Imperium Gateway, A Wing, 2nd Floor,
+        Office No. 229, Next to Bhosari Metro Station,
         Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034
+        Maharashtra 411034, <strong>India</strong>
       </p>
+
     </div>
 
   </div>
 
+
   <div class="footer-bottom">
+
     <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
+
     <p>Ideas Today. Impact Tomorrow.</p>
+
   </div>
 
 </footer>
+
   </body>
 </html>
