@@ -66,11 +66,14 @@
     <main>
         <!--Pranita- HERO SECTION -01 -->
         <section class="hero-section">
+            <video class="hero-section__video" autoplay muted loop playsinline preload="metadata" onloadedmetadata="this.playbackRate = 0.75">
+            <source src="/assets/videos/homehero.mp4" type="video/mp4">
+            </video>
             <div class="hero-content">
                 <p class="hero-subtitle">
                     Ideas Today. Impact Tomorrow.
                 </p>
-                <h1>Bespoke Technology Engineered to Catalyze Enterprise Growth.
+                <h1>Engineered to scale your enterprise.
                 </h1>
                 <p class="hero-description">
                     We engineer custom software, ERP/CRM, web and mobile apps, and HR systems built to simplify
@@ -108,10 +111,11 @@
                     <span>↗</span>
                 </a>
             </div>
-            <div class="prac-image">
-                <img src="https://thumbs.dreamstime.com/b/business-team-meeting-discussing-charts-graphs-professional-laptop-whiteboard-diverse-group-modern-office-engaged-322689600.jpg"
-                    alt="MEGVICA consultants mapping custom business operations and software requirements with client stakeholders">
-            </div>
+           <div class="prac-image">
+    <video autoplay muted loop playsinline preload="metadata" onloadedmetadata="this.playbackRate = 0.75">
+        <source src="/assets/videos/practical-perspectives.mp4" type="video/mp4">
+    </video>
+</div>
         </section>
         <!--Pradnya- SERVICE DISCOVERY SECTION -03 -->
         <section class="home-services-section">
@@ -647,152 +651,136 @@
             </ul>
         </section>
         <!--Rohan -Selected Work-->
-        <section class="work-section">
+        <section class="work-section" id="selected-work">
             <div class="work-container">
                 <!-- INTRO -->
                 <div class="work-header">
-                    <div class="work-header__left">
-                        <span class="work-eyebrow">
-                            SELECTED WORK · SOLUTION BLUEPRINTS
-                        </span>
-                        <h2>Ideas transformed into digital solutions.</h2>
-                    </div>
-                    <div class="work-header__right">
-                        <p>
-                            See how practical engineering, UX design, and business clarity solve real operational
-                            challenges.
-                        </p>
-                        <a href="/pages/work/our-work.html" class="work-header__button">
-                            Explore All Work <span>↗</span>
-                        </a>
-                    </div>
+                    <span class="work-eyebrow">
+                        SELECTED WORK · SOLUTION BLUEPRINTS
+                    </span>
+                    <h2>Ideas transformed into digital solutions.</h2>
                 </div>
-                <!-- ROW 1: FEATURED PROJECTS -->
-                <div class="work-row work-row--top">
-                    <!-- PROJECT 1 -->
-                    <article class="work-card">
-                        <img src="https://connectsx.com/_astro/solutions-distributor.UKwQJWK9_ZrzRIl.webp"
-                            alt="Enterprise ERP inventory and approval workflow blueprint" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                ENTERPRISE SOFTWARE · ERP / OPERATIONS
-                            </span>
+
+                <!-- SHOWREEL STRIPS (CSS-ONLY RADIO ACCORDION) -->
+                <div class="showreel-strips" role="region" aria-label="Selected Work Solution Blueprints">
+                    <!-- STRIP 1: ERP -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-1" class="showreel-radio" checked>
+                    <label for="showreel-strip-1" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-01.png"
+                            alt="Warehouse manager checking live stock and orders on a tablet dashboard" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">01 · ERP</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">ENTERPRISE SOFTWARE · ERP / OPERATIONS</span>
                             <h3>Connected Enterprise Operations</h3>
-                            <p>
-                                Orders, inventory, and approvals unified in one real-time ERP view.
-                            </p>
+                            <p class="showreel-strip__line">Real-time stock, orders, and approvals.</p>
                             <a href="/pages/work/case-studies/case-study-01.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                    <!-- PROJECT 2 -->
-                    <article class="work-card">
-                        <img src="https://www.sttinfo.fi/data/images/public/1881/70051904/fcda53c7-dc62-4e02-9e9a-9df05ed9cf42-w_1024_h_680.jpg"
-                            alt="Mobile-first HRMS employee attendance and approvals portal" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                MOBILE APP · HRMS / WORKPLACE
-                            </span>
+                    </label>
+
+                    <!-- STRIP 2: HRMS -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-2" class="showreel-radio">
+                    <label for="showreel-strip-2" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-03.png"
+                            alt="Employee marking attendance and applying for leave on a phone app" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">02 · HRMS</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">MOBILE APP · HRMS / WORKPLACE</span>
                             <h3>Employee Experience Reimagined</h3>
-                            <p>
-                                Mobile-first attendance, leave approvals, and payroll requests made simple.
-                            </p>
+                            <p class="showreel-strip__line">Mobile attendance, leave, and payroll.</p>
                             <a href="/pages/work/case-studies/case-study-03.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                </div>
-                <!-- ROW 2: THREE PROJECTS -->
-                <div class="work-row work-row--middle">
-                    <!-- PROJECT 3 -->
-                    <article class="work-card">
-                        <img src="https://www.sttinfo.fi/data/images/public/1881/70051904/fcda53c7-dc62-4e02-9e9a-9df05ed9cf42-w_1024_h_680.jpg"
-                            alt="Cohesive digital brand identity and visual system" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                BRANDING & CREATIVE · GROWING BUSINESSES
-                            </span>
+                    </label>
+
+                    <!-- STRIP 3: BRAND IDENTITY -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-3" class="showreel-radio">
+                    <label for="showreel-strip-3" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-05.png"
+                            alt="Logo, business cards, packaging, and color swatches in one matching brand style" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">03 · Brand Identity</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">BRANDING &amp; CREATIVE · GROWING BUSINESSES</span>
                             <h3>Brand Identity Built for Consistency</h3>
-                            <p>One cohesive visual system across every digital channel.</p>
+                            <p class="showreel-strip__line">Cohesive identity across every touchpoint.</p>
                             <a href="/pages/work/case-studies/case-study-05.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                    <!-- PROJECT 4 -->
-                    <article class="work-card">
-                        <img src="https://blog.sribu.com/wp-content/uploads/2024/02/pexels-mart-production-8801195-scaled.jpg"
-                            alt="Design-led e-commerce storefront and checkout UX" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                E-COMMERCE · UI/UX / RETAIL
-                            </span>
+                    </label>
+
+                    <!-- STRIP 4: E-COMMERCE -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-4" class="showreel-radio">
+                    <label for="showreel-strip-4" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-04.png"
+                            alt="Customer completing checkout on a phone with product and Pay button visible" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">04 · E-commerce</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">E-COMMERCE · UI/UX / RETAIL</span>
                             <h3>A Design-Led Digital Storefront</h3>
-                            <p>Seamless product discovery to fast, mobile-first checkout.</p>
+                            <p class="showreel-strip__line">Fast product discovery to checkout.</p>
                             <a href="/pages/work/case-studies/case-study-04.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                    <!-- PROJECT 5 -->
-                    <article class="work-card">
-                        <img src="https://adsorganico.com.br/digitb/78/sistema-para-loja-de-autope-as-guia-completo-para-organizar-estoque-agilizar-atendimento-e-aumentar-vendas-2025-09-03-800.webp"
-                            alt="Custom CRM sales pipeline and lead tracking workflow" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                CRM · CUSTOMER EXPERIENCE / SALES TEAMS
-                            </span>
+                    </label>
+
+                    <!-- STRIP 5: CRM -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-5" class="showreel-radio">
+                    <label for="showreel-strip-5" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-02.png"
+                            alt="Sales team viewing a lead pipeline board on a large screen" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">05 · CRM</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">CRM · CUSTOMER EXPERIENCE / SALES TEAMS</span>
                             <h3>Customer Journeys Without Missed Leads</h3>
-                            <p>
-                                Clear lead ownership and timely follow-ups for every enquiry.
-                            </p>
+                            <p class="showreel-strip__line">Clear lead ownership, zero missed deals.</p>
                             <a href="/pages/work/case-studies/case-study-02.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                </div>
-                <!-- ROW 3: PROJECT + CTA -->
-                <div class="work-row work-row--bottom">
-                    <!-- PROJECT 6 -->
-                    <article class="work-card">
-                        <img src="https://cdn.welcometothejungle.co/uploads/article/social_image/9646/157122/large_culture-projet-culture-produit.jpg"
-                            alt="Automated workflow and cross-department approval board" />
-                        <div class="work-card__overlay"></div>
-                        <div class="work-card__content">
-                            <span class="work-card__category">
-                                PROCESS AUTOMATION · OPERATIONS
-                            </span>
+                    </label>
+
+                    <!-- STRIP 6: PROCESS AUTOMATION -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-6" class="showreel-radio">
+                    <label for="showreel-strip-6" class="showreel-strip">
+                        <img src="/assets/images/case-studies/case-study-06-1.jpg"
+                            alt="Paper documents and spreadsheets turning into a connected digital workflow on screen" />
+                        <div class="showreel-strip__overlay"></div>
+                        <span class="showreel-strip__tab">06 · Automation</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">PROCESS AUTOMATION · OPERATIONS</span>
                             <h3>Manual Handoffs, Made Structured</h3>
-                            <p>
-                                Repetitive spreadsheets turned into traceable, automated workflows.
-                            </p>
+                            <p class="showreel-strip__line">Structured workflows replacing manual handoffs.</p>
                             <a href="/pages/work/case-studies/case-study-06.html" class="work-card__link">
                                 Explore Blueprint <span>↗</span>
                             </a>
                         </div>
-                    </article>
-                    <!-- EXPLORE ALL WORK -->
-                    <a href="/pages/work/our-work.html" class="work-explore">
-                        <span class="work-eyebrow"> OUR WORK </span>
-                        <div>
+                    </label>
+
+                    <!-- STRIP 7: EXPLORE ALL WORK -->
+                    <input type="radio" name="work-showreel" id="showreel-strip-7" class="showreel-radio">
+                    <label for="showreel-strip-7" class="showreel-strip showreel-strip--explore">
+                        <span class="showreel-strip__tab">Explore All Work</span>
+                        <span class="showreel-explore__big-arrow" aria-hidden="true">↗</span>
+                        <div class="showreel-strip__content">
+                            <span class="work-card__category">OUR WORK</span>
                             <h3>Explore All Work</h3>
-                            <p>
-                                6 solution blueprints across engineering, design, people, and growth.
-                            </p>
+                            <p class="showreel-strip__line">Six solution blueprints across four practices.</p>
+                            <a href="/pages/work/our-work.html" class="work-card__link">
+                                Open Full Gallery <span>↗</span>
+                            </a>
                         </div>
-                        <span class="work-explore__link">
-                            Open the Full Gallery <span>↗</span>
-                        </span>
-                    </a>
+                    </label>
                 </div>
+
                 <!-- DISCLAIMER -->
                 <p class="work-disclaimer">
                     Note: These solution blueprints illustrate MEGVICA's engineering and UX approach. Verified client
@@ -956,124 +944,7 @@
             </div>
         </section>
 
-        <footer class="site-footer">
-
-            <div class="footer-main">
-
-    <div class="footer-brand">
-      <a href="/index.html">
-        <img
-          src="/assets/images/branding/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd"
-        >
-      </a>
-    </div>
-
-
-                <!-- COMPANY -->
-                <div class="footer-column">
-
-                    <h2>COMPANY</h2>
-
-                    <a href="/pages/company/company.html">About</a>
-
-                    <a href="/pages/company/vision-mission.html">
-                        Vision &amp; Mission
-                    </a>
-
-                    <a href="/pages/company/leadership.html">
-                        Leadership
-                    </a>
-
-                    <a href="/pages/company/why-partner.html">
-                        Why Partner
-                    </a>
-
-                    <a href="/pages/work/our-work.html">
-                        Our Work
-                    </a>
-
-                </div>
-
-
-                <!-- SERVICES -->
-                <div class="footer-column">
-
-                    <h2>SERVICES</h2>
-
-                    <a href="/pages/services/technology-engineering/technology-engineering.html">
-                        Technology &amp; Engineering
-                    </a>
-
-                    <a href="/pages/services/design-digital-experience/design-digital-experience.html">
-                        Design &amp; Digital Experience
-                    </a>
-
-                    <a href="/pages/services/people-consulting/people-consulting.html">
-                        People &amp; Consulting
-                    </a>
-
-                    <a href="/pages/services/digital-growth/digital-growth.html">
-                        Digital Growth
-                    </a>
-
-                </div>
-
-
-                <!-- EXPLORE -->
-                <div class="footer-column">
-
-                    <h2>EXPLORE</h2>
-
-                    <a href="/pages/industries/industries.html">
-                        Industries
-                    </a>
-
-                    <a href="/pages/work/our-work.html">
-                        Our Work
-                    </a>
-
-                    <a href="/pages/contact/contact-us.html">
-                        Contact Us
-                    </a>
-
-                </div>
-
-
-                <!-- CONTACT -->
-                <div class="footer-column footer-contact">
-
-                    <h2>CONTACT</h2>
-
-                    <a href="tel:+917249237880">
-                        +91 724 923 7880
-                    </a>
-
-                    <a href="mailto:info@megvica.com">
-                        info@megvica.com
-                    </a>
-
-                    <p>
-                        Gera's Imperium Gateway, A Wing, 2nd Floor,
-                        Office No. 229, Next to Bhosari Metro Station,
-                        Kasarwadi, Pimpri-Chinchwad, Pune,
-                        Maharashtra 411034, <strong>India</strong>
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-                <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
-
-                <p>Ideas Today. Impact Tomorrow.</p>
-
-            </div>
-
-        </footer>
+        <footer class="site-footer"></footer>
 
 
     </main>
