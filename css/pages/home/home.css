@@ -522,6 +522,8 @@ a:focus-visible {
 .prac-image:hover img {
   transform: scale(1.06);
 }
+
+
 /* HOME INSIGHTS SECTION */
 .home-insights-section {
   width: 100%;
