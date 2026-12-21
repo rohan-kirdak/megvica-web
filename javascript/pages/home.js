@@ -201,174 +201,406 @@ requestAnimationFrame(tick);
 
 
 //Ankita//
-const processStages = [
+/* ============================================================
+   SUB-SECTION 1: PROCESS (#process) — AURORA CLIP + ALL-STAGE MOTION
+   ============================================================ */
+(function initProcessSection() {
+  const processStages = [
     {
-        title: "Discover",
-        description: "Understand the people, decisions, and constraints behind the brief.",
-        image: "images/Discover.jpg"
+      title: "Discover",
+      description:
+        "We map the teams, workflows, compliance rules, and operational bottlenecks behind your brief so we solve the root cause—delivering clarity before code begins.",
+      output: "Workflow Audit & Scope Brief",
+      metric: "<strong>100%</strong> Requirements Traceability",
+      badge: "01 / AUDIT",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <g opacity="0.25" stroke="#38bdf8" stroke-width="1">
+            <path d="M40 80 H520 M40 160 H520 M40 240 H520"/>
+            <path d="M140 30 V285 M280 30 V285 M420 30 V285"/>
+          </g>
+          <path class="process-flow-line" d="M110 158 C170 95, 220 95, 280 158 C340 220, 390 220, 450 158" stroke="#00b8f0" stroke-width="2.5"/>
+          <rect x="64" y="128" width="92" height="60" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="110" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">Stakeholders</text>
+          <circle class="process-pulse-ring" cx="280" cy="158" r="46" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="280" cy="158" r="36" fill="#0f2d5e" stroke="#00b8f0" stroke-width="2"/>
+          <circle class="process-spin-slow" cx="280" cy="158" r="54" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 7"/>
+          <text x="280" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Audit</text>
+          <rect x="404" y="128" width="92" height="60" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="450" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">Scope Brief</text>
+        </svg>`
     },
     {
-        title: "Strategize",
-        description: "Define the goals, scope, and roadmap that guide every decision.",
-        image: "images/Strategize.jpg"
+      title: "Strategize",
+      description:
+        "Define the goals, technical architecture, milestones, and risk-mitigated roadmap that guide every engineering decision.",
+      output: "Architecture & Delivery Roadmap",
+      metric: "<strong>4</strong> Sprint Milestones Mapped",
+      badge: "02 / BLUEPRINT",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <path class="process-flow-line" d="M90 220 L210 155 L340 185 L470 95" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="90" cy="220" r="10" fill="#1d4ed8" stroke="#bae6fd" stroke-width="2"/>
+          <circle cx="210" cy="155" r="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+          <circle cx="340" cy="185" r="10" fill="#00b8f0" stroke="#ffffff" stroke-width="2"/>
+          <circle class="process-pulse-ring" cx="470" cy="95" r="22" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="470" cy="95" r="14" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
+          <rect x="65" y="242" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
+          <text x="92" y="257" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">Q1</text>
+          <rect x="183" y="114" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
+          <text x="210" y="129" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">MVP</text>
+          <rect x="313" y="206" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
+          <text x="340" y="221" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">Scale</text>
+          <rect x="440" y="54" width="60" height="22" rx="6" fill="#0284c7"/>
+          <text x="470" y="69" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="700">Launch</text>
+        </svg>`
     },
     {
-        title: "Design",
-        description: "Shape the experience, interface, and structure before any build begins.",
-        image: "images/Design.jpg"
+      title: "Design",
+      description:
+        "Shape the experience, interactive wireframes, and scalable design system before any production build begins.",
+      output: "Figma UI Kit & Interactive Prototype",
+      metric: "<strong>WCAG AA</strong> Contrast Verified",
+      badge: "03 / DESIGN SYSTEM",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <rect x="92" y="52" width="376" height="212" rx="16" fill="#0a1c3b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+          <rect x="116" y="76" width="120" height="164" rx="10" fill="#0e2752"/>
+          <rect class="process-bar-pulse" x="130" y="94" width="68" height="10" rx="5" fill="#38bdf8"/>
+          <rect class="process-bar-pulse" style="animation-delay:0.35s" x="130" y="114" width="90" height="8" rx="4" fill="#1e40af"/>
+          <rect class="process-bar-pulse" style="animation-delay:0.7s" x="130" y="132" width="76" height="8" rx="4" fill="#1e40af"/>
+          <path class="process-flow-line" d="M236 113 H256 M350 150 V166" stroke="#00b8f0" stroke-width="2.5"/>
+          <g class="process-float-soft">
+            <rect x="256" y="76" width="188" height="74" rx="10" fill="#0e2752" stroke="#00b8f0" stroke-width="1.5"/>
+            <circle class="process-pulse-ring" cx="290" cy="113" r="22" stroke="#38bdf8" stroke-width="1.6"/>
+            <circle cx="290" cy="113" r="18" fill="#00b8f0" fill-opacity="0.22" stroke="#38bdf8"/>
+            <rect x="322" y="100" width="96" height="10" rx="5" fill="#e0f2fe"/>
+            <rect x="322" y="118" width="64" height="8" rx="4" fill="#7dd3fc" fill-opacity="0.5"/>
+          </g>
+          <rect x="256" y="166" width="88" height="74" rx="10" fill="#0e2752" stroke="#38bdf8" stroke-opacity="0.28"/>
+          <rect x="356" y="166" width="88" height="74" rx="10" fill="#0e2752" stroke="#38bdf8" stroke-opacity="0.28"/>
+        </svg>`
     },
     {
-        title: "Develop",
-        description: "Build around the agreed experience and integrations.",
-        image: "images/Develop.jpg"
+      title: "Develop",
+      description:
+        "Build clean, modular, maintainable software around the agreed experience, security rules, and third-party integrations.",
+      output: "Versioned Production Codebase",
+      metric: "<strong>Zero</strong> Vendor Lock-In",
+      badge: "04 / ENGINEERING",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <rect x="82" y="58" width="396" height="198" rx="14" fill="#050f24" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+          <circle cx="106" cy="78" r="5" fill="#38bdf8" opacity="0.7"/>
+          <circle cx="122" cy="78" r="5" fill="#0284c7" opacity="0.7"/>
+          <circle cx="138" cy="78" r="5" fill="#1d4ed8" opacity="0.7"/>
+          <line x1="82" y1="94" x2="478" y2="94" stroke="#38bdf8" stroke-opacity="0.2"/>
+          <rect class="process-bar-pulse" x="108" y="116" width="110" height="10" rx="5" fill="#38bdf8"/>
+          <rect class="process-bar-pulse" style="animation-delay:0.25s" x="128" y="138" width="180" height="10" rx="5" fill="#1d4ed8"/>
+          <rect class="process-bar-pulse" style="animation-delay:0.5s" x="128" y="160" width="210" height="10" rx="5" fill="#0284c7"/>
+          <rect class="process-bar-pulse" style="animation-delay:0.75s" x="128" y="182" width="145" height="10" rx="5" fill="#7dd3fc" opacity="0.85"/>
+          <rect class="process-bar-pulse" style="animation-delay:1s" x="108" y="204" width="90" height="10" rx="5" fill="#38bdf8" opacity="0.6"/>
+          <path class="process-flow-line" d="M312 165 H376" stroke="#00b8f0" stroke-width="2.5"/>
+          <circle class="process-pulse-ring" cx="415" cy="177" r="36" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect class="process-float-soft" x="380" y="148" width="70" height="58" rx="10" fill="#0c2650" stroke="#00b8f0" stroke-width="1.8"/>
+          <text x="415" y="182" text-anchor="middle" fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="700">&lt;/&gt;</text>
+        </svg>`
     },
     {
-        title: "Validate",
-        description: "Test performance, accessibility, and quality against the brief.",
-        image: "images/Validate.jpg"
+      title: "Validate",
+      description:
+        "Test performance, accessibility, edge cases, and security directly against your original brief before anything goes live.",
+      output: "QA Report & Security Sign-Off",
+      metric: "<strong>99.4%</strong> Automated Check Pass",
+      badge: "05 / QUALITY",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <path class="process-flow-line" d="M164 104 L208 134 M352 184 L396 210" stroke="#38bdf8" stroke-width="2"/>
+          <circle class="process-spin-slow" cx="280" cy="158" r="106" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 10"/>
+          <circle class="process-pulse-ring" cx="280" cy="158" r="88" stroke="#00b8f0" stroke-width="2.5"/>
+          <circle cx="280" cy="158" r="88" stroke="#1d4ed8" stroke-width="10" opacity="0.35"/>
+          <circle cx="280" cy="158" r="88" stroke="#00b8f0" stroke-width="10" stroke-linecap="round" stroke-dasharray="470 560" transform="rotate(-90 280 158)"/>
+          <path class="process-float-soft" d="M248 158 L270 180 L314 134" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect class="process-float-soft" x="74" y="88" width="90" height="32" rx="16" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.5"/>
+          <text x="119" y="108" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="11" font-weight="600">Speed ✓</text>
+          <rect class="process-float-soft" style="animation-delay:0.8s" x="396" y="196" width="90" height="32" rx="16" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.5"/>
+          <text x="441" y="216" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="11" font-weight="600">Security ✓</text>
+        </svg>`
     },
     {
-        title: "Deploy",
-        description: "Release carefully with monitoring and a clear rollback path.",
-        image: "images/Deploy.jpg"
+      title: "Deploy",
+      description:
+        "Release carefully with automated CI/CD pipelines, live telemetry monitoring, and a clear instant rollback path.",
+      output: "Zero-Downtime Production Release",
+      metric: "<strong>CI/CD</strong> Automated Rollback",
+      badge: "06 / PIPELINE",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <path class="process-flow-line" d="M100 158 H460" stroke="#00b8f0" stroke-width="3"/>
+          <rect x="64" y="122" width="110" height="72" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="119" y="162" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="13" font-weight="600">Build</text>
+          <rect x="225" y="122" width="110" height="72" rx="12" fill="#0f2d5e" stroke="#00b8f0" stroke-width="1.5"/>
+          <text x="280" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="13" font-weight="600">Test</text>
+          <circle class="process-pulse-ring" cx="441" cy="158" r="52" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="386" y="122" width="110" height="72" rx="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="441" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Deploy</text>
+        </svg>`
     },
     {
-        title: "Support",
-        description: "Maintain, measure, and improve after launch.",
-        image: "images/Support.jpg"
+      title: "Support",
+      description:
+        "Maintain uptime, measure real user behavior, patch proactively, and continuously evolve your platform after launch.",
+      output: "SLA Monitoring & Growth Roadmap",
+      metric: "<strong>24/7</strong> Uptime Telemetry",
+      badge: "07 / EVOLVE",
+      svg: `
+        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
+          <g opacity="0.2" stroke="#38bdf8" stroke-width="1">
+            <path d="M52 120 H508 M52 180 H508 M52 240 H508"/>
+          </g>
+          <path d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72 L508 265 L52 265 Z" fill="#0284c7" fill-opacity="0.16"/>
+          <path d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72" stroke="#00b8f0" stroke-width="3.5" stroke-linecap="round"/>
+          <path class="process-flow-line" d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+          <circle class="process-pulse-ring" cx="360" cy="112" r="14" stroke="#38bdf8" stroke-width="1.8"/>
+          <circle cx="360" cy="112" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+          <circle class="process-pulse-ring" cx="508" cy="72" r="18" stroke="#00b8f0" stroke-width="2"/>
+          <circle cx="508" cy="72" r="8" fill="#00b8f0" stroke="#fff" stroke-width="2.5"/>
+        </svg>`
     }
-];
+  ];
 
-const processSection = document.querySelector(".process-section");
+  const AUTO_SLIDE_DELAY = 4500;
+  const processSection = document.getElementById("process");
+  if (!processSection) return;
 
-const stageButtons = processSection.querySelectorAll(
-    ".process-stage-button"
-);
+  processSection.style.setProperty("--process-slide-duration", `${AUTO_SLIDE_DELAY}ms`);
 
-const stageContent = processSection.querySelector(
-    ".process-stage-content"
-);
+  const stageButtons = processSection.querySelectorAll(".process-stage-button");
+  const stageContent = document.getElementById("processStagePanel");
+  const stageNumber = document.getElementById("processStageNumber");
+  const stageTitle = document.getElementById("processStageTitle");
+  const stageDescription = document.getElementById("processStageDescription");
+  const stageOutput = document.getElementById("processStageOutput");
+  const stageVisual = document.getElementById("processStageVisual");
+  const stageVisualShell = document.getElementById("processVisualShell");
+  const progressFill = document.getElementById("processProgressFill");
+  const processAurora = document.getElementById("processAurora");
+  const autoplayStatus = document.getElementById("processAutoplayStatus");
 
-const stageNumber = processSection.querySelector(
-    ".process-stage-number"
-);
+  let currentStage = 1;
+  let isHoverPaused = false;
+  let autoSlideTimer = null;
+  let transitionTimer = null;
 
-const stageTitle = processSection.querySelector(
-    ".process-stage-title"
-);
+  function renderVisual(stage) {
+    stageVisual.innerHTML = `
+      <span class="process-visual-badge">${stage.badge}</span>
+      ${stage.svg}
+      <div class="process-visual-metric">${stage.metric}</div>
+      <div class="process-scanline" aria-hidden="true"></div>
+    `;
+  }
 
-const stageDescription = processSection.querySelector(
-    ".process-stage-description"
-);
+  function scheduleNext() {
+    clearTimeout(autoSlideTimer);
+    if (isHoverPaused) return;
+    autoSlideTimer = setTimeout(() => {
+      const nextIndex = currentStage >= processStages.length ? 1 : currentStage + 1;
+      selectStage(nextIndex);
+    }, AUTO_SLIDE_DELAY);
+  }
 
-const stageImage = processSection.querySelector(
-    ".process-stage-image"
-);
-
-const progressFill = processSection.querySelector(
-    ".process-progress-fill"
-);
-
-// Automatic slideshow settings
-const AUTO_SLIDE_DELAY = 4000;
-
-let currentStage = 1;
-let autoSlideInterval;
-
-// Show selected stage
-function selectStage(stageIndex) {
-
+  function selectStage(stageIndex, immediate = false) {
     const stage = processStages[stageIndex - 1];
-
     if (!stage) return;
 
     currentStage = stageIndex;
+    clearTimeout(transitionTimer);
 
-    // Update active navigation button
-    stageButtons.forEach((button) => {
-
-        button.classList.toggle(
-            "is-active",
-            Number(button.dataset.stage) === stageIndex
-        );
-
+    stageButtons.forEach((btn) => {
+      const idx = Number(btn.dataset.stage);
+      const active = idx === stageIndex;
+      btn.classList.remove("is-active");
+      btn.classList.toggle("is-complete", idx < stageIndex);
+      btn.setAttribute("aria-selected", String(active));
+      if (active) {
+        void btn.offsetWidth;
+        btn.classList.add("is-active");
+      }
     });
 
-    // Keep selected button visible
-    
+    const offsetPercent = ((stageIndex - 1) / (processStages.length - 1)) * 46 - 23;
+    processAurora.style.transform = `translateX(calc(-50% + ${offsetPercent}%))`;
+    progressFill.style.width = `${(stageIndex / processStages.length) * 100}%`;
 
-    // Update progress bar
-    progressFill.style.width =
-        `${(stageIndex / processStages.length) * 100}%`;
+    if (immediate) {
+      stageNumber.textContent = `STAGE ${String(stageIndex).padStart(2, "0")} / 07`;
+      stageTitle.textContent = stage.title;
+      stageDescription.textContent = stage.description;
+      stageOutput.textContent = stage.output;
+      renderVisual(stage);
+      scheduleNext();
+      return;
+    }
 
-    // Start content transition
+    stageContent.classList.remove("is-entering");
     stageContent.classList.add("is-changing");
 
-    setTimeout(() => {
+    transitionTimer = setTimeout(() => {
+      stageNumber.textContent = `STAGE ${String(stageIndex).padStart(2, "0")} / 07`;
+      stageTitle.textContent = stage.title;
+      stageDescription.textContent = stage.description;
+      stageOutput.textContent = stage.output;
+      renderVisual(stage);
 
-        stageNumber.textContent =
-            `STAGE ${String(stageIndex).padStart(2, "0")} / 07`;
+      stageContent.classList.remove("is-changing");
+      void stageContent.offsetWidth;
+      stageContent.classList.add("is-entering");
+      scheduleNext();
+    }, 280);
+  }
 
-        stageTitle.textContent = stage.title;
-
-        stageDescription.textContent = stage.description;
-
-        stageImage.src = stage.image;
-
-        stageImage.alt = `${stage.title} stage`;
-
-        // Show updated content
-        stageContent.classList.remove("is-changing");
-
-    }, 300);
-
-}
-
-// Move to next stage automatically
-function nextStage() {
-
-    const nextIndex =
-        currentStage >= processStages.length
-            ? 1
-            : currentStage + 1;
-
-    selectStage(nextIndex);
-
-}
-
-// Start automatic slideshow
-function startAutoSlide() {
-
-    clearInterval(autoSlideInterval);
-
-    autoSlideInterval = setInterval(
-        nextStage,
-        AUTO_SLIDE_DELAY
-    );
-
-}
-
-// Manual stage selection
-stageButtons.forEach((button) => {
-
+  stageButtons.forEach((button) => {
     button.addEventListener("click", () => {
-
-        const selectedStage = Number(button.dataset.stage);
-
-        // Immediately show clicked stage
-        selectStage(selectedStage);
-
-        // Restart automatic slideshow timer
-        startAutoSlide();
-
+      selectStage(Number(button.dataset.stage));
     });
 
-});
+    button.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = currentStage >= processStages.length ? 1 : currentStage + 1;
+        selectStage(next);
+        stageButtons[next - 1].focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = currentStage <= 1 ? processStages.length : currentStage - 1;
+        selectStage(prev);
+        stageButtons[prev - 1].focus();
+      }
+    });
+  });
 
-// Initialize slideshow
-selectStage(1);
+  document.getElementById("processPrevStage").addEventListener("click", () => {
+    selectStage(currentStage <= 1 ? processStages.length : currentStage - 1);
+  });
 
-startAutoSlide();
+  document.getElementById("processNextStage").addEventListener("click", () => {
+    selectStage(currentStage >= processStages.length ? 1 : currentStage + 1);
+  });
+
+  // Pause ONLY when cursor is on the stage visual/image beside the description
+  stageVisualShell.addEventListener("mouseenter", () => {
+    isHoverPaused = true;
+    processSection.classList.add("is-paused");
+    autoplayStatus.textContent = "Paused while inspecting image";
+    clearTimeout(autoSlideTimer);
+  });
+
+  stageVisualShell.addEventListener("mouseleave", () => {
+    isHoverPaused = false;
+    processSection.classList.remove("is-paused");
+    autoplayStatus.textContent = "Auto-advancing · Hover image to pause";
+    scheduleNext();
+  });
+
+  selectStage(1, true);
+})();
+
+/* ============================================================
+   SUB-SECTION 2: PARTNERS (#partners) — SPOTLIGHT, TILT & REVEAL
+   ============================================================ */
+(function initPartnersSection() {
+  const cards = document.querySelectorAll(".partners-logo-card");
+  const toast = document.getElementById("partnersTechToast");
+  if (!cards.length) return;
+
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  cards.forEach((card, index) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      const rotY = (x / rect.width - 0.5) * 10;
+      const rotX = -(y / rect.height - 0.5) * 10;
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+
+    card.addEventListener("click", () => {
+      showToast(`${card.dataset.tech} — ${card.dataset.role}`);
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showToast(`${card.dataset.tech} — ${card.dataset.role}`);
+      }
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      setTimeout(() => card.classList.add("is-visible"), index * 90);
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            const idx = Array.from(cards).indexOf(card);
+            setTimeout(() => card.classList.add("is-visible"), idx * 80);
+            observer.unobserve(card);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    cards.forEach((c) => observer.observe(c));
+  }
+})();
+
+/* ============================================================
+   BACKGROUND VIDEO HELPER — Muted autoplay & tab pause
+   ============================================================ */
+(function initProcessBgVideo() {
+  const video = document.getElementById("processBgVideo");
+  if (!video) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  video.muted = true;
+
+  if (prefersReduced) {
+    video.pause();
+    return;
+  }
+
+  video.play().catch(() => {});
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
+    }
+  });
+})();
+
+
 
 //Shravani-Buisness//
 
