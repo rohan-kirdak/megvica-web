@@ -46,6 +46,7 @@ const HEADER_TEMPLATE = `
             <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
             <a href="/pages/company/leadership.html">Leadership</a>
             <a href="/pages/company/why-partner.html">Why Partner</a>
+            <a href="/pages/careers/careers.html">Careers</a>
           </div>
         </div>
       </div>
@@ -151,6 +152,9 @@ const HEADER_TEMPLATE = `
       <!-- OUR WORK -->
       <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
 
+      <!-- CAREERS -->
+      <a class="nav-link" href="/pages/careers/careers.html">Careers</a>
+
       <!-- LET'S TALK -->
       <a class="header-cta" href="/pages/contact/contact-us.html">
         Let's Talk <span>↗</span>
@@ -177,6 +181,7 @@ const FOOTER_TEMPLATE = `
       <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
       <a href="/pages/company/leadership.html">Leadership</a>
       <a href="/pages/company/why-partner.html">Why Partner</a>
+      <a href="/pages/careers/careers.html">Careers</a>
       <a href="/pages/work/our-work.html">Our Work</a>
     </div>
 
