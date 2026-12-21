@@ -48,57 +48,35 @@ if (homeServicesSection) {
 
 //Sujal//
 const ROW1 = [
-  { hue: 214, img: 'images/client-says.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · SOFTWARE DEVELOPMENT', quote: 'Their software development team turned a complex requirement into a clear, manageable plan and delivered it with confidence.', name: 'Sample Operations Lead', role: 'Illustrative feedback · client attribution added on approval', rel: 0 },
-  { hue: 224, img: 'images/product-design.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · UI/UX DESIGN', quote: 'Their UI/UX design process put our users first, giving our digital product a clearer direction and an easier experience.', name: 'Sample Product Lead', role: 'Illustrative feedback · client attribution added on approval', rel: 1 },
-  { hue: 206, img: 'images/handshake.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BUSINESS & IT CONSULTING', quote: 'Clear communication and practical business consulting made every step of planning and delivery easy to understand.', name: 'Sample Business Owner', role: 'Illustrative feedback · client attribution added on approval', rel: 2 },
-  { hue: 230, img: 'images/laptop.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · CUSTOM WEB DEVELOPMENT', quote: 'Their web development team balanced user experience with business goals, giving our website a clearer purpose.', name: 'Sample Marketing Lead', role: 'Illustrative feedback · client attribution added on approval', rel: 3 },
-  { hue: 218, img: 'images/workflow.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · WORKFLOW AUTOMATION', quote: 'The workflow automation plan showed us which manual processes to streamline and how to make them more structured.', name: 'Sample Business Operations Manager', role: 'Illustrative feedback · client attribution added on approval', rel: 4 },
-  { hue: 210, img: 'images/brand-manager.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BRAND IDENTITY DESIGN', quote: 'Their brand identity design brought consistency and purpose to how our company presents itself across every channel.', name: 'Sample Brand Manager', role: 'Illustrative feedback · client attribution added on approval', rel: 2 }
+  { hue: 214, img: 'images/client-says.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · SOFTWARE DEVELOPMENT', quote: 'Their software development team turned a complex requirement into a clear, manageable plan and delivered it with confidence.', name: 'Sample Operations Lead', role: 'Illustrative feedback · client attribution added on approval' },
+  { hue: 224, img: 'images/product-design.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · UI/UX DESIGN', quote: 'Their UI/UX design process put our users first, giving our digital product a clearer direction and an easier experience.', name: 'Sample Product Lead', role: 'Illustrative feedback · client attribution added on approval' },
+  { hue: 206, img: 'images/handshake.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BUSINESS & IT CONSULTING', quote: 'Clear communication and practical business consulting made every step of planning and delivery easy to understand.', name: 'Sample Business Owner', role: 'Illustrative feedback · client attribution added on approval' },
+  { hue: 230, img: 'images/laptop.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · CUSTOM WEB DEVELOPMENT', quote: 'Their web development team balanced user experience with business goals, giving our website a clearer purpose.', name: 'Sample Marketing Lead', role: 'Illustrative feedback · client attribution added on approval' },
+  { hue: 218, img: 'images/workflow.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · WORKFLOW AUTOMATION', quote: 'The workflow automation plan showed us which manual processes to streamline and how to make them more structured.', name: 'Sample Business Operations Manager', role: 'Illustrative feedback · client attribution added on approval' },
+  { hue: 210, img: 'images/brand-manager.svg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BRAND IDENTITY DESIGN', quote: 'Their brand identity design brought consistency and purpose to how our company presents itself across every channel.', name: 'Sample Brand Manager', role: 'Illustrative feedback · client attribution added on approval' }
 ];
-const ROW2 = [
-  { hue: 214, tag: 'Web development', title: 'How a clear project brief leads to a better business website', link: '#' },
-  { hue: 224, tag: 'Business automation', title: 'How to find the manual tasks worth automating first', link: '#' },
-  { hue: 206, tag: 'Creative & UI/UX design', title: 'Why designing around users beats adding more features', link: '#' },
-  { hue: 230, tag: 'Business consulting', title: 'How strategic planning keeps projects on track from start to delivery', link: '#' },
-  { hue: 218, tag: 'Software development', title: 'How to turn complex software requirements into a clear plan', link: '#' }
-];
-const SPEED = 0.2;   // cards per second (0.15 slower, 0.3 faster)
-
+const SPEED = 0.12;   // cards per second (lower = slower; 0.12 = one card every ~8 seconds)
+ 
 /* ================== LOGIC (no need to edit) ================== */
 const $ = s => document.querySelector(s);
-const n = ROW1.length, m = ROW2.length;
+const n = ROW1.length;
 const st = s => `--hue:${s.hue};${s.img ? `--img:url('${s.img}')` : ''}`;
-
+ 
 $('#testimonialTrack').innerHTML = ROW1.map(s => `
   <article class="testimonial-card ${s.img ? '' : 'is-placeholder'}" style="${st(s)}" aria-roledescription="slide"><div class="testimonial-card-inner">
     <div class="testimonial-media"><div class="testimonial-image"></div></div>
     <div class="testimonial-content"><div class="testimonial-tag">${s.tag}</div><p class="testimonial-quote">“${s.quote}”</p><div class="testimonial-author"><b>${s.name}</b><span>${s.role}</span></div></div>
   </div></article>`).join('');
-$('#articleTrack').innerHTML = ROW2.map(s => `
-  <article class="article-card" style="--hue:${s.hue}"><div class="article-card-inner">
-    <div class="article-tag">${s.tag}</div><p class="article-title">${s.title}</p><a class="article-link" href="${s.link}">Read full perspective &rarr;</a>
-  </div></article>`).join('');
-
-const cards = [...document.querySelectorAll('.testimonial-card')], cards2 = [...document.querySelectorAll('.article-card')];
-let pos = 0, vel = SPEED, nudge = 0, hovering = false, paused = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let act = -1, last = performance.now(), offs = [], prev2 = [];
-
-function renderRow2(idx) {
-  cards2.forEach((el, j) => {
-    let o = j - idx; if (o > m / 2) o -= m; if (o < -m / 2) o += m;
-    if (prev2[j] !== undefined && Math.abs(o - prev2[j]) > m / 2) {
-      el.classList.add('no-transition'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('no-transition')));
-    }
-    prev2[j] = o;
-    el.style.setProperty('--o', o); el.style.setProperty('--a', Math.abs(o));
-    el.style.zIndex = 10 - Math.abs(o);
-    el.classList.toggle('is-active', o === 0);
-  });
-}
-
+ 
+const stage = $('#testimonialStage');
+const cards = [...document.querySelectorAll('.testimonial-card')];
+const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;   // visitors who prefer no motion: arrows only
+let pos = 0, vel = reduceMotion ? 0 : SPEED, nudge = 0, hovering = false;
+let last = performance.now(), offs = [];
+ 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  vel += ((hovering || paused ? 0 : SPEED) - vel) * (1 - Math.exp(-dt * 4));
+  vel += ((hovering || reduceMotion ? 0 : SPEED) - vel) * (1 - Math.exp(-dt * 4));   // eases to a stop / back to speed
   const take = nudge * (1 - Math.exp(-dt * 5)); nudge -= take;
   pos += vel * dt + take;
   cards.forEach((el, i) => {
@@ -108,30 +86,20 @@ function frame(now) {
     el.style.setProperty('--op', (a <= 2 ? 1 - a * .22 : Math.max(0, (3 - a) * .56)).toFixed(3));
     el.style.zIndex = Math.round(100 - a * 10);
   });
-  const idx = ((Math.round(pos) % n) + n) % n;
-  if (idx !== act) {
-    act = idx;
-    $('#slideCounter').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
-    renderRow2(ROW1[idx].rel);
-  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(t => { last = t; frame(t); });
-
-cards.forEach(c => {
-  c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-  c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
-});
-const PAUSE = '<path d="M9 5v14M15 5v14" stroke-width="3.4"/>', PLAY = '<path d="M8 5l11 7-11 7z" fill="currentColor"/>';
-const setPause = p => { paused = p; $('#pauseBtn svg').innerHTML = p ? PLAY : PAUSE; $('#pauseBtn').setAttribute('aria-label', p ? 'Play' : 'Pause'); };
-setPause(paused);
-$('#pauseBtn').onclick = () => setPause(!paused);
+ 
+/* pointer anywhere on the slider -> it stays still; pointer leaves -> it moves again */
+stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+ 
 $('#prevBtn').onclick = () => nudge += Math.round(pos) - pos - 1;
 $('#nextBtn').onclick = () => nudge += Math.round(pos) - pos + 1;
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#nextBtn').click(); if (e.key === 'ArrowLeft') $('#prevBtn').click(); });
 let sx = null;
-$('#testimonialStage').addEventListener('pointerdown', e => sx = e.clientX);
-$('#testimonialStage').addEventListener('pointerup', e => {
+stage.addEventListener('pointerdown', e => sx = e.clientX);
+stage.addEventListener('pointerup', e => {
   if (sx === null) return;
   const d = e.clientX - sx; sx = null;
   if (Math.abs(d) > 50) nudge += d < 0 ? 1 : -1;                 // swipe
@@ -139,45 +107,44 @@ $('#testimonialStage').addEventListener('pointerup', e => {
     const i = cards.indexOf(e.target.closest('.testimonial-card'));
     if (i > -1 && Math.abs(offs[i]) > 0.5) nudge += offs[i];
   }
-});
-
+}); 
 
 //Ankita//
 const processStages = [
     {
         title: "Discover",
         description: "Understand the people, decisions, and constraints behind the brief.",
-        image: "images/Discover.jpg"
+        image: "/assets/images/home/Discover.jpg"
     },
     {
         title: "Strategize",
         description: "Define the goals, scope, and roadmap that guide every decision.",
-        image: "images/Strategize.jpg"
+        image: "/assets/images/home/Strategize.jpg"
     },
     {
         title: "Design",
         description: "Shape the experience, interface, and structure before any build begins.",
-        image: "images/Design.jpg"
+        image: "/assets/images/home/Design.jpg"
     },
     {
         title: "Develop",
         description: "Build around the agreed experience and integrations.",
-        image: "images/Develop.jpg"
+        image: "/assets/images/home/Develop.jpg"
     },
     {
         title: "Validate",
         description: "Test performance, accessibility, and quality against the brief.",
-        image: "images/Validate.jpg"
+        image: "/assets/images/home/Validate.jpg"
     },
     {
         title: "Deploy",
         description: "Release carefully with monitoring and a clear rollback path.",
-        image: "images/Deploy.jpg"
+        image: "/assets/images/home/Deploy.jpg"
     },
     {
         title: "Support",
         description: "Maintain, measure, and improve after launch.",
-        image: "images/Support.jpg"
+        image: "/assets/images/home/Support.jpg"
     }
 ];
 
