@@ -2,48 +2,80 @@
 const homeServicesSection = document.querySelector(".home-services-section");
 
 if (homeServicesSection) {
-    const homeServicesTabs = homeServicesSection.querySelectorAll(".home-services-tab");
-    const homeServicesTrack = homeServicesSection.querySelector(".home-services-track");
-    const homeServicesSlider = homeServicesSection.querySelector(".home-services-slider");
-    const homeServicesTotalSlides = homeServicesTabs.length;
-    let homeServicesCurrentIndex = 0;
-    let homeServicesAutoSlide;
+  const homeServicesSlides = Array.from(homeServicesSection.querySelectorAll(".home-services-slide"));
+  const homeServicesTabs = Array.from(homeServicesSection.querySelectorAll(".home-services-tab"));
+  const homeServicesSlider = homeServicesSection.querySelector(".home-services-slider");
+  const total = homeServicesSlides.length;
+  const DURATION = 5000; // 5 seconds per card
 
-    function homeServicesShowSlide(index) {
-        homeServicesCurrentIndex = index;
-        homeServicesTrack.style.transform = `translateX(-${index * 25}%)`;
+  let homeServicesCurrentIndex = 0;
+  let elapsed = 0;
+  let lastFrame = performance.now();
+  let isPaused = false;
 
-        homeServicesTabs.forEach((tab, i) => {
-            tab.classList.toggle("is-active", i === index);
-        });
+  function homeServicesShowSlide(index) {
+    homeServicesCurrentIndex = (index + total) % total;
+    elapsed = 0;
+
+    const prevIndex = (homeServicesCurrentIndex - 1 + total) % total;
+    const nextIndex = (homeServicesCurrentIndex + 1) % total;
+
+    homeServicesSlides.forEach((slide, i) => {
+      slide.classList.remove("is-active", "is-prev", "is-next");
+      if (i === homeServicesCurrentIndex) slide.classList.add("is-active");
+      else if (i === prevIndex) slide.classList.add("is-prev");
+      else if (i === nextIndex) slide.classList.add("is-next");
+    });
+
+    homeServicesTabs.forEach((tab, i) => {
+      const active = i === homeServicesCurrentIndex;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.style.setProperty("--progress", "0%");
+    });
+  }
+
+  function homeServicesLoop(now) {
+    const dt = now - lastFrame;
+    lastFrame = now;
+
+    if (!isPaused && !document.hidden) {
+      elapsed += dt;
+      const pct = Math.min((elapsed / DURATION) * 100, 100);
+      const activeTab = homeServicesTabs[homeServicesCurrentIndex];
+      if (activeTab) {
+        activeTab.style.setProperty("--progress", `${pct}%`);
+      }
+
+      if (elapsed >= DURATION) {
+        homeServicesShowSlide(homeServicesCurrentIndex + 1);
+      }
     }
 
-    function homeServicesStartAutoSlide() {
-        clearInterval(homeServicesAutoSlide);
+    requestAnimationFrame(homeServicesLoop);
+  }
 
-        homeServicesAutoSlide = setInterval(() => {
-            const nextIndex = (homeServicesCurrentIndex + 1) % homeServicesTotalSlides;
-            homeServicesShowSlide(nextIndex);
-        }, 4500);
-    }
+  homeServicesTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => homeServicesShowSlide(i));
+    tab.addEventListener("mouseenter", () => { isPaused = true; });
+    tab.addEventListener("mouseleave", () => { isPaused = false; });
+  });
 
-    homeServicesTabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => {
-            homeServicesShowSlide(index);
-            homeServicesStartAutoSlide();
-        });
+  homeServicesSlides.forEach((slide, i) => {
+    slide.addEventListener("click", () => {
+      if (i !== homeServicesCurrentIndex) {
+        homeServicesShowSlide(i);
+      }
     });
+  });
 
-    homeServicesSlider.addEventListener("mouseenter", () => {
-        clearInterval(homeServicesAutoSlide);
-    });
+  if (homeServicesSlider) {
+    homeServicesSlider.addEventListener("mouseenter", () => { isPaused = true; });
+    homeServicesSlider.addEventListener("mouseleave", () => { isPaused = false; });
+  }
 
-    homeServicesSlider.addEventListener("mouseleave", () => {
-        homeServicesStartAutoSlide();
-    });
-
-    homeServicesShowSlide(0);
-    homeServicesStartAutoSlide();
+  homeServicesShowSlide(0);
+  requestAnimationFrame(homeServicesLoop);
 }
 
 //Sujal//
@@ -480,16 +512,3 @@ if (industrySlider) {
 
     requestAnimationFrame(animateSlider);
 }
-document.querySelectorAll(".industry-card").forEach(card => {
-
-    card.addEventListener("click", function (e) {
-
-        const link = this.querySelector(".industry-card-arrow");
-
-        if (link) {
-            window.location.href = link.href;
-        }
-
-    });
-
-});
