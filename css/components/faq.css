@@ -266,35 +266,90 @@ body {
 }
 
 .connect-with-us-cta {
-  background-color: var(--white);
-  width: fit-content;
-  padding: 12px 20px;
-  border: 1px solid var(--warm-white);
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: var(--section-label-font-weight);
-  text-align: center;
-  outline: none;
-  cursor: pointer;
+  position: relative;
+    transition:
+        transform 0.3s ease-in-out,
+        border-color 0.3s ease-in-out,
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out;
+
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    padding-block: 0.5rem;
+    padding-inline: 1.25rem;
+    background-color: var(--white);
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    white-space: nowrap;
+    color: var(--navy);
+    text-decoration: none;
+    gap: 10px;
+    font-weight: bold;
+    border: 3px solid var(--ice-blue);
+    outline: none;
+    overflow: hidden;
+    font-size: 15px;
+    cursor: pointer;
 }
-.cta-link {
-  text-decoration: none;
+
+.connect-with-us-cta .icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: all 0.3s ease-in-out;
 }
 
 .connect-with-us-cta:hover {
-  background-color: var(--ice-blue);
-  transform: translate(3px, -3px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: scale(1.05);
+  border-color: var(--navy);
+  background-color: var(--blue);
+  color: var(--white);
 }
 
-.connect-with-us-cta span {
-    display: inline-block;
-    transition: transform 0.3s ease;
+.connect-with-us-cta:hover .icon {
+  transform: translate(4px);
 }
 
-.connect-with-us-cta:hover span {
-    transform: translate(4px, -4px);
+.connect-with-us-cta:hover::before {
+  animation: shine 1.5s ease-out infinite;
 }
+
+.connect-with-us-cta::before {
+  content: "";
+    position: absolute;
+    width: 100px;
+    height: 100%;
+
+    background-image: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.8),
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    top: 0;
+    left: -100px;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    left: -100px;
+  }
+
+  60% {
+    left: 100%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
 
 /* Tablet Responsive*/
 @media screen and (max-width: 1024px) {
