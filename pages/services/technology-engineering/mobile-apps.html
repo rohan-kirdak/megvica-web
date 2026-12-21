@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/assets/images/branding/megvica-round-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/images/branding/megvica-round-favicon.png">
   <title>Mobile App Development | MEGVICA</title>
     <!-- COMMON SEO META TAGS -->
     <meta name="description" content="Create reliable iOS, Android, and cross-platform mobile applications designed for seamless user experience and business utility.">
@@ -33,6 +34,7 @@
 <!-- COMPONENTS -->
 <link rel="stylesheet" href="/css/components/common-hero-section.css">
 <link rel="stylesheet" href="/css/components/faq.css">
+<link rel="stylesheet" href="/css/pages/work/case-studies/case-study.css">
 
 <!-- PAGE SPECIFIC -->
 <link rel="stylesheet" href="/css/pages/services/service-detail.css">
@@ -47,7 +49,10 @@
   <!-- Hero -->
  
 
-<section class="page-hero" style="--hero-image: url('/images/technology\(mobile\ app\).jpeg');">
+<section class="page-hero industries-hero">
+  <video class="industries-hero__video" autoplay muted loop playsinline>
+    <source src="/assets/videos/mobapphero.mp4" type="video/mp4">
+  </video>
   <div class="site-container page-hero__container">
     <div class="page-hero__content">
       <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
@@ -69,9 +74,11 @@
     <p class="subtitle">Useful mobile experiences built around everyday tasks.</p>
     <a href="/pages/contact/contact-us.html" class="prac-link">Talk about Mobile App Development <span>↗</span></a>
   </div>
-  <div class="prac-image"><img
-      src="/images/mobapp(why it matters).jpg"
-      alt="Person using a mobile application on a smartphone"></div>
+  <div class="prac-image">
+  <video autoplay muted loop playsinline>
+    <source src="/assets/videos/mobapp2.mp4" type="video/mp4">
+  </video>
+</div>
 </section>
 <section class="connectedpers">
   <p class =prac-subtitle>SCOPE AND DELIVERABLES</p>
@@ -106,7 +113,7 @@
 </section>
 <section class="Practical-perpectives">
   <div class="prac-image"><img
-      src="/images/mobapp(the approach).webp"
+      src="/assets/images/services/mobapp(the approach).webp"
       alt="Mobile app planning and development process"></div>
   <div class="prac-heading">
     <p class="prac-subtitle">THE APPROACH</p>
@@ -118,7 +125,23 @@
 </section>
 <!--Conversation with us Section-->
 <!-- Connect With Us Section -->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('../../../images/technology(mobile%20app).jpeg');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
+        aria-hidden="true">
+        <source
+            src="/assets/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
@@ -126,10 +149,12 @@
 
         <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
 
-        <button class="connect-with-us-cta">
-            <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
-            <span>&nearr;</span>
-        </button>
+         <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
     </div>
 </section>
  <footer class="site-footer"></footer>
