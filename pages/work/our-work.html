@@ -32,6 +32,7 @@
     <!-- COMPONENTS -->
     <link rel="stylesheet" href="/css/components/faq.css" />
     <link rel="stylesheet" href="/css/components/common-hero-section.css" />
+    <link rel="stylesheet" href="/css/components/connect-with-us-video.css">
 
     <!-- PAGE SPECIFIC -->
     <link rel="stylesheet" href="/css/pages/work/our-work.css" />
@@ -58,283 +59,605 @@
 
 
     
-<section
-      class="page-hero"
-      style="--hero-image: url(&quot;/assets/images/case-studies/our-work-hero.png&quot;)"
-    >
-      <div class="site-container page-hero__container">
-        <div class="page-hero__content">
-          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+    <!-- SECTION 1: HERO — BLUEPRINT X-RAY -->
+    <section class="our-work-hero" aria-labelledby="our-work-hero-title">
+      <div class="site-container our-work-hero__container">
+        <div class="our-work-hero__copy">
+          <nav class="our-work-hero__breadcrumb" aria-label="Breadcrumb">
             <a href="/index.html">Home</a><span aria-hidden="true">/</span>
             <span aria-current="page">Our Work</span>
           </nav>
-          <h1>Software Development and Digital Solution Case Studies</h1>
-          <p>
-            Explore illustrative case studies in ERP, CRM, HRMS, UI/UX design,
-            branding and automation. These concepts show approaches and
-            potential value, not completed client outcomes.
+
+          <h1 id="our-work-hero-title" class="our-work-hero__h1">
+            Software Development and Digital Solution Case Studies
+          </h1>
+
+          <p class="our-work-hero__headline">From sketch to software.</p>
+
+          <p class="our-work-hero__note">
+            Illustrative concepts, not completed client work.
           </p>
+
+          <a href="#concept-gallery" class="our-work-hero__cta">
+            <span>See the work</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="our-work-hero__xray">
+          <div class="our-work-hero__stage" style="--split: 50%;">
+            <!-- Base Layer: SVG Pencil Sketch on Off-White Paper (exact 1000x640 positions) -->
+            <svg
+              class="our-work-hero__layer our-work-hero__layer--sketch"
+              viewBox="0 0 1000 640"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Off-white paper -->
+              <rect width="1000" height="640" fill="#F7F5EF" />
+              <!-- Subtle paper margin / sketch guides -->
+              <rect x="0.5" y="0.5" width="999" height="639" stroke="#C4C0B6" stroke-width="1.5" />
+
+              <!-- Browser Chrome Bar (y: 0..36) -->
+              <rect x="0" y="0" width="1000" height="36" fill="#EFECE4" />
+              <line x1="0" y1="36" x2="1000" y2="36" stroke="#B8B3A8" stroke-width="1.2" />
+              <circle cx="18" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <circle cx="34" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <circle cx="50" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <rect x="72" y="8" width="230" height="20" rx="4" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- Sidebar (x: 0..200, y: 36..640) -->
+              <line x1="200" y1="36" x2="200" y2="640" stroke="#B8B3A8" stroke-width="1.3" />
+              <!-- Workspace title -->
+              <rect x="20" y="54" width="96" height="14" rx="2" stroke="#7A766D" stroke-width="1.3" stroke-dasharray="5 3" />
+              <!-- 5 Sidebar Nav Items (y: 96..292) -->
+              <line x1="24" y1="114" x2="110" y2="114" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <rect x="12" y="136" width="176" height="36" rx="6" stroke="#6E6A61" stroke-width="1.4" stroke-dasharray="5 3" />
+              <line x1="24" y1="154" x2="88" y2="154" stroke="#57534E" stroke-width="1.8" />
+              <line x1="24" y1="194" x2="104" y2="194" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <line x1="24" y1="234" x2="112" y2="234" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <line x1="24" y1="274" x2="96" y2="274" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+
+              <!-- Main Header (x: 224..976, y: 52..92) -->
+              <line x1="224" y1="72" x2="352" y2="72" stroke="#57534E" stroke-width="2" stroke-dasharray="7 3" />
+              <rect x="668" y="56" width="136" height="32" rx="6" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <rect x="814" y="56" width="162" height="32" rx="6" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- 3 Figures Row Split by Hairlines (x: 224..976, y: 104..170) -->
+              <line x1="224" y1="104" x2="976" y2="104" stroke="#B8B3A8" stroke-width="1.2" />
+              <line x1="224" y1="170" x2="976" y2="170" stroke="#B8B3A8" stroke-width="1.2" />
+              <line x1="474.6" y1="112" x2="474.6" y2="162" stroke="#C4C0B6" stroke-width="1.2" />
+              <line x1="725.3" y1="112" x2="725.3" y2="162" stroke="#C4C0B6" stroke-width="1.2" />
+              <!-- Col 1 -->
+              <line x1="224" y1="124" x2="306" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="224" y1="148" x2="274" y2="148" stroke="#57534E" stroke-width="2.2" />
+              <!-- Col 2 -->
+              <line x1="495" y1="124" x2="604" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="495" y1="148" x2="532" y2="148" stroke="#57534E" stroke-width="2.2" />
+              <!-- Col 3 -->
+              <line x1="746" y1="124" x2="834" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="746" y1="148" x2="816" y2="148" stroke="#57534E" stroke-width="2.2" />
+
+              <!-- Line Chart: Orders, last 30 days (x: 224..976, y: 184..364) -->
+              <line x1="224" y1="196" x2="368" y2="196" stroke="#57534E" stroke-width="1.8" stroke-dasharray="6 3" />
+              <!-- Grid hairlines -->
+              <line x1="262" y1="222" x2="976" y2="222" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="254" x2="976" y2="254" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="286" x2="976" y2="286" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="318" x2="976" y2="318" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="336" x2="976" y2="336" stroke="#B8B3A8" stroke-width="1.2" />
+              <!-- Y-axis ticks -->
+              <line x1="230" y1="222" x2="248" y2="222" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="254" x2="248" y2="254" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="286" x2="248" y2="286" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="318" x2="248" y2="318" stroke="#9C978C" stroke-width="1.2" />
+              <!-- X-axis ticks -->
+              <line x1="266" y1="352" x2="310" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="436" y1="352" x2="480" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="606" y1="352" x2="650" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="776" y1="352" x2="820" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="932" y1="352" x2="976" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <!-- Exact same uneven polyline traced in pencil -->
+              <polyline
+                points="266,306 314,294 362,312 410,276 458,284 506,250 554,268 602,292 650,244 698,258 746,232 794,270 842,262 890,226 938,240 974,218"
+                stroke="#57534E"
+                stroke-width="2"
+                stroke-dasharray="5 3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- Orders Table (x: 224..976, y: 376..616) -->
+              <line x1="224" y1="406" x2="976" y2="406" stroke="#B8B3A8" stroke-width="1.3" />
+              <!-- Header placeholders -->
+              <line x1="224" y1="391" x2="254" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="336" y1="391" x2="410" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="564" y1="391" x2="604" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="704" y1="391" x2="762" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="884" y1="391" x2="932" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <!-- 6 Table rows -->
+              <line x1="224" y1="440" x2="976" y2="440" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="474" x2="976" y2="474" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="508" x2="976" y2="508" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="542" x2="976" y2="542" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="576" x2="976" y2="576" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="610" x2="976" y2="610" stroke="#DDD8CE" stroke-width="1" />
+
+              <!-- Row sketch strokes -->
+              <g stroke="#7A766D" stroke-width="1.4" stroke-dasharray="5 3">
+                <line x1="224" y1="423" x2="294" y2="423" /><line x1="336" y1="423" x2="466" y2="423" /><line x1="564" y1="423" x2="612" y2="423" /><line x1="704" y1="423" x2="778" y2="423" /><rect x="884" y="413" width="76" height="20" rx="10" />
+                <line x1="224" y1="457" x2="294" y2="457" /><line x1="336" y1="457" x2="450" y2="457" /><line x1="564" y1="457" x2="612" y2="457" /><line x1="704" y1="457" x2="774" y2="457" /><rect x="884" y="447" width="70" height="20" rx="10" />
+                <line x1="224" y1="491" x2="294" y2="491" /><line x1="336" y1="491" x2="438" y2="491" /><line x1="564" y1="491" x2="612" y2="491" /><line x1="704" y1="491" x2="778" y2="491" /><rect x="884" y="481" width="84" height="20" rx="10" />
+                <line x1="224" y1="525" x2="294" y2="525" /><line x1="336" y1="525" x2="456" y2="525" /><line x1="564" y1="525" x2="612" y2="525" /><line x1="704" y1="525" x2="774" y2="525" /><rect x="884" y="515" width="76" height="20" rx="10" />
+                <line x1="224" y1="559" x2="294" y2="559" /><line x1="336" y1="559" x2="462" y2="559" /><line x1="564" y1="559" x2="612" y2="559" /><line x1="704" y1="559" x2="778" y2="559" /><rect x="884" y="549" width="70" height="20" rx="10" />
+                <line x1="224" y1="593" x2="294" y2="593" /><line x1="336" y1="593" x2="472" y2="593" /><line x1="564" y1="593" x2="612" y2="593" /><line x1="704" y1="593" x2="778" y2="593" /><rect x="884" y="583" width="84" height="20" rx="10" />
+              </g>
+            </svg>
+
+            <!-- Top Layer: Real 1000x640 ERP Screen inside Plain Browser Frame, Scaled to Fit -->
+            <div class="our-work-hero__layer our-work-hero__layer--ui">
+              <div class="erp-screen">
+                <div class="erp-screen__chrome">
+                  <span class="erp-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="erp-screen__url">erp.megvica.internal/orders</span>
+                </div>
+
+                <div class="erp-screen__body">
+                  <aside class="erp-screen__sidebar" aria-label="ERP navigation">
+                    <div class="erp-screen__brand">Megvica Ops</div>
+                    <nav class="erp-screen__nav">
+                      <span>Dashboard</span>
+                      <span class="is-active">Orders</span>
+                      <span>Inventory</span>
+                      <span>Approvals</span>
+                      <span>Reports</span>
+                    </nav>
+                  </aside>
+
+                  <div class="erp-screen__main">
+                    <div class="erp-screen__header">
+                      <span class="erp-screen__title">Orders overview</span>
+                      <div class="erp-screen__tools">
+                        <span class="erp-screen__date">22 Nov &ndash; 21 Dec</span>
+                        <span class="erp-screen__search">Search orders...</span>
+                      </div>
+                    </div>
+
+                    <div class="erp-screen__metrics">
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Open orders</span>
+                        <strong class="erp-screen__metric-value">148</strong>
+                      </div>
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Pending approval</span>
+                        <strong class="erp-screen__metric-value">19</strong>
+                      </div>
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Order value</span>
+                        <strong class="erp-screen__metric-value">&#x20B9;42.6L</strong>
+                      </div>
+                    </div>
+
+                    <div class="erp-screen__chart">
+                      <div class="erp-screen__chart-title">Orders, last 30 days</div>
+                      <svg class="erp-screen__chart-svg" viewBox="0 0 752 150" fill="none" aria-hidden="true">
+                        <text x="0" y="14" class="erp-chart-axis">100</text>
+                        <text x="6" y="46" class="erp-chart-axis">75</text>
+                        <text x="6" y="78" class="erp-chart-axis">50</text>
+                        <text x="6" y="110" class="erp-chart-axis">25</text>
+                        <text x="14" y="130" class="erp-chart-axis">0</text>
+
+                        <line x1="38" y1="10" x2="752" y2="10" stroke="#eef2f7" />
+                        <line x1="38" y1="42" x2="752" y2="42" stroke="#eef2f7" />
+                        <line x1="38" y1="74" x2="752" y2="74" stroke="#eef2f7" />
+                        <line x1="38" y1="106" x2="752" y2="106" stroke="#eef2f7" />
+                        <line x1="38" y1="124" x2="752" y2="124" stroke="#dce3ec" />
+
+                        <text x="42" y="144" class="erp-chart-axis">22 Nov</text>
+                        <text x="212" y="144" class="erp-chart-axis">29 Nov</text>
+                        <text x="382" y="144" class="erp-chart-axis">06 Dec</text>
+                        <text x="552" y="144" class="erp-chart-axis">13 Dec</text>
+                        <text x="708" y="144" class="erp-chart-axis">21 Dec</text>
+
+                        <polyline
+                          points="42,94 90,82 138,100 186,64 234,72 282,38 330,56 378,80 426,32 474,46 522,20 570,58 618,50 666,14 714,28 750,6"
+                          stroke="#0872cf"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+
+                    <table class="erp-screen__table" aria-label="Recent orders sample data">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Customer</th>
+                          <th>Date</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>ORD-4821</td>
+                          <td>Bharat Forge Works</td>
+                          <td>21 Dec</td>
+                          <td>&#x20B9;4,85,000</td>
+                          <td><span class="erp-status erp-status--ok">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4820</td>
+                          <td>Kalyani Agro Ltd</td>
+                          <td>20 Dec</td>
+                          <td>&#x20B9;2,14,500</td>
+                          <td><span class="erp-status erp-status--wait">Pending</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4819</td>
+                          <td>Surya Textiles</td>
+                          <td>19 Dec</td>
+                          <td>&#x20B9;6,40,000</td>
+                          <td><span class="erp-status erp-status--blue">Dispatched</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4818</td>
+                          <td>Deccan Logistics</td>
+                          <td>18 Dec</td>
+                          <td>&#x20B9;1,92,000</td>
+                          <td><span class="erp-status erp-status--ok">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4817</td>
+                          <td>Narmada Polymers</td>
+                          <td>17 Dec</td>
+                          <td>&#x20B9;3,78,200</td>
+                          <td><span class="erp-status erp-status--wait">Pending</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4816</td>
+                          <td>Western Auto Parts</td>
+                          <td>16 Dec</td>
+                          <td>&#x20B9;5,10,000</td>
+                          <td><span class="erp-status erp-status--blue">Dispatched</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Divider + Sample Data Badge + Keyboard Range Input -->
+            <div class="our-work-hero__divider" aria-hidden="true">
+              <span class="our-work-hero__handle">&#x2194;</span>
+            </div>
+            <span class="our-work-hero__sample">Sample data</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="our-work-hero__range"
+              aria-label="Reveal live ERP screen over pencil sketch"
+            />
+          </div>
+          <p class="our-work-hero__hint">Move mouse, drag, or use arrow keys to compare</p>
         </div>
       </div>
     </section>
 
-    <section class="section-space our-work-featured">
+    <!-- SECTION 2: FEATURED ERP — CHAOS TO CONTROL -->
+    <section class="section-space our-work-featured" aria-labelledby="featured-erp-title">
       <div class="site-container our-work-featured__container">
-        <!-- Left Image -->
-        <div class="our-work-featured__image">
-          <img
-            src="/assets/images/case-studies/section2-our-work.png"
-            alt="Creative workspace with laptop"
-          />
+        <!-- Left Animation Stage (60%) -->
+        <div class="erp-stage" data-state="before">
+          <div class="erp-stage__header">
+            <span class="erp-stage__state-label" aria-live="polite">Before: scattered</span>
+            <div class="erp-stage__controls" role="group" aria-label="ERP workflow state">
+              <button type="button" class="erp-stage__btn is-active" data-erp-state="before" aria-pressed="true">Before</button>
+              <button type="button" class="erp-stage__btn" data-erp-state="after" aria-pressed="false">After</button>
+            </div>
+          </div>
+
+          <div class="erp-stage__canvas">
+            <!-- ERP Table Window (After state) -->
+            <div class="erp-stage__window" aria-hidden="true">
+              <div class="erp-stage__window-bar">
+                <span class="erp-stage__window-dots"><i></i><i></i><i></i></span>
+                <span class="erp-stage__window-title">ERP Dashboard &middot; Orders &amp; Operations</span>
+              </div>
+              <div class="erp-table-head">
+                <span>Source</span>
+                <span>Item</span>
+                <span>Owner</span>
+                <span>Status</span>
+              </div>
+            </div>
+
+            <!-- 1. Email Preview -> Row 1 -->
+            <div class="erp-item erp-item--email" data-index="0">
+              <div class="erp-obj erp-obj--email">
+                <div class="erp-obj__email-top">
+                  <span class="erp-obj__tag">Email</span>
+                  <span>10:15 AM</span>
+                </div>
+                <strong>Re: PO-1042 sign-off</strong>
+                <small>From: procurement@client.in</small>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Email</span>
+                <span class="erp-row__item">PO-1042 sign-off</span>
+                <span class="erp-row__owner">A. Mehta</span>
+                <span class="erp-row__status erp-row__status--ok">Approved</span>
+              </div>
+            </div>
+
+            <!-- 2. Chat Bubble -> Row 2 -->
+            <div class="erp-item erp-item--chat" data-index="1">
+              <div class="erp-obj erp-obj--chat">
+                <p>&ldquo;PO-1042 approve kab hoga?&rdquo;</p>
+                <small>WhatsApp &middot; 10:42 AM</small>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Chat</span>
+                <span class="erp-row__item">PO-1042 approval</span>
+                <span class="erp-row__owner">R. Nair</span>
+                <span class="erp-row__status erp-row__status--blue">In Review</span>
+              </div>
+            </div>
+
+            <!-- 3. Spreadsheet Cells -> Row 3 -->
+            <div class="erp-item erp-item--sheet" data-index="2">
+              <div class="erp-obj erp-obj--sheet">
+                <div class="erp-obj__sheet-row erp-obj__sheet-head">
+                  <span>SKU</span><span>Qty</span><span>Stock</span>
+                </div>
+                <div class="erp-obj__sheet-row">
+                  <span>VAL-18</span><span>40</span><span>?</span>
+                </div>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Sheet</span>
+                <span class="erp-row__item">VAL-18 stock check</span>
+                <span class="erp-row__owner">S. Kulkarni</span>
+                <span class="erp-row__status erp-row__status--ok">Synced</span>
+              </div>
+            </div>
+
+            <!-- 4. Paper Invoice -> Row 4 -->
+            <div class="erp-item erp-item--invoice" data-index="3">
+              <div class="erp-obj erp-obj--invoice">
+                <span class="erp-obj__inv-num">INV #8821</span>
+                <strong>&#x20B9;1,92,000</strong>
+                <small>Due: 18 Dec</small>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Invoice</span>
+                <span class="erp-row__item">INV #8821 &middot; &#x20B9;1,92,000</span>
+                <span class="erp-row__owner">P. Joshi</span>
+                <span class="erp-row__status erp-row__status--ok">Cleared</span>
+              </div>
+            </div>
+
+            <!-- 5. Yellow Sticky Note -> Row 5 -->
+            <div class="erp-item erp-item--sticky" data-index="4">
+              <div class="erp-obj erp-obj--sticky">
+                <span class="erp-obj__tape" aria-hidden="true"></span>
+                <p>Call Raj re: delivery slot</p>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Note</span>
+                <span class="erp-row__item">Delivery slot call</span>
+                <span class="erp-row__owner">R. Verma</span>
+                <span class="erp-row__status erp-row__status--blue">Scheduled</span>
+              </div>
+            </div>
+
+            <!-- 6. Missed-Call Notification -> Row 6 -->
+            <div class="erp-item erp-item--call" data-index="5">
+              <div class="erp-obj erp-obj--call">
+                <span class="erp-obj__call-icon" aria-hidden="true">&#x260E;</span>
+                <div>
+                  <strong>Missed call &middot; Warehouse</strong>
+                  <small>2m ago</small>
+                </div>
+              </div>
+              <div class="erp-row">
+                <span class="erp-row__source">Call</span>
+                <span class="erp-row__item">Warehouse dispatch</span>
+                <span class="erp-row__owner">V. Rao</span>
+                <span class="erp-row__status erp-row__status--ok">Assigned</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Right Content -->
+        <!-- Right Content (40%) -->
         <div class="our-work-featured__content">
-          <span class="our-work-featured__label">
-            Featured / Illustrative case study
-          </span>
+          <span class="our-work-featured__label">Illustrative case study</span>
 
-          <h2>Connected ERP Software for Enterprise Operations</h2>
+          <h2 id="featured-erp-title" class="our-work-featured__kicker">
+            Connected ERP Software for Enterprise Operations
+          </h2>
 
-          <p>
-            Disconnected tools can scatter orders and approvals. See how an
-            ERP solution can bring orders, owners and approvals into one
-            shared view.
+          <p class="our-work-featured__headline">Chaos to control.</p>
+
+          <p class="our-work-featured__sub">
+            Orders, approvals and owners in one view.
           </p>
 
-          <a href="/pages/work/case-studies/case-study-01.html" class="faq-section-link">
-            <span class="faq-link-text">Explore case study</span>
-            <span class="faq-link-arrow">&nearr;</span>
+          <a href="/pages/work/case-studies/case-study-01.html" class="our-work-featured__cta">
+            <span>Explore case study</span>
+            <span aria-hidden="true">&nearr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section-space concept-gallery">
+    <!-- SECTION 3: GALLERY -->
+    <section id="concept-gallery" class="section-space concept-gallery" aria-labelledby="gallery-heading">
       <div class="site-container concept-gallery__container">
         <!-- Gallery Header -->
         <div class="concept-gallery__header">
-          <div class="section-heading concept-gallery__heading">
-            <span class="section-kicker concept-gallery__eyebrow">
-              Concept Gallery
-            </span>
-
-            <h2>Explore Software, Design and Automation Case Studies</h2>
-          </div>
-
-          <p class="concept-gallery__intro">
-            Filter digital solution concepts by capability.
+          <h2 class="section-kicker concept-gallery__eyebrow">
+            Explore Software, Design and Automation Case Studies
+          </h2>
+          <p id="gallery-heading" class="concept-gallery__title">
+            Pick your problem.
           </p>
         </div>
 
         <!-- Filter Buttons -->
-        <div class="concept-gallery__filters">
-          <button class="gallery-filter active" data-filter="all">All</button>
-
-          <button class="gallery-filter" data-filter="engineering">
-            Engineering
-          </button>
-
-          <button class="gallery-filter" data-filter="design">Design</button>
-
-          <button class="gallery-filter" data-filter="people">People</button>
-
-          <button class="gallery-filter" data-filter="growth">Growth</button>
+        <div class="concept-gallery__filters" role="group" aria-label="Filter case studies by capability">
+          <button class="gallery-filter active" type="button" data-filter="all">All</button>
+          <button class="gallery-filter" type="button" data-filter="engineering">Engineering</button>
+          <button class="gallery-filter" type="button" data-filter="design">Design</button>
+          <button class="gallery-filter" type="button" data-filter="people">People</button>
+          <button class="gallery-filter" type="button" data-filter="growth">Growth</button>
         </div>
 
-        <!-- Gallery Cards -->
+        <!-- Gallery Bento Grid -->
         <div class="concept-gallery__grid">
           <!-- Card 1 : Large -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-01.html"
             class="gallery-card gallery-card--large"
             data-category="engineering"
           >
-            <div class="gallery-card__visual">
-              <img
-                src="/assets/images/case-studies/case-study-01.png"
-                alt="Connected enterprise operations"
-              />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Enterprise Operations / ERP
-                </span>
-
-                <h3>Connected enterprise operations</h3>
+            <img
+              src="/assets/images/case-studies/case-study-01.png"
+              alt="Warehouse manager checking live stock and orders on a tablet dashboard"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Enterprise Operations / ERP</span>
+              <h3>Orders scattered?</h3>
+              <div class="gallery-card__reveal">
+                <p>Unify orders, stock, and approvals.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              ERP software for clearer operations management. Help teams see
-              task owners, pending approvals and order progress.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-01.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span></a
-            >
-          </article>
+          </a>
 
           <!-- Card 2 : Small -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-02.html"
             class="gallery-card gallery-card--small"
             data-category="design"
           >
-            <div class="gallery-card__visual">
-              <img
-                src="/assets/images/case-studies/case-study-02.png"
-                alt="Customer experience meeting"
-              />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Customer Experience / CRM
-                </span>
-
-                <h3>Customer journeys without missed leads</h3>
+            <img
+              src="/assets/images/case-studies/case-study-02.png"
+              alt="Sales team viewing a lead pipeline board on a large screen"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Customer Experience / CRM</span>
+              <h3>Leads slipping?</h3>
+              <div class="gallery-card__reveal">
+                <p>Give every enquiry a clear owner.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              CRM software for lead management and follow-ups. Give every
-              enquiry a clear owner and next step.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-02.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span>
-            </a>
-          </article>
+          </a>
 
           <!-- Card 3 : Small -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-03.html"
             class="gallery-card gallery-card--small"
             data-category="people"
           >
-            <div class="gallery-card__visual">
-              <img src="/assets/images/case-studies/case-study-03.png" alt="Employee experience" />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Workplace / HRMS
-                </span>
-
-                <h3>Employee experience reimagined</h3>
+            <img
+              src="/assets/images/case-studies/case-study-03.png"
+              alt="Employee applying for leave and checking attendance on a phone app"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Workplace / HRMS</span>
+              <h3>HR requests piling up?</h3>
+              <div class="gallery-card__reveal">
+                <p>Self-service leave, attendance, and approvals.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              HRMS software for employee self-service. Make routine requests
-              easier to submit, review and track.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-03.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span>
-            </a>
-          </article>
+          </a>
 
           <!-- Card 4 : Large -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-04.html"
             class="gallery-card gallery-card--large"
             data-category="design"
           >
-            <div class="gallery-card__visual">
-              <img src="/assets/images/case-studies/case-study-04.png" alt="Digital storefront" />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Retail / UI/UX & Commerce
-                </span>
-
-                <h3>A design-led digital storefront</h3>
+            <img
+              src="/assets/images/case-studies/case-study-04.png"
+              alt="Customer completing payment on a mobile phone e-commerce checkout"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Retail / UI/UX &amp; Commerce</span>
+              <h3>Shoppers dropping off?</h3>
+              <div class="gallery-card__reveal">
+                <p>Guide buyers to fast checkout.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              E-commerce UI/UX design for easier product discovery. Guide
-              shoppers from browsing to a confident purchase.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-04.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span>
-            </a>
-          </article>
+          </a>
 
           <!-- Card 5 : Large -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-05.html"
             class="gallery-card gallery-card--large"
             data-category="design"
           >
-            <div class="gallery-card__visual">
-              <img
-                src="/assets/images/case-studies/case-study-05.png"
-                alt="Branding and creative design"
-              />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Branding / Creative Design
-                </span>
-
-                <h3>A brand identity built for consistency</h3>
+            <img
+              src="/assets/images/case-studies/case-study-05.png"
+              alt="Matching business cards, packaging, and color swatches in one brand system"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Branding / Creative Design</span>
+              <h3>Brand looks different everywhere?</h3>
+              <div class="gallery-card__reveal">
+                <p>One cohesive system across channels.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              Brand identity design for growing businesses. Keep visuals and
-              messaging consistent across every channel.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-05.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span>
-            </a>
-          </article>
+          </a>
 
           <!-- Card 6 : Small -->
-          <article
+          <a
+            href="/pages/work/case-studies/case-study-06.html"
             class="gallery-card gallery-card--small"
             data-category="growth"
           >
-            <div class="gallery-card__visual">
-              <img
-                src="/assets/images/case-studies/case-study-06-1.jpg"
-                alt="Business process automation"
-              />
-
-              <div class="gallery-card__overlay"></div>
-
-              <div class="gallery-card__content">
-                <span class="gallery-card__category">
-                  Operations / Business Process Automation
-                </span>
-
-                <h3>Manual handoffs, made structured</h3>
+            <img
+              src="/assets/images/case-studies/case-study-06-1.jpg"
+              alt="Paper forms and spreadsheets turning into a connected digital workflow"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="gallery-card__overlay"></div>
+            <div class="gallery-card__content">
+              <span class="gallery-card__category">Operations / Business Process Automation</span>
+              <h3>Still doing it by hand?</h3>
+              <div class="gallery-card__reveal">
+                <p>Turn spreadsheets into automated workflows.</p>
+                <span class="gallery-card__arrow">Explore case study <span aria-hidden="true">&nearr;</span></span>
               </div>
             </div>
-
-            <p class="gallery-card__description">
-              Business process automation for routine work. Reduce repeated
-              data entry and make each handoff clear.
-            </p>
-
-            <a href="/pages/work/case-studies/case-study-06.html" class="faq-section-link">
-              <span class="faq-link-text">Explore case study</span>
-              <span class="faq-link-arrow">&nearr;</span>
-            </a>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -402,143 +725,34 @@
     </section>
 
     <!-- Connect With Us Section -->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('/assets/images/case-studies/our-work-hero.png');">
+    <section class="connect-with-us-section connect-with-us-section--video">
+        <video
+            class="connect-with-us-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true">
+        <source src="/assets/videos/cta-section-all-main-pages.mp4" type="video/mp4">
+        </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">
-          Have a Software or Design Project in Mind?
-        </h2>
+                <h2 class="connect-with-us-heading">Have a different problem?</h2>
 
-        <p class="connect-with-us-description">
-          Tell us what you want to build, improve or automate.
-        </p>
+                <p class="connect-with-us-description">Tell us, we'll help you solve it.</p>
 
-        <button class="connect-with-us-cta">
-            <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
-            <span>&nearr;</span>
-        </button>
+        <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
     </div>
 </section>
 
-    <footer class="site-footer">
-
-  <div class="footer-main">
-
-    <div class="footer-brand">
-      <a href="/index.html">
-        <img
-          src="/assets/images/branding/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd"
-        >
-      </a>
-    </div>
-
-
-    <!-- COMPANY -->
-    <div class="footer-column">
-
-      <h2>COMPANY</h2>
-
-      <a href="/pages/company/company.html">About</a>
-
-      <a href="/pages/company/vision-mission.html">
-        Vision &amp; Mission
-      </a>
-
-      <a href="/pages/company/leadership.html">
-        Leadership
-      </a>
-
-      <a href="/pages/company/why-partner.html">
-        Why Partner
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-    </div>
-
-
-    <!-- SERVICES -->
-    <div class="footer-column">
-
-      <h2>SERVICES</h2>
-
-      <a href="/pages/services/technology-engineering/technology-engineering.html">
-        Technology &amp; Engineering
-      </a>
-
-      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
-        Design &amp; Digital Experience
-      </a>
-
-      <a href="/pages/services/people-consulting/people-consulting.html">
-        People &amp; Consulting
-      </a>
-
-      <a href="/pages/services/digital-growth/digital-growth.html">
-        Digital Growth
-      </a>
-
-    </div>
-
-
-    <!-- EXPLORE -->
-    <div class="footer-column">
-
-      <h2>EXPLORE</h2>
-
-      <a href="/pages/industries/industries.html">
-        Industries
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-      <a href="/pages/contact/contact-us.html">
-        Contact Us
-      </a>
-
-    </div>
-
-
-    <!-- CONTACT -->
-    <div class="footer-column footer-contact">
-
-      <h2>CONTACT</h2>
-
-      <a href="tel:+917249237880">
-        +91 724 923 7880
-      </a>
-
-      <a href="mailto:info@megvica.com">
-        info@megvica.com
-      </a>
-
-      <p>
-        Gera's Imperium Gateway, A Wing, 2nd Floor,
-        Office No. 229, Next to Bhosari Metro Station,
-        Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034, <strong>India</strong>
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="footer-bottom">
-
-    <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
-
-    <p>Ideas Today. Impact Tomorrow.</p>
-
-  </div>
-
-</footer>
+    <footer class="site-footer"></footer>
 
   </body>
 </html>

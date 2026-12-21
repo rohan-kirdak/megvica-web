@@ -64,6 +64,52 @@
   line-height: 1.7;
 }
 
+/* =========================================
+   INDUSTRY PAGES - VIDEO HERO
+   Scoped styles: won't affect other pages
+========================================= */
+
+.industry-hero--video {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #07132b;
+}
+
+/* Background video */
+.industry-hero--video .page-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Video overlay */
+.industry-hero--video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(7, 19, 43, 0.88),
+        rgba(7, 19, 43, 0.55)
+    );
+    pointer-events: none;
+}
+
+/* Keep hero content above video and overlay */
+.industry-hero--video .page-hero__container {
+    position: relative;
+    z-index: 2;
+}
+
+
+
 @media (max-width: 1024px) {
   .page-hero {
     min-height: 500px;
@@ -72,6 +118,32 @@
   .page-hero__container {
     width: calc(100% - 72px);
   }
+}
+.industries-hero {
+  position: relative;
+  overflow: hidden;
+ background: linear-gradient(90deg, rgba(7, 19, 43, 0.88), rgba(7, 19, 43, 0.48));
+}
+
+.industries-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 19, 43, 0.88), rgba(7, 19, 43, 0.48));
+  z-index: 1;
+}
+.industries-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.industries-hero .page-hero__container {
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 768px) {
