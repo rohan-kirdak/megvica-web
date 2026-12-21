@@ -1077,7 +1077,6 @@ a:focus-visible {
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 70px 70px;
   background-color: var(--color-bg-primary);
 }
 
@@ -1093,6 +1092,7 @@ a:focus-visible {
 .business-section {
   width: 100%;
   margin-bottom: 110px;
+  padding: 70px 70px;
 }
 
 .business-layout {
