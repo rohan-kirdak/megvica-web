@@ -131,21 +131,6 @@ section {
     color: #14233b;
 }
 
-/* ---------- Tablet (≤ 992px) ---------- */
-@media (max-width: 992px) {
-    .Practical-perpectives {
-        gap: 28px;
-    }
-
-    .prac-image {
-        height: 340px;
-    }
-
-    .lines,
-    .cyper3 {
-        gap: 2rem;
-    }
-}
 
 /* ---------- Mobile (≤ 768px) ---------- */
 @media (max-width: 768px) {
