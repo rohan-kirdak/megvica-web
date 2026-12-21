@@ -57,6 +57,7 @@
 
     <!-- PAGE SPECIFIC -->
     <script src="/javascript/pages/home.js" defer></script>
+    <script src="/javascript/pages/vision-mission-animations.js"></script>
   </head>
 <body>
     <!--header-->
@@ -65,26 +66,79 @@
 
     <!--HERO SECTION-->
     <section
-      class="page-hero"
-      style="--hero-image: url('/assets/images/company/leadership-hero.png');">
-      <div class="site-container page-hero__container">
-        <div class="page-hero__content">
-          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-            <a href="/index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/pages/company/company.html">Company</a>
-            <span aria-hidden="true">/</span>
-            <a href="/pages/services/people-consulting/people-consulting.html">People & Consulting</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Employee Workflows</span>
-          </nav>
-          <h1>Employee Workflow Management for Clearer HR Processes</h1>
-          <p>
-            Make employee processes easier to follow from joining onwards.
-          </p>
-        </div>
-      </div>
-    </section>
+  class="vision-hero"
+  data-bg-video="/assets/videos/vision/employee-workflow.mp4"
+  style="
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --hero-video: url('/assets/videos/vision/employee-workflow.mp4');
+  "
+>
+  <video
+    class="vision-hero__video section-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    "
+  >
+    <source
+      src="/assets/videos/vision/employee-workflow.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  <div
+    class="vision-hero__overlay section-bg-overlay"
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 48, 120, 0.58) 0%,
+        rgba(5, 13, 34, 0.82) 100%
+      );
+    "
+  ></div>
+
+  <div
+    class="site-container page-hero__container"
+    style="position: relative; z-index: 2;"
+  >
+    <div class="page-hero__content">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/services.html">Services</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Employee Workflows</span>
+      </nav>
+
+      <h1>Employee Workflow Management for Clearer HR Processes</h1>
+
+      <p>
+        Make employee processes easier to follow from joining onwards.
+      </p>
+    </div>
+  </div>
+</section>
+
 
     <div class="vision-content-container">
         <div class="vision-text-content">
@@ -172,7 +226,7 @@
             Map the employee journey from start to finish
           </h2>
           <p class="vision-description-hr">
-            We document how a selected employee process works today, identify participants and approval points, then discuss a clearer future process that fits the organisation.<br>
+            We document how a selected employee process works today, identify participants and approval points, then discuss a clearer future process that fits the organisation.
             <span class="what-you-get-bold">What you get:</span> Clearer employee processes, responsibilities and approvals from onboarding through everyday workplace tasks.
           </p>
           <a href="/pages/work/our-work.html" class="prac-link">See a related illustrative case <span>↗</span></a>

@@ -64,29 +64,79 @@
    <header class="site-header"></header>
     <!--HERO SECTION-->
     <section
-      class="page-hero"
-      style="background-image: url('/assets/images/services/analytics-hero.jpg')"
-    >
-      <div class="site-container page-hero__container">
-        <div class="page-hero__content">
-            <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-                <a href="/index.html">Home</a>
-                <span aria-hidden="true">/</span>
-                <a href="/pages/services/services.html">Services</a>
-                <span aria-hidden="true">/</span>
-                <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Digital Analytics & Reporting</span>
-            </nav>
+  class="vision-hero"
+  data-bg-video="/assets/videos/vision/analytics.mp4"
+  style="
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --hero-video: url('/assets/videos/vision/analytics.mp4');
+  "
+>
+  <video
+    class="vision-hero__video section-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    "
+  >
+    <source
+      src="/assets/videos/vision/analytics.mp4"
+      type="video/mp4"
+    />
+  </video>
 
-            <h1>Digital Analytics and Reporting Services for Better Decisions</h1>
+  <div
+    class="vision-hero__overlay section-bg-overlay"
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 48, 120, 0.58) 0%,
+        rgba(5, 13, 34, 0.82) 100%
+      );
+    "
+  ></div>
 
-            <p>
-                Measure what matters to the decisions your business needs to make.
-            </p>
-        </div>
+  <div
+    class="site-container page-hero__container"
+    style="position: relative; z-index: 2;"
+  >
+    <div class="page-hero__content">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/services.html">Services</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Digital Analytics &amp; Reporting</span>
+      </nav>
+
+      <h1>Digital Analytics and Reporting Services for Better Decisions</h1>
+
+      <p>
+        Measure what matters to the decisions your business needs to make.
+      </p>
     </div>
+  </div>
 </section>
+
 
 <div class="vision-content-container">
 
@@ -186,7 +236,7 @@
     <div class="vision-image-wrapper">
         <img
             class="vision-section-image"
-            src="/images/hr-consulting3rd.png"
+            src="/assets/images/services/analytics.jpg"
             alt="Team reviewing digital analytics and performance measurement"
         />
     </div>
