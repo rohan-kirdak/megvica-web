@@ -353,10 +353,18 @@ a:focus-visible {
   align-items: center;
   justify-content: flex-start;
   padding: 72px 4%;
-  background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72)), url("https://img.magnific.com/free-photo/business-meeting-office_1268-21523.jpg?semt=ais_hybrid&w=740&q=80");
+  background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+.hero-section__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 .hero-content {
   position: relative;
@@ -502,7 +510,7 @@ a:focus-visible {
   overflow: hidden;
   cursor: pointer;
 }
-.prac-image img {
+.prac-image video {
   width: 100%;
   height: 100%;
   object-fit: cover;
