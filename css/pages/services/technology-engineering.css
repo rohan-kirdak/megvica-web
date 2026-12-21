@@ -93,9 +93,15 @@
 }
 
 /* RIGHT SIDE IMAGE */
+/* RIGHT SIDE IMAGE */
 .prac-image {
     position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 640px; /* optional cap */
+    height: 440px;   /* or aspect-ratio: 4 / 3; */
     overflow: hidden;
+    border-radius: 16px; /* optional, matches your cards */
     cursor: pointer;
 }
 
