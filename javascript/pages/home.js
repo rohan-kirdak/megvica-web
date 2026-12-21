@@ -571,6 +571,19 @@ if (industrySlider) {
 
     requestAnimationFrame(animateSlider);
 }
+document.querySelectorAll(".industry-card").forEach(card => {
+
+    card.addEventListener("click", function (e) {
+
+        const link = this.querySelector(".industry-card-arrow");
+
+        if (link) {
+            window.location.href = link.href;
+        }
+
+    });
+
+});
 
 //Kartik//
 /*let acc = document.getElementsByClassName("accordion");
