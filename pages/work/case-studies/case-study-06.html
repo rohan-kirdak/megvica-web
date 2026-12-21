@@ -389,29 +389,45 @@
 ========================================= -->
 
 <section
-  class="page-hero"
-  style="--hero-image: url('/images/case-studies/case-study-06.png')"
->
-  <div class="site-container page-hero__container">
-    <div class="page-hero__content">
+        class="page-hero page-hero--video"
+        style="--hero-image: url('/images/case-studies/case-study-06.png');">
 
-      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-        <a href="/index.html">Home</a>
-        <span>/</span>
-          <a href="/pages/work/our-work.html">Our Work</a>
-            <span>/</span>
-            <span aria-current="page">Manual handoffs, made structured</span>
-      </nav>
+        <video
+            class="page-hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/images/case-studies/case-study-06.png"
+            aria-hidden="true"
+        >
+            <source
+                src="/videos/case-studies/case-study-6.mp4"
+                type="video/mp4"
+            >
+        </video>
 
-      <h1>Manual handoffs, made structured</h1>
+        <div class="site-container page-hero__container">
+            <div class="page-hero__content">
 
-      <p>
-       A business process automation concept for reducing repetitive work and improving workflow coordination.
-      </p>
+                <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+                    <a href="/index.html">Home</a>
+                    <span>/</span>
+                    <a href="/pages/work/our-work.html">Our Work</a>
+                    <span>/</span>
+                    <span aria-current="page">Manual handoffs, made structured</span>
+                </nav>
 
-    </div>
-  </div>
-</section>
+                <h1>Manual handoffs, made structured</h1>
+
+                <p>
+                    A business process automation concept for reducing repetitive work and improving workflow coordination.
+                </p>
+
+            </div>
+        </div>
+    </section>
 
 
 <!-- =========================================
@@ -635,20 +651,47 @@
 
 
 <!-- Connect With Us Section -->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('/images/case-studies/case-study-06.png');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/images/case-studies/case-study-06.png');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/case-studies/case-study-06.png"
+        aria-hidden="true">
+        <source
+            src="/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
+
     <div class="connect-with-us-content">
-        <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">Make everyday workflows work better.</h2>
+        <p class="connect-with-us-label">
+            START A CONVERSATION
+        </p>
 
-        <p class="connect-with-us-description">Let's explore practical ways to simplify repetitive tasks and team coordination.</p>
+        <h2 class="connect-with-us-heading">
+            Have a Challenge? Let's Build What's Next.
+        </h2>
 
-        <button class="connect-with-us-cta">
+        <p class="connect-with-us-description">
+            Every meaningful solution starts with understanding
+            the problem. Tell us about your business goals and
+            let's explore the right way forward.
+        </p>
+
+        <button class="connect-with-us-cta" type="button">
             <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
             <span>&nearr;</span>
         </button>
-    </div>
-</section>
+      </div>
+
+    </section>
 
     
 <footer class="site-footer">
