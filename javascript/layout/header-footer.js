@@ -32,14 +32,6 @@ const HEADER_TEMPLATE = `
         </button>
 
         <div class="mega-menu company-menu">
-          <div class="mega-intro">
-            <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-            <h2>Company</h2>
-            <a class="overview-link" href="/pages/company/company.html">
-              View overview <span>↗</span>
-            </a>
-          </div>
-
           <div class="mega-column">
             <h3>COMPANY</h3>
             <a href="/pages/company/company.html">About</a>
@@ -58,62 +50,64 @@ const HEADER_TEMPLATE = `
         </button>
 
         <div class="mega-menu services-menu">
-          <div class="mega-intro">
-            <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-            <h2>Services</h2>
-            <a class="overview-link" href="/pages/services/services.html">
-              View overview <span>↗</span>
-            </a>
-          </div>
-
           <!-- TECHNOLOGY & ENGINEERING -->
-          <div class="mega-column">
+          <div class="mega-column is-active">
             <h3>TECHNOLOGY &amp; ENGINEERING</h3>
-            <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
-            <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
-            <a href="/pages/services/technology-engineering/erp-crm.html">ERP &amp; CRM</a>
-            <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
-            <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
-            <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
-            <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+            <div class="mega-links">
+              <a href="/pages/services/technology-engineering/technology-engineering.html">Technology &amp; Engineering</a>
+              <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
+              <a href="/pages/services/technology-engineering/erp-crm.html">ERP &amp; CRM</a>
+              <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
+              <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
+              <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+              <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+            </div>
           </div>
 
           <!-- DESIGN & DIGITAL EXPERIENCE -->
           <div class="mega-column">
             <h3>DESIGN &amp; DIGITAL EXPERIENCE</h3>
-            <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
-            <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
-            <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
-            <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
-            <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
-            <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
+            <div class="mega-links">
+              <a href="/pages/services/design-digital-experience/design-digital-experience.html">Design &amp; Digital Experience</a>
+              <a href="/pages/services/design-digital-experience/ui-ux-design.html">UI/UX Design</a>
+              <a href="/pages/services/design-digital-experience/website-design.html">Website Design</a>
+              <a href="/pages/services/design-digital-experience/product.html">Product Design</a>
+              <a href="/pages/services/design-digital-experience/design-system.html">Design Systems</a>
+              <a href="/pages/services/design-digital-experience/brand-identity-creative.html">Brand Identity &amp; Creative</a>
+            </div>
           </div>
 
           <!-- PEOPLE & CONSULTING -->
           <div class="mega-column">
             <h3>PEOPLE &amp; CONSULTING</h3>
-            <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
-            <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
-            <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
-            <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
+            <div class="mega-links">
+              <a href="/pages/services/people-consulting/people-consulting.html">People &amp; Consulting</a>
+              <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+              <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+              <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
+            </div>
           </div>
 
           <!-- DIGITAL GROWTH -->
           <div class="mega-column">
             <h3>DIGITAL GROWTH</h3>
-            <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
-            <a href="/pages/services/digital-growth/seo.html">SEO</a>
-            <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
-            <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
-            <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
-            <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
+            <div class="mega-links">
+              <a href="/pages/services/digital-growth/digital-growth.html">Digital Growth</a>
+              <a href="/pages/services/digital-growth/seo.html">SEO</a>
+              <a href="/pages/services/digital-growth/social-content.html">Social &amp; Content</a>
+              <a href="/pages/services/digital-growth/paid-campaigns.html">Paid Campaigns</a>
+              <a href="/pages/services/digital-growth/advertising-creative.html">Advertising Creative</a>
+              <a href="/pages/services/digital-growth/analytics.html">Analytics</a>
+            </div>
           </div>
 
           <!-- EXPLORE -->
           <div class="mega-column">
             <h3>EXPLORE</h3>
-            <a href="/pages/services/services.html">All Services</a>
-            <a href="/pages/services/solutions.html">Solutions</a>
+            <div class="mega-links">
+              <a href="/pages/services/services.html">All Services</a>
+              <a href="/pages/services/solutions.html">Solutions</a>
+            </div>
           </div>
         </div>
       </div>
@@ -125,14 +119,6 @@ const HEADER_TEMPLATE = `
         </button>
 
         <div class="mega-menu industries-menu">
-          <div class="mega-intro">
-            <p class="mega-eyebrow">EXPLORE MEGVICA</p>
-            <h2>Industries</h2>
-            <a class="overview-link" href="/pages/industries/industries.html">
-              View overview <span>↗</span>
-            </a>
-          </div>
-
           <div class="mega-column">
             <h3>OUR FOCUS</h3>
             <a href="/pages/industries/industries.html">All Industries</a>
@@ -257,13 +243,44 @@ function initializeNavigation() {
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNavigation = document.querySelector(".primary-navigation");
   const dropdownItems = document.querySelectorAll(".has-mega-menu");
+  const serviceColumns = document.querySelectorAll(".services-menu .mega-column");
   const MOBILE_BREAKPOINT = 1024;
+
+  function setActiveServiceColumn(activeColumn) {
+    serviceColumns.forEach((column) => {
+      column.classList.toggle("is-active", column === activeColumn);
+    });
+  }
+
+  serviceColumns.forEach((column) => {
+    column.addEventListener("mouseenter", () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        setActiveServiceColumn(column);
+      }
+    });
+
+    column.addEventListener("focusin", () => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        setActiveServiceColumn(column);
+      }
+    });
+
+    column.querySelector("h3")?.addEventListener("click", (event) => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        event.stopPropagation();
+        setActiveServiceColumn(column);
+      }
+    });
+  });
 
   function closeDropdowns(exceptItem = null) {
     dropdownItems.forEach((item) => {
       if (item !== exceptItem) {
         item.classList.remove("is-open");
         item.querySelector(".nav-trigger")?.setAttribute("aria-expanded", "false");
+        if (item.querySelector(".services-menu") && serviceColumns.length) {
+          setActiveServiceColumn(serviceColumns[0]);
+        }
       }
     });
   }
@@ -281,6 +298,7 @@ function initializeNavigation() {
 
   if (menuToggle && primaryNavigation) {
     menuToggle.addEventListener("click", (event) => {
+      event.preventDefault();
       event.stopPropagation();
       const isOpen = !primaryNavigation.classList.contains("is-open");
       setMobileMenuState(isOpen);
@@ -291,6 +309,7 @@ function initializeNavigation() {
     const trigger = item.querySelector(".nav-trigger");
     if (!trigger) return;
     trigger.addEventListener("click", (event) => {
+      event.preventDefault();
       event.stopPropagation();
       const willOpen = !item.classList.contains("is-open");
       closeDropdowns(item);
