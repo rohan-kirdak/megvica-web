@@ -4,6 +4,7 @@
     top: 0;
     z-index: 1000;
     width: 100%;
+    min-height: var(--header-height);
     background: var(--color-bg-primary);
     border-bottom: 1px solid var(--color-border-primary);
 }
@@ -68,7 +69,9 @@
 }
 .nav-link:hover,
 .nav-link:focus-visible,
-.nav-item.is-open > .nav-trigger {
+.nav-link[aria-current="page"],
+.nav-item.is-open .nav-trigger-link,
+.nav-item.is-open .nav-trigger {
   color: var(--color-brand-secondary);
 }
 .nav-item {
@@ -76,6 +79,14 @@
   display: flex;
   align-items: center;
   min-height: 82px;
+}
+.nav-trigger-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-trigger {
+  padding-inline: 2px;
 }
 .nav-link::after {
   content: "";
@@ -87,9 +98,14 @@
   background: var(--color-brand-secondary);
   transition: width 180ms ease;
 }
-.nav-link:hover::after, .nav-link:focus-visible::after,
-.nav-item:hover > .nav-trigger::after,
-.nav-item.is-open > .nav-trigger::after {
+.nav-trigger::after {
+  display: none;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after,
+.nav-item:hover .nav-trigger-link::after,
+.nav-item.is-open .nav-trigger-link::after {
   width: 100%;
 }
 .chevron {
@@ -501,7 +517,7 @@
     display: flex;
   }
   .primary-navigation > .nav-link,
-  .nav-trigger {
+  .nav-trigger-group {
     width: 100%;
     min-height: 54px;
     display: flex;
@@ -512,9 +528,32 @@
     font-weight: 500;
     color: var(--color-text-heading);
   }
-  .nav-item.is-open > .nav-trigger {
-    color: var(--color-brand-secondary);
+  .nav-trigger-link {
+    flex: 1;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .nav-trigger {
+    min-width: 48px;
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: 4px;
+  }
+  .primary-navigation > .nav-link::after,
+  .nav-trigger-link::after {
+    display: none;
+  }
+  .nav-item.is-open > .nav-trigger-group {
     border-bottom-color: transparent;
+  }
+  .nav-item.is-open .nav-trigger-link,
+  .nav-item.is-open .nav-trigger {
+    color: var(--color-brand-secondary);
   }
   .nav-item {
     display: block;
