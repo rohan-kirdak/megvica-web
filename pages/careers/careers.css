@@ -64,82 +64,112 @@
 }
 
 /* HERO */
-.hero {
-  background: var(--gradient-midnight);
-  color: var(--color-white);
+.cr .ch {
+  background: var(--color-platinum);
+  color: var(--color-text-heading);
+  padding: 0;
+}
+
+.ch-in {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-width));
+  margin: 0 auto;
+  padding: var(--section-space) 0;
+  min-height: 640px;
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1fr 1.05fr;
   gap: var(--space-12);
   align-items: center;
 }
 
-.hero p {
+.cr .ch h1 {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-primary);
+  font-size: var(--fs-hero-h1);
+  font-weight: 700;
+  line-height: var(--lh-hero-h1);
+  color: var(--color-text-heading);
+}
+
+.ch p {
   margin: 0 0 var(--space-8);
+  font-family: var(--font-primary);
   font-size: var(--fs-lead);
+  font-weight: 400;
   line-height: var(--lh-lead);
-  color: var(--color-text-on-dark);
+  color: var(--color-text-body);
+  max-width: 48ch;
 }
 
-.floor {
-  position: relative;
-  aspect-ratio: 4/3;
+.ch-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.table {
-  position: absolute;
-  inset: 24% 17%;
-  border-radius: 999px;
-  background: #d9a86c;
-  box-shadow: inset 0 0 0 10px #c8955a;
+.ch-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-blue-600);
+  border-radius: var(--radius-medium);
+  background: var(--color-white);
+  color: var(--color-navy-700);
+  font-family: var(--font-primary);
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  line-height: var(--lh-nav);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.table i {
-  position: absolute;
-  width: 17%;
-  height: 24%;
-  border-radius: 4px;
-  background: #1b2a55;
-  border-bottom: 6px solid var(--s);
+.ch-actions a:hover {
+  background: var(--color-ice);
+  transform: translateY(-1px);
 }
 
-.seat {
-  position: absolute;
-  width: 17%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 0;
-  background: #2a3d75;
+.ch-actions a.ch-main {
+  background: var(--color-blue-600);
+  border-color: var(--color-blue-600);
   color: var(--color-white);
-  font: 600 13px inherit;
-  translate: -50% -50%;
 }
 
-.seat.open {
-  background: transparent;
-  border: 2px dashed var(--y);
-  color: var(--y);
-  cursor: pointer;
-  animation: p 2s infinite;
+.ch-actions a.ch-main:hover {
+  background: var(--color-blue-700);
+  border-color: var(--color-blue-700);
 }
 
-.seat.open:hover {
-  background: var(--y);
-  color: var(--n);
+.ch-photos {
+  position: relative;
+  height: 520px;
 }
 
-.seat:not(.open)::after {
-  content: "";
+.ch-photos img {
   position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  background: #e8b793;
-  box-shadow: inset 0 14px 0 #2b1d18;
+  right: 0;
+  width: 31%;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
 }
 
-@keyframes p {
-  50% {
-    box-shadow: 0 0 0 12px #ffc85722;
-  }
+.ch-photos .ch-big {
+  left: 0;
+  top: 0;
+  width: 66%;
+  height: 100%;
+}
+
+.ch-photos .ch-top {
+  top: 40px;
+  height: 212px;
+}
+
+.ch-photos .ch-bottom {
+  top: 268px;
+  height: 212px;
 }
 
 /* WHY JOIN US (ZIG-ZAG) */
@@ -458,54 +488,78 @@ details .btn {
   margin-bottom: 24px;
 }
 
-/* LIFE AT MEGVICA */
-.board {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 16px;
+/* LIFE AT MEGVICA (MOVING PHOTO WALL) */
+.cr .mw {
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  padding: var(--section-space) 0;
+  overflow: hidden;
 }
 
-.ph {
-  background: var(--color-white);
-  padding: 12px 12px 48px;
-  box-shadow: 0 12px 30px #050b2422;
+.cr .mw h2 {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-width));
+  margin: 0 auto var(--space-8);
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--fs-section-h2);
+  font-weight: 700;
+  line-height: var(--lh-section-h2);
+  color: var(--color-white);
+}
+
+.mw-row {
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.mw-track {
+  display: flex;
+  width: max-content;
+  animation: mw 40s linear infinite;
+}
+
+.mw-rev {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+.mw-row:hover .mw-track {
+  animation-play-state: paused;
+}
+
+.mw figure {
   position: relative;
-  min-height: 240px;
-  grid-column: span 4;
-  rotate: -2deg;
+  flex: none;
+  width: 360px;
+  height: 280px;
+  margin: 0 16px 0 0;
+  border-radius: 14px;
+  overflow: hidden;
 }
 
-.ph div,
-.ph img {
+.mw figure:nth-child(odd) {
+  width: 420px;
+}
+
+.mw img {
   width: 100%;
   height: 100%;
-  min-height: 180px;
-  background: var(--color-ice);
-  display: block;
   object-fit: cover;
-  border-radius: 4px;
+  display: block;
 }
 
-.ph span {
+.mw figcaption {
   position: absolute;
-  bottom: 10px;
-  left: 16px;
-  font: 22px "Segoe Print", cursive;
+  inset: auto 0 0;
+  padding: 40px 18px 16px;
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(10, 22, 48, 0.9));
 }
 
-.ph:nth-child(1) {
-  grid-column: span 7;
-  grid-row: span 2;
-}
-
-.ph:nth-child(2) {
-  grid-column: span 5;
-  rotate: 2deg;
-}
-
-.ph:nth-child(3) {
-  grid-column: span 5;
-  rotate: -1deg;
+@keyframes mw {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* HOW HIRING WORKS (ANIMATED TIMELINE) */
@@ -925,19 +979,39 @@ details .btn {
     padding-bottom: 64px;
   }
 
-  .hero,
+  .ch-in,
   .path ol,
   .departments__grid {
     grid-template-columns: 1fr;
+  }
+
+  .ch-in {
+    padding-block: 48px;
+    min-height: 0;
+  }
+
+  .ch-photos {
+    height: 360px;
+  }
+
+  .ch-photos .ch-top {
+    top: 0;
+    height: calc(50% - 8px);
+  }
+
+  .ch-photos .ch-bottom {
+    top: calc(50% + 8px);
+    height: calc(50% - 8px);
   }
 
   .path li:nth-child(n) {
     margin: 0 0 24px;
   }
 
-  .ph:nth-child(n) {
-    grid-column: 1/-1;
-    grid-row: auto;
+  .mw figure,
+  .mw figure:nth-child(odd) {
+    width: 260px;
+    height: 190px;
   }
 
   summary {
@@ -989,5 +1063,13 @@ details .btn {
   .hire.is-anim-ready .hire__circle::after {
     animation: none;
     opacity: 0;
+  }
+
+  .mw-track {
+    animation: none;
+  }
+
+  .mw-row {
+    overflow-x: auto;
   }
 }

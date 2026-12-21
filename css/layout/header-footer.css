@@ -49,16 +49,26 @@ svg {
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   text-decoration: none;
 }
 
-.brand img {
+.brand__icon {
   display: block;
-  width: clamp(108px, 10vw, 128px);
-  height: auto;
-  max-height: 58px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand__name {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--color-navy-900);
 }
 
 .primary-navigation {
@@ -138,11 +148,7 @@ svg {
   transition: width 180ms ease;
 }
 
-.nav-link:hover::after,
-.nav-link:focus-visible::after,
-.nav-link[aria-current="page"]::after,
-.nav-item:hover > .nav-trigger-row > .nav-link::after,
-.nav-item.is-open > .nav-trigger-row > .nav-link::after {
+.nav-link[aria-current="page"]::after {
   width: 100%;
 }
 
@@ -411,6 +417,7 @@ svg {
   .services-bottom-strip {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 24px;
     margin-top: 24px;
     padding: 16px 20px;
@@ -419,11 +426,19 @@ svg {
     border: 1px solid var(--color-border);
   }
 
+  .services-bottom-strip__text {
+    margin: 0;
+    color: var(--color-text-body);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
   .services-bottom-strip a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--color-navy-700);
+    flex-shrink: 0;
+    color: var(--color-blue-600);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -431,7 +446,7 @@ svg {
   }
 
   .services-bottom-strip a:hover {
-    color: var(--color-blue-600);
+    color: var(--color-blue-700);
   }
 }
 
@@ -439,10 +454,6 @@ svg {
    BELOW 1200px: HAMBURGER & ACCORDIONS
    ========================================================================== */
 @media (max-width: 1199px) {
-  body.nav-open {
-    overflow: hidden;
-  }
-
   .header-inner {
     width: calc(100% - 40px);
   }
@@ -466,6 +477,7 @@ svg {
     max-height: calc(100dvh - var(--header-height));
     overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding: 8px 24px 28px;
     background: var(--color-white);
@@ -832,6 +844,79 @@ svg {
     align-items: flex-start;
     gap: 8px;
   }
+
+  .scroll-top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Floating Back-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: var(--color-blue-600);
+  color: var(--color-white);
+  box-shadow: 0 12px 28px rgba(5, 13, 36, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background: var(--color-blue-700);
+  transform: translateY(-3px);
+}
+
+.scroll-top-btn:focus-visible {
+  outline: 3px solid var(--color-cyan-500);
+  outline-offset: 3px;
+}
+
+.scroll-top-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Page Backdrop Overlay When Menu Is Open */
+.nav-backdrop {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  z-index: 990;
+  background: rgba(5, 13, 36, 0.36);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+body.menu-backdrop-open .nav-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Reduced Motion */
@@ -844,7 +929,9 @@ svg {
   .mega-links a,
   .services-bottom-strip a,
   .footer-column a,
-  .menu-toggle span {
+  .menu-toggle span,
+  .scroll-top-btn,
+  .nav-backdrop {
     transition: none;
   }
 }

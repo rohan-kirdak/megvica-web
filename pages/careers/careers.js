@@ -95,3 +95,12 @@ if (hireSection) {
     hireObserver.observe(hireSection);
   }
 }
+
+// Duplicate each moving photo wall row once so the loop has no gap
+document.querySelectorAll(".mw-track").forEach((track) => {
+  [...track.children].forEach((item) => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.appendChild(copy);
+  });
+});
