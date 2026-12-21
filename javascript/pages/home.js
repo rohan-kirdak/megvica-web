@@ -571,4 +571,3 @@ if (industrySlider) {
 
     requestAnimationFrame(animateSlider);
 }
-/* Useful Question-Insights*/
