@@ -3,9 +3,13 @@ const HEADER_TEMPLATE = `
   <div class="header-inner">
     <a class="brand" href="/index.html" aria-label="MEGVICA home">
       <img
-        src="https://www.megvica.com/logo.png"
-        alt="MEGVICA Globe Ventures Pvt Ltd"
+        src="/assets/images/branding/megvica-round-favicon.png"
+        alt=""
+        class="brand__icon"
+        width="36"
+        height="36"
       />
+      <span class="brand__name">MEGVICA</span>
     </a>
 
     <button
@@ -130,7 +134,8 @@ const HEADER_TEMPLATE = `
           </div>
 
           <div class="services-bottom-strip">
-            <a href="/pages/services/solutions.html">Solutions <span aria-hidden="true">↗</span></a>
+            <p class="services-bottom-strip__text">Not sure where to start? Explore packaged capabilities built around business goals.</p>
+            <a href="/pages/services/solutions.html">View all solutions <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -268,9 +273,44 @@ function renderReusableFooter() {
   footer.innerHTML = FOOTER_TEMPLATE;
 }
 
+function initializeScrollTopButton() {
+  if (document.querySelector(".scroll-top-btn")) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "scroll-top-btn";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.setAttribute("title", "Back to top");
+  btn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  `;
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("is-visible", window.scrollY > 320);
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  });
+}
+
 function initializeNavigation() {
   renderReusableHeader();
   renderReusableFooter();
+  initializeScrollTopButton();
 
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNavigation = document.querySelector(".primary-navigation");
@@ -279,7 +319,21 @@ function initializeNavigation() {
   const MOBILE_BREAKPOINT = 1199;
   const HOVER_CLOSE_DELAY = 160;
 
+  let backdrop = document.querySelector(".nav-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+  }
+
   let hoverCloseTimer = null;
+
+  function syncBackdrop() {
+    const hasOpenDropdown = dropdownItems.some((item) => item.classList.contains("is-open"));
+    const hasMobileNav = Boolean(primaryNavigation?.classList.contains("is-open"));
+    document.body.classList.toggle("menu-backdrop-open", hasOpenDropdown || hasMobileNav);
+  }
 
   function closeServiceAccordions(exceptCol = null) {
     serviceCols.forEach((col) => {
@@ -300,6 +354,7 @@ function initializeNavigation() {
     if (!exceptItem) {
       closeServiceAccordions();
     }
+    syncBackdrop();
   }
 
   function openDropdown(item) {
@@ -307,6 +362,7 @@ function initializeNavigation() {
     closeDropdowns(item);
     item.classList.add("is-open");
     item.querySelector(".nav-trigger")?.setAttribute("aria-expanded", "true");
+    syncBackdrop();
   }
 
   function setMobileMenuState(isOpen) {
@@ -317,8 +373,15 @@ function initializeNavigation() {
     menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
     if (!isOpen) {
       closeDropdowns();
+    } else {
+      syncBackdrop();
     }
   }
+
+  backdrop.addEventListener("click", () => {
+    closeDropdowns();
+    setMobileMenuState(false);
+  });
 
   if (menuToggle && primaryNavigation) {
     menuToggle.addEventListener("click", (event) => {
@@ -345,6 +408,7 @@ function initializeNavigation() {
         hoverCloseTimer = setTimeout(() => {
           item.classList.remove("is-open");
           trigger.setAttribute("aria-expanded", "false");
+          syncBackdrop();
         }, HOVER_CLOSE_DELAY);
       }
     });
