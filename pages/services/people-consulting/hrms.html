@@ -38,6 +38,7 @@
     <!-- COMPONENTS -->
     <link rel="stylesheet" href="/css/components/common-hero-section.css" />
     <link rel="stylesheet" href="/css/components/faq.css" />
+    <link rel="stylesheet" href="/css/pages/work/case-studies/case-study.css">
 
     <!-- PAGE SPECIFIC -->
     <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
@@ -178,7 +179,23 @@
       </div>
 
       <!--Conversation with us Section-->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('/assets/images/services/hrms-hero.png');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
+        aria-hidden="true">
+        <source
+            src="/assets/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
@@ -186,9 +203,12 @@
 
         <p class="connect-with-us-description">Bring employee information and HR activities into a clearer system.</p>
 
-        <a href="/pages/contact/contact-us.html" class="cta-link"><button class="connect-with-us-cta">
-            Let`s Talk</a> <span>&nearr;</span>
-        </button></a>
+         <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
     </div>
 </section>
 
