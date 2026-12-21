@@ -571,46 +571,4 @@ if (industrySlider) {
 
     requestAnimationFrame(animateSlider);
 }
-document.querySelectorAll(".industry-card").forEach(card => {
-
-    card.addEventListener("click", function (e) {
-
-        const link = this.querySelector(".industry-card-arrow");
-
-        if (link) {
-            window.location.href = link.href;
-        }
-
-    });
-
-});
-
-//Kartik//
-/*let acc = document.getElementsByClassName("accordion");
-
-for (let i = 0; i < acc.length; i++) {
-    acc[i].addEventListener("click", function() {
-        this.classList.toggle("is-active");
-
-        const panel = this.nextElementSibling;
-
-        if (panel.style.maxHeight) {
-            panel.style.maxHeight = null;
-        } else {
-            panel.style.maxHeight = panel.scrollHeight + "px";
-        }
-    });
-}
-window.addEventListener("resize", function () {
-
-    for (let i = 0; i < acc.length; i++) {
-
-        const panel = acc[i].nextElementSibling;
-
-        if (acc[i].classList.contains("is-active")) {
-            panel.style.maxHeight = panel.scrollHeight + "px";
-        }
-
-    }
-
-});*/
+/* Useful Question-Insights*/
