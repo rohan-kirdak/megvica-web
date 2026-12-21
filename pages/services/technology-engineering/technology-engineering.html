@@ -34,12 +34,13 @@
 <link rel="stylesheet" href="/css/components/faq.css">
 <link rel="stylesheet" href="/css/components/common-hero-section.css">
 <link rel="stylesheet" href="/css/pages/services/technology-engineering.css">
+<link rel="stylesheet" href="/css/pages/work/case-studies/case-study.css">
 
 
 <!-- COMMON JAVASCRIPT -->
 <script src="/javascript/layout/header-footer.js" defer></script>
 <script src="/javascript/components/faq.js" defer></script>
-  
+<script src="/javascript/pages/technology-engineering.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -48,7 +49,11 @@
 <body>
     <header class="site-header"></header>
 <!--HERO SECTION-->
-    <section class="page-hero" style="--hero-image: url('/images/technology\(hero\).jpeg');">
+    <section class="page-hero">
+      <video class="page-hero__video" autoplay muted loop playsinline preload="metadata"
+    poster="https://images.unsplash.com/photo-1758518729685-f88df7890776?w=2400&q=90">
+    <source src="/assets/services-videos/technology-engg.mp4" type="video/mp4" />
+  </video>
         <div class="site-container page-hero__container">
             <div class="page-hero__content">
                 <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
@@ -86,7 +91,11 @@
             </a>
         </div>
         <div class="prac-image">
-            <img src="/images/technology(capabilites).jpeg" alt="capability image">
+<<<<<<< HEAD
+            <img src="/assets/images/services/technology(capabilites).jpeg" alt="capability image">
+=======
+            <img src="/assets/images/services/techno-capability.jpg"alt="capability image">
+>>>>>>> 0f4e16dbc6d68e668c0985e390f62b2f3f33fe6c
         </div>
     </section>
     <!--Service Directory-->
@@ -111,7 +120,7 @@
             <!-- 1. Custom Software -->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(custom software).jpeg" alt="Custom Software">
+                    <img src="/assets/images/services/technology(custom software).jpeg" alt="Custom Software">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">01 / TECHNOLOGY & ENGINEERING</span>
@@ -127,7 +136,7 @@
             <!-- 2. ERP & CRM -->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(erp,crm).jpeg" alt="Erp and CRM">
+                    <img src="/assets/images/services/technology(erp,crm).jpeg" alt="Erp and CRM">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">02 / TECHNOLOGY & ENGINEERING</span>
@@ -143,7 +152,7 @@
             <!-- 3. WEB DEVELOPMENT -->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(web app dev).jpeg" alt="Web Development">
+                    <img src="/assets/images/services/technology(web app dev).jpeg" alt="Web Development">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">03 / TECHNOLOGY & ENGINEERING</span>
@@ -159,7 +168,7 @@
             <!-- 4. Mobile Apps -->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(mobile app).jpeg" alt="Mobile and apps">
+                    <img src="/assets/images/services/technology(mobile app).jpeg" alt="Mobile and apps">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">04 / TECHNOLOGY & ENGINEERING</span>
@@ -175,7 +184,7 @@
             <!-- 5. E-commerce -->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(ecom).jpeg" alt="E-Commerce">
+                    <img src="/assets/images/services/technology(ecom).jpeg" alt="E-Commerce">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">05 / TECHNOLOGY & ENGINEERING</span>
@@ -191,7 +200,7 @@
             <!--Automation and integration-->
             <article class="industry-card" >
                 <div class="card-image-wrapper">
-                    <img src="/images/technology(automation&integration).jpeg" alt="Automation and integration">
+                    <img src="/assets/images/services/technology(automation&integration).jpeg" alt="Automation and integration">
                 </div>
                 <div class="industry-card-content">
                     <span class="card-category">06 / TECHNOLOGY & ENGINEERING</span>
@@ -207,132 +216,36 @@
         </div>
     </section>
     <!-- Connect With Us Section -->
-    <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%,rgba(3, 29, 59, 0.20) 100%), url('/assets/images/services/services-cta-image.jpg');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
+        aria-hidden="true">
+        <source
+            src="/assets/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
             <div class="connect-with-us-content">
                 <p class="connect-with-us-label">START A CONVERSATION</p>
                 <h2 class="connect-with-us-heading">Let’s Talk About the Technology You Need.</h2>
                 <p class="connect-with-us-description">Upgrade your systems or workflows,let's map a practical software and IT solution.</p>
-                <button class="connect-with-us-cta" >
-                    <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a> <span>&nearr;</span>
-                </button>
+                <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
             </div>
     </section>
       <!-- FOOTER -->   
-<footer class="site-footer">
-
-  <div class="footer-main">
-
-    <div class="footer-brand">
-      <a href="/index.html">
-        <img src="/assets/images/branding/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd">
-      </a>
-    </div>
-
-
-    <!-- COMPANY -->
-    <div class="footer-column">
-
-      <h2>COMPANY</h2>
-
-      <a href="/pages/company/company.html">About</a>
-
-      <a href="/pages/company/vision-mission.html">
-        Vision &amp; Mission
-      </a>
-
-      <a href="/pages/company/leadership.html">
-        Leadership
-      </a>
-
-      <a href="/pages/company/why-partner.html">
-        Why Partner
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-    </div>
-
-
-    <!-- SERVICES -->
-    <div class="footer-column">
-
-      <h2>SERVICES</h2>
-
-      <a href="/pages/services/technology-engineering/technology-engineering.html">
-        Technology &amp; Engineering
-      </a>
-
-      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
-        Design &amp; Digital Experience
-      </a>
-
-      <a href="/pages/services/people-consulting/people-consulting.html">
-        People &amp; Consulting
-      </a>
-
-      <a href="/pages/services/digital-growth/digital-growth.html">
-        Digital Growth
-      </a>
-
-    </div>
-
-
-    <!-- EXPLORE -->
-    <div class="footer-column">
-
-      <h2>EXPLORE</h2>
-
-      <a href="/pages/industries/industries.html">
-        Industries
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-      <a href="/pages/contact/contact-us.html">
-        Contact Us
-      </a>
-
-    </div>
-
-
-    <!-- CONTACT -->
-    <div class="footer-column footer-contact">
-
-      <h2>CONTACT</h2>
-
-      <a href="tel:+917249237880">
-        +91 724 923 7880
-      </a>
-
-      <a href="mailto:info@megvica.com">
-        info@megvica.com
-      </a>
-
-      <p>
-        Gera's Imperium Gateway, A Wing, 2nd Floor,
-        Office No. 229, Next to Bhosari Metro Station,
-        Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034, <strong>India</strong>
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="footer-bottom">
-
-    <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
-
-    <p>Ideas Today. Impact Tomorrow.</p>
-
-  </div>
-
-</footer>
+<footer class="site-footer"></footer>
 </body>
 </html>
