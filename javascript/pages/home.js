@@ -215,19 +215,31 @@ requestAnimationFrame(tick);
       badge: "01 / AUDIT",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <g opacity="0.25" stroke="#38bdf8" stroke-width="1">
-            <path d="M40 80 H520 M40 160 H520 M40 240 H520"/>
-            <path d="M140 30 V285 M280 30 V285 M420 30 V285"/>
+          <defs>
+            <clipPath id="stage1Lens">
+              <circle cx="280" cy="158" r="96"/>
+            </clipPath>
+          </defs>
+          <!-- Topographic audit contours (drift slowly horizontally) -->
+          <g class="stg-drift-x">
+            <path d="M-40 120 C80 70, 180 185, 300 115 C420 45, 520 155, 620 105" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+            <path d="M-40 175 C90 135, 190 230, 310 170 C430 110, 520 210, 620 165" stroke="#00b8f0" stroke-opacity="0.32" stroke-width="1.8"/>
+            <path d="M-40 230 C85 200, 175 270, 305 220 C425 175, 520 250, 620 215" stroke="#7dd3fc" stroke-opacity="0.18" stroke-width="1.2"/>
           </g>
-          <path class="process-flow-line" d="M110 158 C170 95, 220 95, 280 158 C340 220, 390 220, 450 158" stroke="#00b8f0" stroke-width="2.5"/>
-          <rect x="64" y="128" width="92" height="60" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="110" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">Stakeholders</text>
-          <circle class="process-pulse-ring" cx="280" cy="158" r="46" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="280" cy="158" r="36" fill="#0f2d5e" stroke="#00b8f0" stroke-width="2"/>
-          <circle class="process-spin-slow" cx="280" cy="158" r="54" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="5 7"/>
-          <text x="280" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Audit</text>
-          <rect x="404" y="128" width="92" height="60" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="450" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">Scope Brief</text>
+          <!-- Magnified insight lens with sweeping radar/aperture reticle -->
+          <g clip-path="url(#stage1Lens)">
+            <circle cx="280" cy="158" r="96" fill="#071936" fill-opacity="0.72"/>
+            <g class="stg-sweep" style="transform-origin:280px 158px">
+              <path d="M280 158 L280 62 A96 96 0 0 1 363 110 Z" fill="#38bdf8" fill-opacity="0.18"/>
+            </g>
+            <circle cx="238" cy="136" r="5" fill="#7dd3fc" class="stg-ping"/>
+            <circle cx="322" cy="182" r="6" fill="#00b8f0" class="stg-ping" style="animation-delay:0.9s"/>
+            <circle cx="294" cy="126" r="4" fill="#e0f2fe" class="stg-ping" style="animation-delay:1.7s"/>
+          </g>
+          <circle cx="280" cy="158" r="96" stroke="#38bdf8" stroke-width="1.8"/>
+          <path d="M280 46 V72 M280 244 V270 M168 158 H194 M366 158 H392" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.5"/>
+          <text x="58" y="64" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.18em">AUDIT LENS · 01</text>
+          <text x="404" y="268" fill="#bae6fd" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">ROOT CAUSE LOCKED</text>
         </svg>`
     },
     {
@@ -239,20 +251,21 @@ requestAnimationFrame(tick);
       badge: "02 / BLUEPRINT",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <path class="process-flow-line" d="M90 220 L210 155 L340 185 L470 95" stroke="#38bdf8" stroke-width="3"/>
-          <circle cx="90" cy="220" r="10" fill="#1d4ed8" stroke="#bae6fd" stroke-width="2"/>
-          <circle cx="210" cy="155" r="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
-          <circle cx="340" cy="185" r="10" fill="#00b8f0" stroke="#ffffff" stroke-width="2"/>
-          <circle class="process-pulse-ring" cx="470" cy="95" r="22" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="470" cy="95" r="14" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
-          <rect x="65" y="242" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
-          <text x="92" y="257" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">Q1</text>
-          <rect x="183" y="114" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
-          <text x="210" y="129" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">MVP</text>
-          <rect x="313" y="206" width="54" height="22" rx="6" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.4"/>
-          <text x="340" y="221" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="600">Scale</text>
-          <rect x="440" y="54" width="60" height="22" rx="6" fill="#0284c7"/>
-          <text x="470" y="69" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="700">Launch</text>
+          <!-- Drafting baseline & sliding caliper bar -->
+          <line x1="64" y1="238" x2="496" y2="238" stroke="#38bdf8" stroke-opacity="0.28"/>
+          <g class="stg-caliper">
+            <line x1="190" y1="48" x2="190" y2="254" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+            <polygon points="190,42 184,54 196,54" fill="#38bdf8"/>
+          </g>
+          <!-- Stepped architectural strata (reveal upward like blueprints stacking) -->
+          <rect x="84" y="186" width="144" height="44" rx="6" fill="#091f42" stroke="#38bdf8" stroke-opacity="0.45" class="stg-rise"/>
+          <text x="102" y="213" fill="#bae6fd" font-family="Inter,sans-serif" font-size="12" font-weight="600">01 · Foundation</text>
+
+          <rect x="176" y="138" width="172" height="44" rx="6" fill="#0c2a59" stroke="#00b8f0" stroke-opacity="0.65" class="stg-rise" style="animation-delay:0.25s"/>
+          <text x="194" y="165" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">02 · Core Modules</text>
+
+          <rect x="274" y="90" width="196" height="44" rx="6" fill="#0f3670" stroke="#38bdf8" class="stg-rise" style="animation-delay:0.5s"/>
+          <text x="292" y="117" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">03 · Scale &amp; Launch</text>
         </svg>`
     },
     {
@@ -264,21 +277,25 @@ requestAnimationFrame(tick);
       badge: "03 / DESIGN SYSTEM",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <rect x="92" y="52" width="376" height="212" rx="16" fill="#0a1c3b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
-          <rect x="116" y="76" width="120" height="164" rx="10" fill="#0e2752"/>
-          <rect class="process-bar-pulse" x="130" y="94" width="68" height="10" rx="5" fill="#38bdf8"/>
-          <rect class="process-bar-pulse" style="animation-delay:0.35s" x="130" y="114" width="90" height="8" rx="4" fill="#1e40af"/>
-          <rect class="process-bar-pulse" style="animation-delay:0.7s" x="130" y="132" width="76" height="8" rx="4" fill="#1e40af"/>
-          <path class="process-flow-line" d="M236 113 H256 M350 150 V166" stroke="#00b8f0" stroke-width="2.5"/>
-          <g class="process-float-soft">
-            <rect x="256" y="76" width="188" height="74" rx="10" fill="#0e2752" stroke="#00b8f0" stroke-width="1.5"/>
-            <circle class="process-pulse-ring" cx="290" cy="113" r="22" stroke="#38bdf8" stroke-width="1.6"/>
-            <circle cx="290" cy="113" r="18" fill="#00b8f0" fill-opacity="0.22" stroke="#38bdf8"/>
-            <rect x="322" y="100" width="96" height="10" rx="5" fill="#e0f2fe"/>
-            <rect x="322" y="118" width="64" height="8" rx="4" fill="#7dd3fc" fill-opacity="0.5"/>
+          <!-- Fanning design tokens / swatches (springy pendulum settle) -->
+          <g class="stg-fan-left" style="transform-origin:165px 235px">
+            <rect x="95" y="76" width="140" height="168" rx="14" fill="#071936" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="115" y="128" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="42" font-weight="700">Aa</text>
+            <rect x="115" y="156" width="96" height="8" rx="4" fill="#38bdf8" fill-opacity="0.5"/>
+            <rect x="115" y="176" width="64" height="8" rx="4" fill="#7dd3fc" fill-opacity="0.35"/>
           </g>
-          <rect x="256" y="166" width="88" height="74" rx="10" fill="#0e2752" stroke="#38bdf8" stroke-opacity="0.28"/>
-          <rect x="356" y="166" width="88" height="74" rx="10" fill="#0e2752" stroke="#38bdf8" stroke-opacity="0.28"/>
+          <g class="stg-fan-right" style="transform-origin:395px 235px">
+            <rect x="315" y="88" width="156" height="156" rx="14" fill="#0b2652" stroke="#00b8f0"/>
+            <circle cx="356" cy="134" r="16" fill="#0284c7"/>
+            <circle cx="398" cy="134" r="16" fill="#00b8f0"/>
+            <circle cx="440" cy="134" r="16" fill="#bae6fd"/>
+            <rect x="340" y="178" width="106" height="34" rx="17" fill="#06142b" stroke="#38bdf8" stroke-opacity="0.6"/>
+            <circle cx="428" cy="195" r="10" fill="#38bdf8" class="stg-toggle-thumb"/>
+          </g>
+          <!-- Bezier handle curve connecting the two token cards -->
+          <path d="M235 160 C268 110, 282 210, 315 160" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="4 4" class="stg-dash-march"/>
+          <circle cx="235" cy="160" r="4" fill="#38bdf8"/>
+          <circle cx="315" cy="160" r="4" fill="#38bdf8"/>
         </svg>`
     },
     {
@@ -290,20 +307,23 @@ requestAnimationFrame(tick);
       badge: "04 / ENGINEERING",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <rect x="82" y="58" width="396" height="198" rx="14" fill="#050f24" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
-          <circle cx="106" cy="78" r="5" fill="#38bdf8" opacity="0.7"/>
-          <circle cx="122" cy="78" r="5" fill="#0284c7" opacity="0.7"/>
-          <circle cx="138" cy="78" r="5" fill="#1d4ed8" opacity="0.7"/>
-          <line x1="82" y1="94" x2="478" y2="94" stroke="#38bdf8" stroke-opacity="0.2"/>
-          <rect class="process-bar-pulse" x="108" y="116" width="110" height="10" rx="5" fill="#38bdf8"/>
-          <rect class="process-bar-pulse" style="animation-delay:0.25s" x="128" y="138" width="180" height="10" rx="5" fill="#1d4ed8"/>
-          <rect class="process-bar-pulse" style="animation-delay:0.5s" x="128" y="160" width="210" height="10" rx="5" fill="#0284c7"/>
-          <rect class="process-bar-pulse" style="animation-delay:0.75s" x="128" y="182" width="145" height="10" rx="5" fill="#7dd3fc" opacity="0.85"/>
-          <rect class="process-bar-pulse" style="animation-delay:1s" x="108" y="204" width="90" height="10" rx="5" fill="#38bdf8" opacity="0.6"/>
-          <path class="process-flow-line" d="M312 165 H376" stroke="#00b8f0" stroke-width="2.5"/>
-          <circle class="process-pulse-ring" cx="415" cy="177" r="36" stroke="#38bdf8" stroke-width="1.5"/>
-          <rect class="process-float-soft" x="380" y="148" width="70" height="58" rx="10" fill="#0c2650" stroke="#00b8f0" stroke-width="1.8"/>
-          <text x="415" y="182" text-anchor="middle" fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="700">&lt;/&gt;</text>
+          <!-- Interlocking precision gears / code blocks (counter-rotating, NOT generic pulse rings) -->
+          <g class="stg-gear-cw" style="transform-origin:195px 162px">
+            <circle cx="195" cy="162" r="54" stroke="#38bdf8" stroke-width="12" stroke-dasharray="14 10"/>
+            <circle cx="195" cy="162" r="26" fill="#081a38" stroke="#7dd3fc" stroke-width="2"/>
+          </g>
+          <g class="stg-gear-ccw" style="transform-origin:326px 128px">
+            <circle cx="326" cy="128" r="38" stroke="#00b8f0" stroke-width="10" stroke-dasharray="11 8"/>
+            <circle cx="326" cy="128" r="16" fill="#0a234a" stroke="#e0f2fe" stroke-width="2"/>
+          </g>
+          <!-- Live streaming code lines beside the assembly -->
+          <g class="stg-code-stream">
+            <rect x="382" y="176" width="116" height="7" rx="3.5" fill="#38bdf8"/>
+            <rect x="398" y="194" width="84" height="7" rx="3.5" fill="#7dd3fc" opacity="0.75"/>
+            <rect x="398" y="212" width="102" height="7" rx="3.5" fill="#0284c7"/>
+            <rect x="382" y="230" width="64" height="7" rx="3.5" fill="#bae6fd" opacity="0.5"/>
+          </g>
+          <text x="64" y="64" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">MODULAR BUILD · v2.4</text>
         </svg>`
     },
     {
@@ -315,16 +335,30 @@ requestAnimationFrame(tick);
       badge: "05 / QUALITY",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <path class="process-flow-line" d="M164 104 L208 134 M352 184 L396 210" stroke="#38bdf8" stroke-width="2"/>
-          <circle class="process-spin-slow" cx="280" cy="158" r="106" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 10"/>
-          <circle class="process-pulse-ring" cx="280" cy="158" r="88" stroke="#00b8f0" stroke-width="2.5"/>
-          <circle cx="280" cy="158" r="88" stroke="#1d4ed8" stroke-width="10" opacity="0.35"/>
-          <circle cx="280" cy="158" r="88" stroke="#00b8f0" stroke-width="10" stroke-linecap="round" stroke-dasharray="470 560" transform="rotate(-90 280 158)"/>
-          <path class="process-float-soft" d="M248 158 L270 180 L314 134" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect class="process-float-soft" x="74" y="88" width="90" height="32" rx="16" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.5"/>
-          <text x="119" y="108" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="11" font-weight="600">Speed ✓</text>
-          <rect class="process-float-soft" style="animation-delay:0.8s" x="396" y="196" width="90" height="32" rx="16" fill="#0d234a" stroke="#38bdf8" stroke-opacity="0.5"/>
-          <text x="441" y="216" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="11" font-weight="600">Security ✓</text>
+          <!-- Unique: Dual-axis oscilloscope / telemetry waveform + precision reticle sweep -->
+          <rect x="52" y="48" width="456" height="218" rx="16" fill="#06142b" stroke="#38bdf8" stroke-opacity="0.28"/>
+          <!-- Horizontal verification lanes -->
+          <line x1="76" y1="104" x2="484" y2="104" stroke="#38bdf8" stroke-opacity="0.14"/>
+          <line x1="76" y1="158" x2="484" y2="158" stroke="#38bdf8" stroke-opacity="0.14"/>
+          <line x1="76" y1="212" x2="484" y2="212" stroke="#38bdf8" stroke-opacity="0.14"/>
+          <!-- Animated waveform draw-in -->
+          <path
+            d="M76 158 L148 158 L174 96 L204 214 L234 128 L258 164 L348 164 L372 116 L396 164 L484 164"
+            stroke="#00b8f0"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="stg-ecg-draw"
+          />
+          <!-- Vertical laser probe sliding across checks -->
+          <g class="stg-probe">
+            <line x1="0" y1="62" x2="0" y2="252" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="0" cy="158" r="5" fill="#ffffff"/>
+          </g>
+          <!-- Corner status readouts (clean, no floating pill badges) -->
+          <text x="76" y="82" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">LATENCY 18ms</text>
+          <text x="232" y="82" fill="#bae6fd" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">A11Y AA+</text>
+          <text x="366" y="82" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">CVE 0</text>
         </svg>`
     },
     {
@@ -336,14 +370,17 @@ requestAnimationFrame(tick);
       badge: "06 / PIPELINE",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <path class="process-flow-line" d="M100 158 H460" stroke="#00b8f0" stroke-width="3"/>
-          <rect x="64" y="122" width="110" height="72" rx="12" fill="#0d234a" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="119" y="162" text-anchor="middle" fill="#bae6fd" font-family="Inter,sans-serif" font-size="13" font-weight="600">Build</text>
-          <rect x="225" y="122" width="110" height="72" rx="12" fill="#0f2d5e" stroke="#00b8f0" stroke-width="1.5"/>
-          <text x="280" y="162" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="13" font-weight="600">Test</text>
-          <circle class="process-pulse-ring" cx="441" cy="158" r="52" stroke="#38bdf8" stroke-width="2"/>
-          <rect x="386" y="122" width="110" height="72" rx="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
-          <text x="441" y="162" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Deploy</text>
+          <!-- Release packets launching along an arc into production -->
+          <path d="M72 238 C185 238, 255 96, 488 86" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+          <g class="stg-packet" style="offset-path: path('M72 238 C185 238, 255 96, 488 86');">
+            <rect x="-18" y="-10" width="36" height="20" rx="6" fill="#00b8f0"/>
+            <text x="0" y="4" text-anchor="middle" fill="#041024" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9" font-weight="700">v2.4</text>
+          </g>
+          <!-- Production horizon bar -->
+          <rect x="360" y="198" width="144" height="58" rx="10" fill="#0b2854" stroke="#38bdf8"/>
+          <circle cx="386" cy="227" r="6" fill="#38bdf8" class="stg-ping"/>
+          <text x="404" y="223" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">PROD ACTIVE</text>
+          <text x="404" y="241" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">0ms DROP</text>
         </svg>`
     },
     {
@@ -355,16 +392,18 @@ requestAnimationFrame(tick);
       badge: "07 / EVOLVE",
       svg: `
         <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <g opacity="0.2" stroke="#38bdf8" stroke-width="1">
-            <path d="M52 120 H508 M52 180 H508 M52 240 H508"/>
+          <!-- Rising equalizer / telemetry bars with organic phase stagger -->
+          <g class="stg-bars" fill="#38bdf8">
+            <rect x="92" y="150" width="24" height="106" rx="6" fill-opacity="0.35" class="stg-bar" style="--h:0.65; animation-delay:0s"/>
+            <rect x="144" y="120" width="24" height="136" rx="6" fill-opacity="0.5" class="stg-bar" style="--h:0.85; animation-delay:0.15s"/>
+            <rect x="196" y="140" width="24" height="116" rx="6" fill-opacity="0.65" class="stg-bar" style="--h:0.72; animation-delay:0.3s"/>
+            <rect x="248" y="96" width="24" height="160" rx="6" fill-opacity="0.8" class="stg-bar" style="--h:0.95; animation-delay:0.45s"/>
+            <rect x="300" y="112" width="24" height="144" rx="6" fill="#00b8f0" class="stg-bar" style="--h:0.88; animation-delay:0.6s"/>
+            <rect x="352" y="84" width="24" height="172" rx="6" fill="#38bdf8" class="stg-bar" style="--h:1; animation-delay:0.75s"/>
           </g>
-          <path d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72 L508 265 L52 265 Z" fill="#0284c7" fill-opacity="0.16"/>
-          <path d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72" stroke="#00b8f0" stroke-width="3.5" stroke-linecap="round"/>
-          <path class="process-flow-line" d="M52 220 C120 218, 145 140, 210 150 C275 160, 295 100, 360 112 C425 124, 445 78, 508 72" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
-          <circle class="process-pulse-ring" cx="360" cy="112" r="14" stroke="#38bdf8" stroke-width="1.8"/>
-          <circle cx="360" cy="112" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
-          <circle class="process-pulse-ring" cx="508" cy="72" r="18" stroke="#00b8f0" stroke-width="2"/>
-          <circle cx="508" cy="72" r="8" fill="#00b8f0" stroke="#fff" stroke-width="2.5"/>
+          <line x1="68" y1="256" x2="492" y2="256" stroke="#7dd3fc" stroke-opacity="0.4"/>
+          <text x="404" y="122" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="24" font-weight="700">99.99%</text>
+          <text x="404" y="144" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" letter-spacing="0.12em">SLA CONTINUITY</text>
         </svg>`
     }
   ];
@@ -803,6 +842,19 @@ if (industrySlider) {
 
     requestAnimationFrame(animateSlider);
 }
+document.querySelectorAll(".industry-card").forEach(card => {
+
+    card.addEventListener("click", function (e) {
+
+        const link = this.querySelector(".industry-card-arrow");
+
+        if (link) {
+            window.location.href = link.href;
+        }
+
+    });
+
+});
 
 //Kartik//
 /*let acc = document.getElementsByClassName("accordion");

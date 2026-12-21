@@ -1,78 +1,207 @@
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Per-section Background Video Injection (skips .site-header so mega-menus aren't clipped)
-  document.querySelectorAll("[data-bg-video]").forEach((section) => {
-    if (section.classList.contains("site-header")) return;
 
-    const src = section.getAttribute("data-bg-video");
-    if (!src || section.querySelector(".section-bg-video")) return;
+    /* =========================================
+       1. BACKGROUND VIDEO INJECTION
+    ========================================= */
 
-    const video = document.createElement("video");
-    video.className = "section-bg-video";
-    video.autoplay = true;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute("aria-hidden", "true");
+    document.querySelectorAll("[data-bg-video]").forEach((section) => {
 
-    const source = document.createElement("source");
-    source.src = src;
-    source.type = "video/mp4";
-    video.appendChild(source);
-
-    const overlay = document.createElement("div");
-    overlay.className = "section-bg-overlay";
-    overlay.setAttribute("aria-hidden", "true");
-
-    section.prepend(overlay);
-    section.prepend(video);
-  });
-
-  // 1. Staggered Scroll Reveals
-  const revealTargets = document.querySelectorAll(
-    ".vision-text-content, .vision-image-wrapper, .mission-heading, .mission-heading-hr-consulting, .mission-description, .mission-description-hr-consulting, .mission-card, .mission-card-hr-consulting, .connect-with-us-content"
-  );
-
-  revealTargets.forEach((el, index) => {
-    el.classList.add("vm-reveal");
-    if (
-      el.classList.contains("mission-card") ||
-      el.classList.contains("mission-card-hr-consulting")
-    ) {
-      el.style.transitionDelay = `${(index % 3) * 110}ms`;
-    }
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+        // Skip header and sections that already contain a video
+        if (
+            section.classList.contains("site-header") ||
+            section.querySelector(".section-bg-video")
+        ) {
+            return;
         }
-      });
-    },
-    { threshold: 0.14 }
-  );
 
-  revealTargets.forEach((el) => observer.observe(el));
+        const src = section.getAttribute("data-bg-video");
 
-  // 2. Interactive 3D Mouse Tilt on Cards (Desktop)
-  const cards = document.querySelectorAll(
-    ".mission-card, .mission-card-hr-consulting"
-  );
+        if (!src) return;
 
-  cards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
-      card.style.setProperty("--rx", `${(-y * 10).toFixed(2)}deg`);
+        // Create background video
+        const video = document.createElement("video");
+
+        video.className = "section-bg-video";
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+
+        video.setAttribute("aria-hidden", "true");
+        video.setAttribute("preload", "auto");
+
+        // Create video source
+        const source = document.createElement("source");
+
+        source.src = src;
+        source.type = "video/mp4";
+
+        video.appendChild(source);
+
+        // Create overlay only if one does not already exist
+        let overlay = section.querySelector(".section-bg-overlay");
+
+        if (!overlay) {
+
+            overlay = document.createElement("div");
+
+            overlay.className = "section-bg-overlay";
+            overlay.setAttribute("aria-hidden", "true");
+
+        }
+
+        // Insert video and overlay behind section content
+        section.prepend(overlay);
+        section.prepend(video);
+
+        // Attempt video playback
+        video.play().catch((error) => {
+            console.warn("Background video autoplay prevented:", src, error);
+        });
+
     });
 
-    card.addEventListener("mouseleave", () => {
-      card.style.setProperty("--ry", "0deg");
-      card.style.setProperty("--rx", "0deg");
+
+    /* =========================================
+       2. STAGGERED SCROLL REVEALS
+    ========================================= */
+
+    const revealTargets = document.querySelectorAll(
+        ".vision-text-content, " +
+        ".vision-image-wrapper, " +
+        ".mission-heading, " +
+        ".mission-heading-hr-consulting, " +
+        ".mission-description, " +
+        ".mission-description-hr-consulting, " +
+        ".mission-card, " +
+        ".mission-card-hr-consulting, " +
+        ".connect-with-us-content"
+    );
+
+    revealTargets.forEach((element, index) => {
+
+        element.classList.add("vm-reveal");
+
+        // Stagger mission card animations
+        if (
+            element.classList.contains("mission-card") ||
+            element.classList.contains("mission-card-hr-consulting")
+        ) {
+
+            element.style.transitionDelay =
+                `${(index % 3) * 110}ms`;
+
+        }
+
     });
-  });
+
+
+    // Check browser support for IntersectionObserver
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("is-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.14
+            }
+
+        );
+
+        revealTargets.forEach((element) => {
+
+            observer.observe(element);
+
+        });
+
+    } else {
+
+        // Fallback for older browsers
+        revealTargets.forEach((element) => {
+
+            element.classList.add("is-visible");
+
+        });
+
+    }
+
+
+    /* =========================================
+       3. INTERACTIVE 3D MOUSE TILT ON CARDS
+       DESKTOP ONLY
+    ========================================= */
+
+    const cards = document.querySelectorAll(
+        ".mission-card, .mission-card-hr-consulting"
+    );
+
+    // Enable tilt only on devices with a fine pointer
+    const isDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (isDesktop) {
+
+        cards.forEach((card) => {
+
+            card.addEventListener("mousemove", (event) => {
+
+                const rect = card.getBoundingClientRect();
+
+                // Calculate mouse position inside card
+                const x =
+                    (event.clientX - rect.left) / rect.width - 0.5;
+
+                const y =
+                    (event.clientY - rect.top) / rect.height - 0.5;
+
+                // Apply 3D rotation
+                card.style.setProperty(
+                    "--ry",
+                    `${(x * 10).toFixed(2)}deg`
+                );
+
+                card.style.setProperty(
+                    "--rx",
+                    `${(-y * 10).toFixed(2)}deg`
+                );
+
+            });
+
+
+            // Reset card when mouse leaves
+            card.addEventListener("mouseleave", () => {
+
+                card.style.setProperty("--ry", "0deg");
+
+                card.style.setProperty("--rx", "0deg");
+
+            });
+
+        });
+
+    }
+
 });
+
+
+video.addEventListener("error", () => {
+  console.error("Failed to load video:", src, video.error);
+});
+video.load();

@@ -97,7 +97,7 @@ a:focus-visible {
 }
 .home-services-container {
   width: 100%;
-  display:grid;
+  display: grid;
   grid-template-columns: 45% 55%;
   background: var(--color-footer-bg);
   border-radius: 10px;
@@ -348,12 +348,16 @@ a:focus-visible {
 /* PRANITA - HERO & PRACTICAL PERSPECTIVE SECTIONS */
 .hero-section {
   position: relative;
-  min-height: 670px;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 72px 4%;
-  background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72)), url("https://img.magnific.com/free-photo/business-meeting-office_1268-21523.jpg?semt=ais_hybrid&w=740&q=80");
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7, 19, 43, 0.88),
+      rgba(7, 19, 43, 0.48)
+    ),
+    url("https://img.magnific.com/free-photo/business-meeting-office_1268-21523.jpg?semt=ais_hybrid&w=740&q=80");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -361,30 +365,33 @@ a:focus-visible {
 .hero-content {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 1150px;
+  width: min(100% - 140px, var(--container-width));
+  margin-inline: auto;
+  padding: 72px 0;
 }
 .hero-subtitle {
   color: var(--color-footer-heading);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
-  margin: 0 0 24px;
+  margin: 0 0 30px;
+  text-transform: uppercase;
 }
 .hero-content h1 {
   color: var(--color-text-white);
-  font-size: 64px;
+  font-size: clamp(42px, 5.2vw, 76px);
   font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 26px;
-  max-width: 1050px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+  max-width: 1100px;
 }
 .hero-description {
   color: var(--color-text-light);
-  font-size: 20px;
-  line-height: 1.55;
-  max-width: 850px;
-  margin-bottom: 36px;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0 0 32px;
 }
 .herocta-button {
   background-color: var(--color-button-primary);
@@ -440,11 +447,10 @@ a:focus-visible {
   max-width: 770px;
 }
 .prac-subtitle {
-  display: block;
-  color: var(--color-brand-accent);
-  font-size: 12px;
+  color: var(--color-brand-secondary);
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   margin-bottom: 25px;
 }
 .prac-heading h2 {
@@ -1112,21 +1118,22 @@ a:focus-visible {
   gap: 18px;
 }
 
+/* Process Progress Bar */
 .process-progress-track {
-  flex: 1;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.18);
-  overflow: hidden;
+    width: 100%;
+    height: 5px;
+    background-color: #dce5ee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 30px;
 }
 
 .process-progress-fill {
-  width: 14.28%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--process-brand-blue), var(--process-brand-cyan), #7dd3fc);
-  box-shadow: 0 0 12px rgba(0, 184, 240, 0.75);
-  transition: width 0.6s var(--pp-ease-out-expo);
+    width: 14.2857%; /* Stage 1 of 7 */
+    height: 100%;
+    background: linear-gradient(90deg, #0878d1, #25c5eb);
+    border-radius: 10px;
+    transition: width 0.4s ease-in-out;
 }
 
 .process-nav-arrows {
@@ -1560,7 +1567,7 @@ a:focus-visible {
   margin-left: auto;
   margin-bottom: 25px;
   color: var(--color-text-body);
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.7;
 }
 .recommendation-card {
@@ -1796,8 +1803,8 @@ a:focus-visible {
 }
 .Perspectives-eyebrow {
   grid-column: 1 / -1;
-  color: var(--color-brand-accent);
-  font-size: 12px;
+  color: var(--color-brand-secondary);
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
   margin-bottom: 24px;
@@ -1817,7 +1824,7 @@ a:focus-visible {
 .Perspectives-intro {
   align-self: end;
   color: var(--color-text-body);
-  font-size: clamp(20px, 1.3vw, 20px);
+  font-size: clamp(15px, 1.3vw, 20px);
   line-height: 1.6;
 }
 .Perspectives-note {
@@ -2266,6 +2273,29 @@ a:focus-visible {
 .work-row--middle .work-card:nth-child(3) {
   --reveal-delay: 300ms;
 }
+/* LARGE DESKTOP MEDIA QUERY (MIN-WIDTH: 1600PX) */
+@media (min-width: 1600px) {
+  .page-container {
+    max-width: 1800px;
+    padding: 85px 6%;
+  }
+  .business-layout {
+    gap: 85px;
+  }
+  .recommendation-card {
+    height: 450px;
+  }
+  .category-item {
+    min-height: 75px;
+    font-size: 19px;
+  }
+  .industry-card {
+    height: 400px;
+  }
+  .industry-card-content h3 {
+    font-size: 25px;
+  }
+}
 /* SMALL DESKTOP & LANDSCAPE TABLET MEDIA QUERY (MAX-WIDTH: 1199PX) */
 @media (max-width: 1199px) {
   .process-stage-content {
@@ -2329,14 +2359,14 @@ a:focus-visible {
     --page-gutter: 36px;
     --section-space: 64px;
   }
-  .hero-section {
-    padding: 40px 4%;
+  .hero-content {
+    width: calc(100% - 72px);
   }
   .hero-content h1 {
-    font-size: 52px;
+    font-size: clamp(38px, 5vw, 56px);
   }
   .hero-description {
-    font-size: 16px;
+    font-size: 17px;
   }
   .Practical-perpectives {
     min-height: 560px;
@@ -2456,10 +2486,14 @@ a:focus-visible {
     font-size: 17px;
   }
   .process-stage-image {
-    width: 50%;
+    display: block;
+    width: 100%;
+    height: 100%;
     min-width: 0;
-    aspect-ratio: 4 / 3;
-  }
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 16px;
+}
   .partners-section {
     grid-template-columns: 1fr 1.2fr;
     gap: 30px;
@@ -2577,15 +2611,15 @@ a:focus-visible {
 }
 /* PHONE MEDIA QUERY (MAX-WIDTH: 767PX) */
 @media (max-width: 767px) {
-  .hero-section {
-    min-height: 520px;
-    padding: 40px 5%;
+  .hero-content {
+    width: calc(100% - 48px);
+    padding: 56px 0;
   }
   .hero-content h1 {
-    font-size: 38px;
+    font-size: clamp(38px, 6vw, 48px);
   }
   .hero-description {
-    font-size: 18px;
+    font-size: 16px;
   }
   .Practical-perpectives {
     min-height: auto;
@@ -3013,15 +3047,32 @@ a:focus-visible {
     --page-gutter: 20px;
     --section-space: 46px;
   }
+  .hero-section {
+    background-position: 58% center;
+  }
   .hero-content {
-    padding-top: 90px;
+    width: calc(100% - 40px);
+    padding: 48px 0;
+  }
+  .hero-subtitle {
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+  .hero-content h1 {
+    margin-bottom: 16px;
+    font-size: clamp(34px, 9vw, 44px);
+  }
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
   }
   .hero-btn-container {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 0;
   }
   .hero-btn-container a {
     margin: 0;
