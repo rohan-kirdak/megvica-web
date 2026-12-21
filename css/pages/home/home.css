@@ -1139,249 +1139,83 @@ a:focus-visible {
   right: -20px;
 }
 /* SUJAL - CLIENT PERSPECTIVES SECTION */
-.Perspectives-testimonials {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 70px;
-  background: var(--color-bg-primary);
-  color: var(--color-text-heading);
+.Client-perspective { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 6vw, 64px) 20px }
+.perspective-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap }
+.perspective-head h2 { margin: 0; font-size: clamp(28px, 5vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; max-width: 14ch }
+.perspective-head p { margin: 0 0 6px; max-width: 44ch; color: var(--mut); font-size: 15px }
+.perspective-head small { font-size: 12px; color: var(--mut) }
+.related-label { margin: 4px 0 0; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mut) }
+
+/* every card gets its own colour from --hue (set in the data in script.js) */
+.testimonial-card, .article-card {
+  --bg: linear-gradient(145deg, hsl(var(--hue) 82% 26%), hsl(var(--hue) 88% 41%));
+  --ac: hsl(var(--hue) 100% 86%);
+  --tint: hsl(var(--hue) 90% 95%);
+  --bd: hsl(var(--hue) 70% 86%);
+  --deep: hsl(var(--hue) 80% 40%);
+  --glow: hsl(var(--hue) 90% 58%/.6);
+  --g: linear-gradient(150deg, hsl(var(--hue) 75% 48%), hsl(var(--hue) 92% 72%))
 }
-.Perspectives-testimonials-head {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  column-gap: 40px;
-  margin-bottom: 48px;
+
+.testimonial-media { flex: 0 0 38%; position: relative; overflow: hidden }
+.testimonial-image { position: absolute; inset: 0; background: var(--img, var(--g)) center/cover; transition: transform .7s ease }
+.is-placeholder .testimonial-image::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px) }
+.testimonial-content { flex: 1; padding: clamp(14px, 2vw, 22px); display: flex; flex-direction: column; min-width: 0 }
+.testimonial-tag { font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; color: var(--ac) }
+
+/* ===== ROW 1: coverflow + reflection ===== */
+.testimonial-stage { --w: min(540px, 88vw); --ch: 230px; position: relative; height: 350px; perspective: 1500px; overflow: hidden; touch-action: pan-y }
+.testimonial-track, .article-track { position: absolute; inset: 0; transform-style: preserve-3d }
+.testimonial-card {
+  position: absolute; left: 50%; top: 42%; width: var(--w); height: var(--ch);
+  margin: calc(var(--ch)/-2) 0 0 calc(var(--w)/-2);
+  cursor: pointer; transform-style: preserve-3d; opacity: var(--op, 1);
+  transform: translateX(calc(var(--o)*56%)) translateZ(calc(var(--a)*-130px)) rotateY(calc(var(--o)*-42deg));
+  -webkit-box-reflect: below 6px linear-gradient(transparent 62%, rgba(255,255,255,.28))
 }
-.Perspectives-eyebrow {
-  grid-column: 1 / -1;
-  color: var(--color-brand-accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 24px;
+.testimonial-card-inner { position: absolute; inset: 0; display: flex; border-radius: 18px; overflow: hidden; background: var(--bg); color: #fff; border: 1.5px solid transparent; box-shadow: 0 18px 40px -22px #000; transition: transform .35s, box-shadow .35s, border-color .35s }
+.testimonial-card-inner::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.2) 50%, transparent 62%); transform: translateX(-130%); transition: transform .9s }
+.testimonial-quote { margin: 0 0 12px; font-size: clamp(14px, 1.6vw, 17px); line-height: 1.4; font-weight: 500 }
+.testimonial-author { margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16) }
+.testimonial-author b { display: block; font-size: 13px; font-weight: 600 }
+.testimonial-author span { font-size: 11px; opacity: .7 }
+.testimonial-card:hover .testimonial-card-inner { transform: translateY(-10px) scale(1.04); border-color: var(--ac); box-shadow: 0 34px 60px -18px var(--glow), 0 0 0 4px var(--glow) }
+.testimonial-card:hover .testimonial-card-inner::after { transform: translateX(130%) }
+.testimonial-card:hover .testimonial-image { transform: scale(1.12) }
+
+/* controls */
+.carousel-controls { display: flex; align-items: center; gap: 16px; margin-top: 14px }
+.control-bar { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 99px; background: #fff; box-shadow: 0 12px 30px -12px rgba(6,11,42,.4), 0 0 0 1px #e3eaf8 }
+.control-btn { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: linear-gradient(145deg, #1e40af, #3b82f6); color: #fff; cursor: pointer; box-shadow: 0 6px 14px -4px rgba(37,99,235,.6); transition: transform .25s, box-shadow .25s }
+.control-btn:hover { transform: translateY(-2px) scale(1.1); box-shadow: 0 12px 22px -6px rgba(37,99,235,.75) }
+.control-btn:active { transform: scale(.92) }
+.control-btn.control-btn-main { width: 58px; height: 58px; background: linear-gradient(145deg, #2563eb, #7dd3fc); color: #0b1f55 }
+.control-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.control-btn:focus-visible { outline: 3px solid #3a86ff; outline-offset: 3px }
+.slide-counter { font-size: 13px; font-weight: 500; color: var(--mut); min-width: 50px }
+
+/* ===== ROW 2: depth stack ===== */
+.article-stage { --w: min(500px, 86vw); --ch: 170px; position: relative; height: 240px; margin-top: -20px; perspective: 1300px; overflow: hidden }
+.article-card {
+  position: absolute; left: 50%; top: 55%; width: var(--w); height: var(--ch);
+  margin: calc(var(--ch)/-2) 0 0 calc(var(--w)/-2);
+  transform-style: preserve-3d; cursor: pointer; opacity: calc(1 - var(--a)*.28);
+  transform: translateX(calc(var(--o)*20%)) translateY(calc(var(--a)*-30px)) translateZ(calc(var(--a)*-170px));
+  transition: transform .9s cubic-bezier(.22,.8,.2,1), opacity .9s
 }
-.Perspectives-testimonials h2 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: clamp(34px, 4vw, 54px);
-  line-height: 1.13;
-  letter-spacing: -0.035em;
-  color: var(--color-text-heading);
-}
-.Perspectives-testimonials h2 span {
-  display: block;
-  white-space: nowrap;
-}
-.Perspectives-intro {
-  align-self: end;
-  color: var(--color-text-body);
-  font-size: clamp(20px, 1.3vw, 20px);
-  line-height: 1.6;
-}
-.Perspectives-note {
-  margin-top: 18px;
-  padding-left: 14px;
-  border-left: 3px solid var(--color-brand-secondary);
-  font-size: max(13px, 0.75em);
-}
-.Perspectives-feature {
-  display: grid;
-  grid-template-columns: 42% 1fr;
-  min-height: 540px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--color-footer-bg);
-  color: var(--color-text-white);
-}
-.Perspectives-feature img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  contain: size;
-}
-.Perspectives-feature img,
-.Perspectives-testimonial-panel,
-.Perspectives-cards {
-  transition: opacity 0.35s;
-}
-.Perspectives-fade img,
-.Perspectives-fade .Perspectives-testimonial-panel,
-.Perspectives-cards.Perspectives-fade {
-  opacity: 0;
-}
-.Perspectives-testimonial-panel {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(24px, 4vw, 64px);
-}
-.Perspectives-mark {
-  font: 600 110px/1 var(--font-body);
-  color: var(--color-brand-cyan);
-  height: 62px;
-}
-.Perspectives-tag {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--color-brand-cyan);
-  margin: 20px 0 16px;
-}
-.Perspectives-feature blockquote {
-  font-size: clamp(22px, 2.5vw, 38px);
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--color-text-white);
-}
-.Perspectives-by {
-  margin-top: auto;
-  padding-top: 22px;
-  border-top: 1px solid var(--color-footer-border);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-.Perspectives-by strong {
-  display: block;
-  font-size: 17px;
-  margin-bottom: 4px;
-  color: var(--color-text-white);
-}
-.Perspectives-by small {
-  font-size: 13px;
-  color: var(--color-footer-muted);
-}
-.Perspectives-arrows {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.Perspectives-arrows button {
-  width: 46px;
-  height: 46px;
-  background: none;
-  border: 1px solid var(--color-footer-border);
-  border-radius: var(--radius-medium);
-  color: var(--color-text-white);
-  cursor: pointer;
-}
-.Perspectives-arrows button:hover {
-  background: var(--color-brand-secondary);
-  border-color: var(--color-brand-secondary);
-}
-.Perspectives-arrows .Perspectives-count {
-  font-size: 14px;
-  white-space: nowrap;
-}
-.Perspectives-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 0 28px;
-}
-.Perspectives-controls button {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-medium);
-  background: var(--color-bg-primary);
-  color: var(--color-text-heading);
-  cursor: pointer;
-}
-.Perspectives-controls #Perspectives-play {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--color-brand-secondary);
-  border-color: var(--color-brand-secondary);
-  color: var(--color-text-white);
-  transition: transform 0.2s;
-}
-#Perspectives-play:hover {
-  transform: scale(1.08);
-}
-.Perspectives-track {
-  flex: 1;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--color-border-light);
-  overflow: hidden;
-}
-#Perspectives-bar {
-  height: 100%;
-  width: 0;
-  background: var(--color-brand-secondary);
-}
-.Perspectives-controls .Perspectives-count {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--color-text-body);
-  white-space: nowrap;
-}
-.Perspectives-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 24px;
-}
-.Perspectives-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 320px;
-  padding: 32px;
-  border-radius: 16px;
-  background: var(--color-bg-secondary);
-  color: var(--color-text-heading);
-}
-.Perspectives-card:nth-child(2) {
-  background: var(--color-bg-dark);
-  color: var(--color-text-white);
-}
-.Perspectives-card h3 {
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--color-brand-secondary);
-  margin-bottom: 18px;
-}
-.Perspectives-card:nth-child(2) h3 {
-  color: var(--color-brand-cyan);
-}
-.Perspectives-card p {
-  font-size: clamp(18px, 1.5vw, 23px);
-  line-height: 1.5;
-  font-weight: 500;
-  margin-bottom: 24px;
-}
-.Perspectives-card footer {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--color-border-light);
-  font-size: 14px;
-  color: var(--color-text-body);
-}
-.Perspectives-card:nth-child(2) footer {
-  border-color: var(--color-footer-border);
-  color: var(--color-text-light);
-}
-.Perspectives-card footer button {
-  background: none;
-  border: 0;
-  padding: 8px 0;
-  color: var(--color-brand-secondary);
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-}
-.Perspectives-card:nth-child(2) footer button {
-  color: var(--color-text-white);
+.article-card.no-transition { transition: none }
+.article-card-inner { position: absolute; inset: 0; display: flex; flex-direction: column; padding: clamp(16px, 2.4vw, 26px); border-radius: 16px; overflow: hidden; background: var(--tint); color: var(--ink); border: 1.5px solid var(--bd); box-shadow: 0 14px 30px -20px rgba(6,11,42,.5); transition: background .9s, color .9s, border-color .35s, transform .35s, box-shadow .35s }
+.article-card.is-active .article-card-inner { background: var(--bg); color: #fff; border-color: var(--ac) }
+.article-card:hover .article-card-inner { transform: translateY(-8px); border-color: var(--ac); box-shadow: 0 26px 40px -16px var(--glow) }
+.article-tag { font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; color: var(--deep); transition: color .9s }
+.article-title { margin: 0 0 8px; font-size: clamp(15px, 1.9vw, 19px); line-height: 1.35; font-weight: 600 }
+.article-link { margin-top: auto; font-size: 12px; font-weight: 600; color: var(--deep); text-decoration: none; transition: color .9s }
+.article-card.is-active .article-tag, .article-card.is-active .article-link { color: var(--ac) }
+
+@media (max-width:700px) {
+  .testimonial-stage { --ch: 210px; height: 320px }
+  .article-stage { --ch: 160px }
+  .perspective-head { align-items: flex-start }
 }
 /* ROHAN - SELECTED WORK SECTION */
 .work-section {
