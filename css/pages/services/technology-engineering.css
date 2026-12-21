@@ -5,19 +5,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(28px, 4vw, 48px);
-    padding: clamp(45px, 5vw, 70px);
+    gap: 48px;
+    padding: 70px 70px;
     background-color: #ffffff;
 }
 
-/* LEFT CONTENT */
-
+/* LEFT SIDE CONTENT */
 .prac-heading {
     position: relative;
     z-index: 1;
     width: 46%;
     max-width: 520px;
-    margin-left: 70px;
 }
 
 .prac-subtitle {
@@ -31,27 +29,30 @@
 
 .prac-heading h2 {
     color: #102744;
-    font-size: clamp(32px, 3.5vw, 48px);
+    font-size: 48px;
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.02em;
     margin-bottom: 22px;
 }
 
+/* First paragraph ("Software that works...") */
 .prac-description {
     color: #526071;
-    font-size: clamp(16px, 1.5vw, 20px);
+    font-size: 20px;
     font-weight: 400;
     line-height: 1.45;
     max-width: 460px;
     margin-bottom: 18px;
 }
 
+/* Second paragraph ("Explore a focused service below...") */
 .prac-heading p:not(.prac-subtitle):not(.prac-description) {
     color: #66778d;
     font-size: 15px;
     line-height: 1.55;
     max-width: 450px;
+    margin-bottom: 0;
 }
 
 .prac-link {
@@ -91,17 +92,17 @@
     transform: translate(4px, -4px);
 }
 
-
-/* RIGHT IMAGE */
-
+/* RIGHT SIDE IMAGE */
+/* RIGHT SIDE IMAGE */
 .prac-image {
-    width: 52%;
-    max-width: 640px;
-    height: clamp(280px, 34vw, 460px);
-    border-radius: 16px;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 640px; /* optional cap */
+    height: 440px;   /* or aspect-ratio: 4 / 3; */
     overflow: hidden;
+    border-radius: 16px; /* optional, matches your cards */
     cursor: pointer;
-    flex-shrink: 0;
 }
 
 .prac-image img {
@@ -109,24 +110,21 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease;
+    transform: scale(1.04);
+    transition: transform 1000ms ease-out;
+    will-change: transform;
 }
 
 .prac-image:hover img {
-    transform: scale(1.04);
+    transform: scale(1.06);
 }
 
 
-/* =========================================
-   INDUSTRY DIRECTORY SECTION
-========================================= */
-
+/* Industry Directory Section */
 .industry-directory {
-    width: 100%;
-    padding: clamp(45px, 6vw, 80px) clamp(20px, 4vw, 60px);
+    padding: 80px 60px;
     background-color: #ffffff;
 }
-
 .section-label {
     display: block;
     color: #0066cc;
@@ -136,80 +134,63 @@
     text-transform: uppercase;
     margin-bottom: 14px;
 }
-
 .industry-title {
     color: #0f1c2e;
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: 48px;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
     margin: 0;
 }
-
 .industry-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-left: 70px;
 }
-
 .industry-subtitle {
     color: #526071;
     font-size: 15px;
+    white-space: nowrap;
     line-height: 1.5;
-    max-width: 450px;
-    margin: 0 0 8px;
+    margin: 0 0 8px 0;
+    
 }
 
-/* FILTER BUTTONS */
-
+/* Hover & Active States (Blue) */
 .filter-btn:hover,
 .filter-btn.active {
     background-color: #0066cc;
     color: #ffffff;
     border-color: #0066cc;
 }
-
-
-/* =========================================
-   INDUSTRY GRID
-   Automatically adapts to screen width
-========================================= */
-
+/* 3-Column Responsive Grid */
 .industry-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0px 32px; 
     margin-top: 48px;
-    margin-left: 70px;
 }
-
-
-/* INDUSTRY CARD */
-
+/* Individual Card */
 .industry-card {
     display: flex;
     flex-direction: column;
-    min-width: 0;
     background-color: transparent;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
+    border-top: 1px solid #e2e8f0;    /* Top line above the image */
+    border-bottom: 1px solid #e2e8f0; /* Bottom line below "Explore service" */
     padding: 28px 0;
 }
-
-
-/* CARD IMAGE */
-
+.industry-card:nth-child(n + 4) {
+    border-top: none;
+}
 .card-image-wrapper {
     width: 100%;
-    aspect-ratio: 1.5 / 1;
+    height: 220px;
     overflow: hidden;
     margin-bottom: 20px;
     background-color: #f1f5f9;
     border-radius: 20px;
 }
-
 .card-image-wrapper img {
     width: 100%;
     height: 100%;
@@ -217,14 +198,11 @@
     display: block;
     transition: transform 0.35s ease;
 }
-
+/* Subtle image zoom when hovering card */
 .industry-card:hover .card-image-wrapper img {
     transform: scale(1.03);
 }
-
-
-/* CARD TYPOGRAPHY */
-
+/* Card Typography */
 .card-category {
     display: block;
     color: #0066cc;
@@ -234,27 +212,20 @@
     text-transform: uppercase;
     margin-bottom: 8px;
 }
-
 .card-name {
     color: #0f1c2e;
-    font-size: clamp(20px, 1.8vw, 24px);
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.25;
-    margin: 0 0 10px;
+    margin: 0 0 10px 0;
 }
-
 .card-description {
     color: #526071;
     font-size: 15px;
     line-height: 1.5;
-    margin: 0 0 22px;
+    margin: 0 0 22px 0;
 }
-
-
-/* =========================================
-   EXPLORE LINK
-========================================= */
-
+/* Explore Industry Link & Hover Animation */
 .explore-link {
     display: inline-flex;
     align-items: center;
@@ -268,7 +239,7 @@
     padding-bottom: 4px;
     margin-top: auto;
 }
-
+/* Animated Underline */
 .explore-link::after {
     content: "";
     position: absolute;
@@ -281,109 +252,216 @@
     transform-origin: left;
     transition: transform 0.25s ease;
 }
-
 .explore-link:hover::after {
     transform: scaleX(1);
 }
-
+/* Arrow Pop-up Animation */
 .arrow-icon {
     display: inline-block;
     font-size: 16px;
     line-height: 1;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .explore-link:hover .arrow-icon {
     transform: translate(3px, -3px);
 }
 
-
 /* =========================================
-   MOBILE RESPONSIVE
-   Single breakpoint
+   BREAKPOINT 1: TABLET / SMALL LAPTOP
+   1024px and below
 ========================================= */
-
-@media (max-width: 760px) {
-
-    /* PRACTICAL PERSPECTIVES */
-
+@media (max-width: 1024px) {
     .Practical-perpectives {
         min-height: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 45px 22px;
-        gap: 28px;
+        padding: 56px 36px;
+        gap: 32px;
     }
-
     .prac-heading {
-        width: 100%;
-        max-width: 100%;
+        width: 48%;
+        min-width: 0;
     }
-
     .prac-heading h2 {
-        font-size: clamp(30px, 6vw, 40px);
+        font-size: 36px;
     }
-
     .prac-description {
         font-size: 17px;
     }
-
-    .prac-heading p:not(.prac-subtitle):not(.prac-description) {
-        font-size: 14px;
-    }
-
-    .prac-link {
-        margin-top: 22px;
-    }
-
     .prac-image {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        flex-shrink: 1;
+        width: 48%;
+        min-width: 0;
+        height: 380px;
     }
-
-
-    /* INDUSTRY DIRECTORY */
 
     .industry-directory {
-        padding: 45px 22px;
+        padding: 68px 40px;
     }
-
+    .industry-title {
+        font-size: 40px;
+    }
     .industry-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+        gap: 20px;
+        min-width: 0;
+    }
+    .industry-subtitle {
+        white-space: normal;
+        max-width: 350px;
+    }
+    .industry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 42px 26px;
+        margin-top: 40px;
+    }
+    .card-image-wrapper {
+        height: 210px;
+        margin-bottom: 17px;
+    }
+    .card-name {
+        font-size: 22px;
+    }
+    .card-description {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+}
+
+/* =========================================
+   BREAKPOINT 2: MOBILE
+   768px and below
+========================================= */
+@media (max-width: 768px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: clip;
     }
 
+    .Practical-perpectives,
+    .industry-directory {
+        max-width: 100%;
+        overflow-x: clip;
+        box-sizing: border-box;
+    }
+
+    .Practical-perpectives {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        min-height: auto;
+        padding: 48px 24px;
+        gap: 32px;
+    }
+    .prac-heading {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+    }
+    .prac-heading h2 {
+        font-size: 34px;
+        overflow-wrap: anywhere;
+    }
+    .prac-description {
+        font-size: 17px;
+    }
+    .prac-image {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+        flex-shrink: 1;
+        height: 300px;
+    }
+    .prac-link {
+        margin-top: 24px;
+    }
+
+    .industry-directory {
+        padding: 46px 20px;
+    }
+    .industry-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px;
+        min-width: 0;
+    }
+    .section-label {
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+    .industry-title {
+        font-size: clamp(28px, 7.5vw, 36px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
     .industry-subtitle {
         max-width: 100%;
+        white-space: normal !important;
         font-size: 14px;
         margin: 0;
     }
-
     .industry-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 34px;
         margin-top: 30px;
-        gap: 24px;
     }
-
     .industry-card {
-        padding: 20px 0;
+        width: 100%;
+        min-width: 0;
+        border-top: 1px solid #e2e8f0;
     }
-
     .card-image-wrapper {
+        height: auto;
         aspect-ratio: 16 / 9;
         margin-bottom: 15px;
     }
-
+    .card-category {
+        font-size: 10px;
+        margin-bottom: 7px;
+    }
     .card-name {
         font-size: 21px;
+        margin-bottom: 9px;
     }
-
     .card-description {
         font-size: 14px;
+        line-height: 1.55;
         margin-bottom: 16px;
     }
-
+    .explore-link {
+        font-size: 13px;
+    }
+    .arrow-icon {
+        font-size: 15px;
+    }
+}
+section.page-hero:has(.page-hero__video) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+section.page-hero .page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 19, 43, 0.88),
+    rgba(7, 19, 43, 0.48)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video) > .page-hero__container {
+  position: relative;
+  z-index: 2;
 }
