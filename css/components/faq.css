@@ -197,6 +197,53 @@ body {
   z-index: 1;
 }
 
+
+/* =========================================
+   CONNECT WITH US - COMMON VIDEO BACKGROUND
+========================================= */
+
+.connect-with-us-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #071d36;
+}
+
+/* Background video */
+.connect-with-us-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+/* Dark gradient overlay */
+.connect-with-us-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(3, 29, 59, 0.88) 0%,
+        rgba(3, 29, 59, 0.65) 45%,
+        rgba(3, 29, 59, 0.20) 100%
+    );
+    pointer-events: none;
+}
+
+/* Keep CTA content above the video and overlay */
+.connect-with-us-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+
 .connect-with-us-label {
   color: var(--sky-blue);
   font-weight: var(--section-heading-font-weight);
