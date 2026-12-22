@@ -241,9 +241,11 @@
 .connect-with-us-heading {
   color: var(--color-white);
   font-weight: 700;
-  font-size: 42px;
-  width: max-content;
-  max-width: none;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .connect-with-us-description {
@@ -431,12 +433,13 @@
   }
 
   .connect-with-us-content {
-    width: 85%;
+    width: 100%;
+    max-width: 100%;
     gap: 12px;
   }
 
   .connect-with-us-heading {
-    font-size: 36px;
+    font-size: clamp(26px, 7vw, 36px);
     line-height: 1.2;
   }
 

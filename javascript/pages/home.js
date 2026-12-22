@@ -93,69 +93,6 @@ if (homeServicesSection) {
   requestAnimationFrame(homeServicesLoop);
 }
 
-//Sujal//
-const ROW1 = [
-  { hue: 214, img: 'https://media.istockphoto.com/id/1758823939/photo/african-american-customer-providing-five-satisfaction-ratings-customer-service-evaluation.jpg?s=612x612&w=0&k=20&c=t3ALREwkwN40ZAFRPbtWAZe_63wq0kh73Bfixq6_2V4=', tag: 'FEATURED · SAMPLE TESTIMONIAL · SOFTWARE DEVELOPMENT', quote: 'Their software development team turned a complex requirement into a clear, manageable plan and delivered it with confidence.', name: 'Sample Operations Lead', role: 'Illustrative feedback · client attribution added on approval' },
-  { hue: 224, img: 'https://images.pexels.com/photos/34140/pexels-photo.jpg', tag: 'FEATURED · SAMPLE TESTIMONIAL · UI/UX DESIGN', quote: 'Their UI/UX design process put our users first, giving our digital product a clearer direction and an easier experience.', name: 'Sample Product Lead', role: 'Illustrative feedback · client attribution added on approval' },
-  { hue: 206, img: 'https://images.pexels.com/photos/36765999/pexels-photo-36765999.jpeg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BUSINESS & IT CONSULTING', quote: 'Clear communication and practical business consulting made every step of planning and delivery easy to understand.', name: 'Sample Business Owner', role: 'Illustrative feedback · client attribution added on approval' },
-  { hue: 230, img: 'https://images.pexels.com/photos/8524940/pexels-photo-8524940.jpeg', tag: 'FEATURED · SAMPLE TESTIMONIAL · CUSTOM WEB DEVELOPMENT', quote: 'Their web development team balanced user experience with business goals, giving our website a clearer purpose.', name: 'Sample Marketing Lead', role: 'Illustrative feedback · client attribution added on approval' },
-  { hue: 218, img: 'https://images.pexels.com/photos/936137/pexels-photo-936137.jpeg', tag: 'FEATURED · SAMPLE TESTIMONIAL · WORKFLOW AUTOMATION', quote: 'The workflow automation plan showed us which manual processes to streamline and how to make them more structured.', name: 'Sample Business Operations Manager', role: 'Illustrative feedback · client attribution added on approval' },
-  { hue: 210, img: 'https://images.pexels.com/photos/4348394/pexels-photo-4348394.jpeg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BRAND IDENTITY DESIGN', quote: 'Their brand identity design brought consistency and purpose to how our company presents itself across every channel.', name: 'Sample Brand Manager', role: 'Illustrative feedback · client attribution added on approval' }
-];
-const SPEED = 0.12;   // cards per second (lower = slower; 0.12 = one card every ~8 seconds)
- 
-/* ================== LOGIC (no need to edit) ================== */
-const $ = s => document.querySelector(s);
-const n = ROW1.length;
-const st = s => `--hue:${s.hue};${s.img ? `--img:url('${s.img}')` : ''}`;
- 
-$('#testimonialTrack').innerHTML = ROW1.map(s => `
-  <article class="testimonial-card ${s.img ? '' : 'is-placeholder'}" style="${st(s)}" aria-roledescription="slide"><div class="testimonial-card-inner">
-    <div class="testimonial-media"><div class="testimonial-image"></div></div>
-    <div class="testimonial-content"><div class="testimonial-tag">${s.tag}</div><p class="testimonial-quote">“${s.quote}”</p><div class="testimonial-author"><b>${s.name}</b><span>${s.role}</span></div></div>
-  </div></article>`).join('');
- 
-const stage = $('#testimonialStage');
-const cards = [...document.querySelectorAll('.testimonial-card')];
-const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;   // visitors who prefer no motion: arrows only
-let pos = 0, vel = reduceMotion ? 0 : SPEED, nudge = 0, hovering = false;
-let last = performance.now(), offs = [];
- 
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  vel += ((hovering || reduceMotion ? 0 : SPEED) - vel) * (1 - Math.exp(-dt * 4));   // eases to a stop / back to speed
-  const take = nudge * (1 - Math.exp(-dt * 5)); nudge -= take;
-  pos += vel * dt + take;
-  cards.forEach((el, i) => {
-    let o = i - pos; o -= n * Math.round(o / n);
-    const a = Math.abs(o); offs[i] = o;
-    el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--a', a.toFixed(3));
-    el.style.setProperty('--op', (a <= 2 ? 1 - a * .22 : Math.max(0, (3 - a) * .56)).toFixed(3));
-    el.style.zIndex = Math.round(100 - a * 10);
-  });
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(t => { last = t; frame(t); });
- 
-/* pointer anywhere on the slider -> it stays still; pointer leaves -> it moves again */
-stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
- 
-$('#prevBtn').onclick = () => nudge += Math.round(pos) - pos - 1;
-$('#nextBtn').onclick = () => nudge += Math.round(pos) - pos + 1;
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#nextBtn').click(); if (e.key === 'ArrowLeft') $('#prevBtn').click(); });
-let sx = null;
-stage.addEventListener('pointerdown', e => sx = e.clientX);
-stage.addEventListener('pointerup', e => {
-  if (sx === null) return;
-  const d = e.clientX - sx; sx = null;
-  if (Math.abs(d) > 50) nudge += d < 0 ? 1 : -1;                 // swipe
-  else if (Math.abs(d) < 8) {                                    // click a side card -> bring to centre
-    const i = cards.indexOf(e.target.closest('.testimonial-card'));
-    if (i > -1 && Math.abs(offs[i]) > 0.5) nudge += offs[i];
-  }
-}); 
-
 //Ankita//
 /* ============================================================
    SUB-SECTION 1: PROCESS (#process) — AURORA CLIP + ALL-STAGE MOTION
