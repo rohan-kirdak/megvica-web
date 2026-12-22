@@ -74,6 +74,21 @@ if (homeServicesSection) {
     homeServicesSlider.addEventListener("mouseleave", () => { isPaused = false; });
   }
 
+  const homeServicesPrev = homeServicesSection.querySelector("#homeServicesPrev");
+  const homeServicesNext = homeServicesSection.querySelector("#homeServicesNext");
+
+  if (homeServicesPrev) {
+    homeServicesPrev.addEventListener("click", () => {
+      homeServicesShowSlide(homeServicesCurrentIndex - 1);
+    });
+  }
+
+  if (homeServicesNext) {
+    homeServicesNext.addEventListener("click", () => {
+      homeServicesShowSlide(homeServicesCurrentIndex + 1);
+    });
+  }
+
   homeServicesShowSlide(0);
   requestAnimationFrame(homeServicesLoop);
 }
