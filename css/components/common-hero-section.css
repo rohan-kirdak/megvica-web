@@ -73,7 +73,7 @@
 
 .page-hero__content h1 {
   max-width: 1100px;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-8);
 
   color: var(--color-white);
   font-family: var(--font-primary);
@@ -101,7 +101,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #07132b;
+    background-color: var(--color-navy-900);
 }
 
 /* Background video */
@@ -113,20 +113,6 @@
     object-fit: cover;
     object-position: center;
     z-index: 0;
-    pointer-events: none;
-}
-
-/* Video overlay */
-.industry-hero--video::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-        90deg,
-        rgba(7, 19, 43, 0.88),
-        rgba(7, 19, 43, 0.55)
-    );
     pointer-events: none;
 }
 
@@ -209,7 +195,7 @@
   }
 
   .page-hero__content h1 {
-    margin-bottom: 16px;
+    margin-bottom: 24px;
     font-size: clamp(34px, 9vw, 44px);
   }
 
