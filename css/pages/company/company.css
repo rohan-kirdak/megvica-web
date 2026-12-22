@@ -453,113 +453,72 @@ html.lenis {
   line-height: 1.5;
 }
 
-.pd-card:hover,
-.pd-card:focus {
-  box-shadow: 0 30px 46px -24px rgba(29, 95, 209, .75);
+.cperspec,
+.cperspec .cper1 h2,
+.cperspec .cper1 p,
+.cperspec .cyper h3,
+.cperspec .cyper p {
+    color: var(--color-text-heading);
 }
 
-.pd-card:hover .pd-over,
-.pd-card:focus .pd-over {
-  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+
+/* ---------- Mobile (≤ 768px) ---------- */
+@media (max-width: 768px) {
+
+
+    .Practical-perpectives {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .prac-heading {
+        width: 100%;
+        flex: none;
+    }
+
+    .prac-image {
+        flex: none;
+        max-width: 100%;
+        height: 260px;
+    }
+
+    /* 3rd section stacks */
+    .cper1 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .cper1 h2 br {
+        display: none;
+    }
+
+    .lines {
+        display: none;
+    }
+
+    .cyper3 {
+        flex-direction: column;
+        gap: 0;
+        margin-top: 24px;
+    }
+
+    .cyper {
+        flex: none;
+        padding: 20px 0;
+        border-top: 2px solid #9db4d0;
+    }
 }
 
-/* Text hover effect */
-.pv-card :is(h3, p, li),
-.jn-card :is(h3, p),
-.pd-over :is(h3, p) {
-  transition: transform .25s, text-shadow .25s;
-}
+/* ---------- Small phones (≤ 480px) ---------- */
+@media (max-width: 480px) {
+    .prac-image {
+        height: 220px;
+    }
 
-.pv-card :is(h3, p, li):hover,
-.jn-card :is(h3, p):hover,
-.pd-over :is(h3, p):hover {
-  transform: translateX(6px);
-  text-shadow: 0 4px 14px rgba(46, 124, 246, .45);
-}
-
-@media (hover: hover) {
-  .pv-card.is-front:hover {
-    box-shadow: 0 44px 70px -30px rgba(29, 95, 209, .55);
-    border-color: var(--blue);
-  }
-
-  .pv-card.is-front:hover::before {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 960px) {
-  .mg-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-}
-
-@media (max-width: 900px) {
-  .pd-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 860px) {
-  .jn-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .jn-tower {
-    max-height: 340px;
-  }
-}
-
-@media (max-width: 600px) {
-  .pv-card {
-    width: 92%;
-  }
-
-  .pv-vals {
-    grid-template-columns: 1fr;
-  }
-
-  .jn-stage {
-    height: 620px;
-  }
-
-  .jn-card {
-    top: 120px;
-    height: 370px;
-    padding: 22px;
-  }
-
-  .jn-card p {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 520px) {
-  .pd-grid {
-    grid-template-columns: 1fr;
-    padding-bottom: 0;
-  }
-
-  .pd-card:nth-child(even) {
-    top: 0;
-  }
-
-  .pd-card {
-    min-height: 220px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  :is(.mg-about, .pv-section, .jn, .pd) *,
-  .mg-headline::after {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .mg-headline:hover .c,
-  .mg-stage:hover img {
-    transform: none;
-  }
+    .prac-subtitle {
+        letter-spacing: 1px;
+        font-size: 14px;
+    }
 }
