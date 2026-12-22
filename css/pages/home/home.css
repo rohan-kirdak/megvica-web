@@ -4179,3 +4179,9 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Match Contact Us FAQ left-column spacing */
+.faq-section-left-container .faq-section-heading h2,
+.faq-section-left-container .faq-section-description {
+    margin: 0;
+}
