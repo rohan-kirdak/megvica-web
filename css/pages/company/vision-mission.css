@@ -103,15 +103,20 @@
 }
 
 
-/* Keep section content above its background video and overlay */
+/* Keep section content above background videos and overlays */
 .vision-hero > .site-container,
 .vision-content-container,
 .mission-container,
 .mission-section-hr-consulting > *,
-.connect-with-us-section > *,
 .site-footer > * {
-  position: relative;
-  z-index: 2;
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep CTA content above its background video */
+.connect-with-us-section > .connect-with-us-content {
+    position: relative;
+    z-index: 2;
 }
 
 /* =========================================

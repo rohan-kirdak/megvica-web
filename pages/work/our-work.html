@@ -56,22 +56,292 @@
 
 
     
-        <section
-      class="page-hero"
-      style="--hero-image: url('/assets/images/case-studies/our-work-hero.png')"
-    >
-      <div class="site-container page-hero__container">
-        <div class="page-hero__content">
-          <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+    <!-- SECTION 1: HERO — BLUEPRINT X-RAY -->
+    <section class="our-work-hero" aria-labelledby="our-work-hero-title">
+      <div class="site-container our-work-hero__container">
+        <div class="our-work-hero__copy">
+          <nav class="our-work-hero__breadcrumb" aria-label="Breadcrumb">
             <a href="/index.html">Home</a><span aria-hidden="true">/</span>
             <span aria-current="page">Our Work</span>
           </nav>
-          <h1>Software Development and Digital Solution Case Studies</h1>
-          <p>
-            Explore illustrative case studies in ERP, CRM, HRMS, UI/UX design,
-            branding and automation. These concepts show approaches and
-            potential value, not completed client outcomes.
+
+          <h1 id="our-work-hero-title" class="our-work-hero__h1">
+            Software Development and Digital Solution Case Studies
+          </h1>
+
+          <p class="our-work-hero__headline">From sketch to software.</p>
+
+          <p class="our-work-hero__note">
+            Illustrative concepts, not completed client work.
           </p>
+
+          <a href="#concept-gallery" class="our-work-hero__cta">
+            <span>See the work</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="our-work-hero__xray">
+          <div class="our-work-hero__stage" style="--split: 50%;">
+            <!-- Base Layer: SVG Pencil Sketch on Off-White Paper (exact 1000x640 positions) -->
+            <svg
+              class="our-work-hero__layer our-work-hero__layer--sketch"
+              viewBox="0 0 1000 640"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Off-white paper -->
+              <rect width="1000" height="640" fill="#F7F5EF" />
+              <!-- Subtle paper margin / sketch guides -->
+              <rect x="0.5" y="0.5" width="999" height="639" stroke="#C4C0B6" stroke-width="1.5" />
+
+              <!-- Browser Chrome Bar (y: 0..36) -->
+              <rect x="0" y="0" width="1000" height="36" fill="#EFECE4" />
+              <line x1="0" y1="36" x2="1000" y2="36" stroke="#B8B3A8" stroke-width="1.2" />
+              <circle cx="18" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <circle cx="34" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <circle cx="50" cy="18" r="5" stroke="#8C877D" stroke-width="1.3" />
+              <rect x="72" y="8" width="230" height="20" rx="4" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- Sidebar (x: 0..200, y: 36..640) -->
+              <line x1="200" y1="36" x2="200" y2="640" stroke="#B8B3A8" stroke-width="1.3" />
+              <!-- Workspace title -->
+              <rect x="20" y="54" width="96" height="14" rx="2" stroke="#7A766D" stroke-width="1.3" stroke-dasharray="5 3" />
+              <!-- 5 Sidebar Nav Items (y: 96..292) -->
+              <line x1="24" y1="114" x2="110" y2="114" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <rect x="12" y="136" width="176" height="36" rx="6" stroke="#6E6A61" stroke-width="1.4" stroke-dasharray="5 3" />
+              <line x1="24" y1="154" x2="88" y2="154" stroke="#57534E" stroke-width="1.8" />
+              <line x1="24" y1="194" x2="104" y2="194" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <line x1="24" y1="234" x2="112" y2="234" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+              <line x1="24" y1="274" x2="96" y2="274" stroke="#8C877D" stroke-width="1.6" stroke-dasharray="6 3" />
+
+              <!-- Main Header (x: 224..976, y: 52..92) -->
+              <line x1="224" y1="72" x2="352" y2="72" stroke="#57534E" stroke-width="2" stroke-dasharray="7 3" />
+              <rect x="668" y="56" width="136" height="32" rx="6" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <rect x="814" y="56" width="162" height="32" rx="6" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- 3 Figures Row Split by Hairlines (x: 224..976, y: 104..170) -->
+              <line x1="224" y1="104" x2="976" y2="104" stroke="#B8B3A8" stroke-width="1.2" />
+              <line x1="224" y1="170" x2="976" y2="170" stroke="#B8B3A8" stroke-width="1.2" />
+              <line x1="474.6" y1="112" x2="474.6" y2="162" stroke="#C4C0B6" stroke-width="1.2" />
+              <line x1="725.3" y1="112" x2="725.3" y2="162" stroke="#C4C0B6" stroke-width="1.2" />
+              <!-- Col 1 -->
+              <line x1="224" y1="124" x2="306" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="224" y1="148" x2="274" y2="148" stroke="#57534E" stroke-width="2.2" />
+              <!-- Col 2 -->
+              <line x1="495" y1="124" x2="604" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="495" y1="148" x2="532" y2="148" stroke="#57534E" stroke-width="2.2" />
+              <!-- Col 3 -->
+              <line x1="746" y1="124" x2="834" y2="124" stroke="#8C877D" stroke-width="1.3" stroke-dasharray="4 3" />
+              <line x1="746" y1="148" x2="816" y2="148" stroke="#57534E" stroke-width="2.2" />
+
+              <!-- Line Chart: Orders, last 30 days (x: 224..976, y: 184..364) -->
+              <line x1="224" y1="196" x2="368" y2="196" stroke="#57534E" stroke-width="1.8" stroke-dasharray="6 3" />
+              <!-- Grid hairlines -->
+              <line x1="262" y1="222" x2="976" y2="222" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="254" x2="976" y2="254" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="286" x2="976" y2="286" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="318" x2="976" y2="318" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="262" y1="336" x2="976" y2="336" stroke="#B8B3A8" stroke-width="1.2" />
+              <!-- Y-axis ticks -->
+              <line x1="230" y1="222" x2="248" y2="222" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="254" x2="248" y2="254" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="286" x2="248" y2="286" stroke="#9C978C" stroke-width="1.2" />
+              <line x1="230" y1="318" x2="248" y2="318" stroke="#9C978C" stroke-width="1.2" />
+              <!-- X-axis ticks -->
+              <line x1="266" y1="352" x2="310" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="436" y1="352" x2="480" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="606" y1="352" x2="650" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="776" y1="352" x2="820" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <line x1="932" y1="352" x2="976" y2="352" stroke="#9C978C" stroke-width="1.2" stroke-dasharray="4 3" />
+              <!-- Exact same uneven polyline traced in pencil -->
+              <polyline
+                points="266,306 314,294 362,312 410,276 458,284 506,250 554,268 602,292 650,244 698,258 746,232 794,270 842,262 890,226 938,240 974,218"
+                stroke="#57534E"
+                stroke-width="2"
+                stroke-dasharray="5 3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <!-- Orders Table (x: 224..976, y: 376..616) -->
+              <line x1="224" y1="406" x2="976" y2="406" stroke="#B8B3A8" stroke-width="1.3" />
+              <!-- Header placeholders -->
+              <line x1="224" y1="391" x2="254" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="336" y1="391" x2="410" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="564" y1="391" x2="604" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="704" y1="391" x2="762" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <line x1="884" y1="391" x2="932" y2="391" stroke="#8C877D" stroke-width="1.4" />
+              <!-- 6 Table rows -->
+              <line x1="224" y1="440" x2="976" y2="440" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="474" x2="976" y2="474" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="508" x2="976" y2="508" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="542" x2="976" y2="542" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="576" x2="976" y2="576" stroke="#DDD8CE" stroke-width="1" />
+              <line x1="224" y1="610" x2="976" y2="610" stroke="#DDD8CE" stroke-width="1" />
+
+              <!-- Row sketch strokes -->
+              <g stroke="#7A766D" stroke-width="1.4" stroke-dasharray="5 3">
+                <line x1="224" y1="423" x2="294" y2="423" /><line x1="336" y1="423" x2="466" y2="423" /><line x1="564" y1="423" x2="612" y2="423" /><line x1="704" y1="423" x2="778" y2="423" /><rect x="884" y="413" width="76" height="20" rx="10" />
+                <line x1="224" y1="457" x2="294" y2="457" /><line x1="336" y1="457" x2="450" y2="457" /><line x1="564" y1="457" x2="612" y2="457" /><line x1="704" y1="457" x2="774" y2="457" /><rect x="884" y="447" width="70" height="20" rx="10" />
+                <line x1="224" y1="491" x2="294" y2="491" /><line x1="336" y1="491" x2="438" y2="491" /><line x1="564" y1="491" x2="612" y2="491" /><line x1="704" y1="491" x2="778" y2="491" /><rect x="884" y="481" width="84" height="20" rx="10" />
+                <line x1="224" y1="525" x2="294" y2="525" /><line x1="336" y1="525" x2="456" y2="525" /><line x1="564" y1="525" x2="612" y2="525" /><line x1="704" y1="525" x2="774" y2="525" /><rect x="884" y="515" width="76" height="20" rx="10" />
+                <line x1="224" y1="559" x2="294" y2="559" /><line x1="336" y1="559" x2="462" y2="559" /><line x1="564" y1="559" x2="612" y2="559" /><line x1="704" y1="559" x2="778" y2="559" /><rect x="884" y="549" width="70" height="20" rx="10" />
+                <line x1="224" y1="593" x2="294" y2="593" /><line x1="336" y1="593" x2="472" y2="593" /><line x1="564" y1="593" x2="612" y2="593" /><line x1="704" y1="593" x2="778" y2="593" /><rect x="884" y="583" width="84" height="20" rx="10" />
+              </g>
+            </svg>
+
+            <!-- Top Layer: Real 1000x640 ERP Screen inside Plain Browser Frame, Scaled to Fit -->
+            <div class="our-work-hero__layer our-work-hero__layer--ui">
+              <div class="erp-screen">
+                <div class="erp-screen__chrome">
+                  <span class="erp-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="erp-screen__url">erp.megvica.internal/orders</span>
+                </div>
+
+                <div class="erp-screen__body">
+                  <aside class="erp-screen__sidebar" aria-label="ERP navigation">
+                    <div class="erp-screen__brand">Megvica Ops</div>
+                    <nav class="erp-screen__nav">
+                      <span>Dashboard</span>
+                      <span class="is-active">Orders</span>
+                      <span>Inventory</span>
+                      <span>Approvals</span>
+                      <span>Reports</span>
+                    </nav>
+                  </aside>
+
+                  <div class="erp-screen__main">
+                    <div class="erp-screen__header">
+                      <span class="erp-screen__title">Orders overview</span>
+                      <div class="erp-screen__tools">
+                        <span class="erp-screen__date">22 Nov &ndash; 21 Dec</span>
+                        <span class="erp-screen__search">Search orders...</span>
+                      </div>
+                    </div>
+
+                    <div class="erp-screen__metrics">
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Open orders</span>
+                        <strong class="erp-screen__metric-value">148</strong>
+                      </div>
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Pending approval</span>
+                        <strong class="erp-screen__metric-value">19</strong>
+                      </div>
+                      <div class="erp-screen__metric">
+                        <span class="erp-screen__metric-label">Order value</span>
+                        <strong class="erp-screen__metric-value">&#x20B9;42.6L</strong>
+                      </div>
+                    </div>
+
+                    <div class="erp-screen__chart">
+                      <div class="erp-screen__chart-title">Orders, last 30 days</div>
+                      <svg class="erp-screen__chart-svg" viewBox="0 0 752 150" fill="none" aria-hidden="true">
+                        <text x="0" y="14" class="erp-chart-axis">100</text>
+                        <text x="6" y="46" class="erp-chart-axis">75</text>
+                        <text x="6" y="78" class="erp-chart-axis">50</text>
+                        <text x="6" y="110" class="erp-chart-axis">25</text>
+                        <text x="14" y="130" class="erp-chart-axis">0</text>
+
+                        <line x1="38" y1="10" x2="752" y2="10" stroke="#eef2f7" />
+                        <line x1="38" y1="42" x2="752" y2="42" stroke="#eef2f7" />
+                        <line x1="38" y1="74" x2="752" y2="74" stroke="#eef2f7" />
+                        <line x1="38" y1="106" x2="752" y2="106" stroke="#eef2f7" />
+                        <line x1="38" y1="124" x2="752" y2="124" stroke="#dce3ec" />
+
+                        <text x="42" y="144" class="erp-chart-axis">22 Nov</text>
+                        <text x="212" y="144" class="erp-chart-axis">29 Nov</text>
+                        <text x="382" y="144" class="erp-chart-axis">06 Dec</text>
+                        <text x="552" y="144" class="erp-chart-axis">13 Dec</text>
+                        <text x="708" y="144" class="erp-chart-axis">21 Dec</text>
+
+                        <polyline
+                          points="42,94 90,82 138,100 186,64 234,72 282,38 330,56 378,80 426,32 474,46 522,20 570,58 618,50 666,14 714,28 750,6"
+                          stroke="#0872cf"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+
+                    <table class="erp-screen__table" aria-label="Recent orders sample data">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Customer</th>
+                          <th>Date</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>ORD-4821</td>
+                          <td>Bharat Forge Works</td>
+                          <td>21 Dec</td>
+                          <td>&#x20B9;4,85,000</td>
+                          <td><span class="erp-status erp-status--ok">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4820</td>
+                          <td>Kalyani Agro Ltd</td>
+                          <td>20 Dec</td>
+                          <td>&#x20B9;2,14,500</td>
+                          <td><span class="erp-status erp-status--wait">Pending</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4819</td>
+                          <td>Surya Textiles</td>
+                          <td>19 Dec</td>
+                          <td>&#x20B9;6,40,000</td>
+                          <td><span class="erp-status erp-status--blue">Dispatched</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4818</td>
+                          <td>Deccan Logistics</td>
+                          <td>18 Dec</td>
+                          <td>&#x20B9;1,92,000</td>
+                          <td><span class="erp-status erp-status--ok">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4817</td>
+                          <td>Narmada Polymers</td>
+                          <td>17 Dec</td>
+                          <td>&#x20B9;3,78,200</td>
+                          <td><span class="erp-status erp-status--wait">Pending</span></td>
+                        </tr>
+                        <tr>
+                          <td>ORD-4816</td>
+                          <td>Western Auto Parts</td>
+                          <td>16 Dec</td>
+                          <td>&#x20B9;5,10,000</td>
+                          <td><span class="erp-status erp-status--blue">Dispatched</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vertical Divider + Sample Data Badge + Keyboard Range Input -->
+            <div class="our-work-hero__divider" aria-hidden="true">
+              <span class="our-work-hero__handle">&#x2194;</span>
+            </div>
+            <span class="our-work-hero__sample">Sample data</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="our-work-hero__range"
+              aria-label="Reveal live ERP screen over pencil sketch"
+            />
+          </div>
+          <p class="our-work-hero__hint">Move mouse, drag, or use arrow keys to compare</p>
         </div>
       </div>
     </section>
@@ -452,7 +722,7 @@
     </section>
 
     <!-- Connect With Us Section -->
-    <section class="connect-with-us-section connect-with-us-section--video">
+<section class="connect-with-us-section connect-with-us-section--video">
         <video
             class="connect-with-us-video"
             autoplay
