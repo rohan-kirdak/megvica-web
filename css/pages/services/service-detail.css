@@ -86,6 +86,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
+    font-size: 18px;
 }
 
 .connectedpers1 h2 {

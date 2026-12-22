@@ -365,6 +365,10 @@
    CASE STUDY VIDEO HERO
 ========================================= */
 
+/* =========================================
+   CASE STUDY VIDEO HERO
+========================================= */
+
 .page-hero--video {
     position: relative;
     isolation: isolate;
@@ -373,24 +377,54 @@
 }
 
 /* Background video */
-
 .page-hero--video .page-hero__video {
     position: absolute;
     inset: 0;
     z-index: 0;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
+    pointer-events: none;
 }
 
-/* Keep content above video and overlay */
+/* Single balanced overlay */
+.page-hero--video::after {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
+    );
+}
 
+/* Keep hero text above the overlay */
 .page-hero--video .page-hero__container {
     position: relative;
     z-index: 2;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.50) 0%,
+            rgba(5, 13, 36, 0.65) 100%
+        );
+    }
 }
 /* =========================================
    TABLET RESPONSIVE
