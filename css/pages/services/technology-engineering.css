@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
-  padding: 70px 70px;
+  gap: var(--space-12);
+  padding: var(--section-padding);
   background-color: var(--color-white);
 }
 /* LEFT SIDE CONTENT */
@@ -35,7 +35,7 @@
 /* First paragraph ("Software that works...") */
 .prac-description {
   color: #526071;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.45;
   max-width: 460px;
@@ -107,7 +107,7 @@
 }
 /* Industry Directory Section */
 .industry-directory {
-  padding: 80px 60px;
+  padding: var(--section-padding);
   background-color: var(--color-white);
 }
 .section-label {

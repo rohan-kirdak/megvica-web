@@ -86,6 +86,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
+    font-size: 18px;
 }
 
 .connectedpers1 h2 {
@@ -188,7 +189,7 @@
     }
 
     .page-hero__content h1 {
-        margin-bottom: 24px;
+        margin: 0 0 var(--space-16);
         font-size: clamp(34px, 9vw, 44px);
     }
 
