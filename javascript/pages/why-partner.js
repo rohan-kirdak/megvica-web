@@ -1,44 +1,70 @@
 (function () {
-  const timeline = document.getElementById('whyPartnerTimeline');
-  if (!timeline) return;
+  const section = document.querySelector(".whypartner-section");
+  const tabs = Array.from(document.querySelectorAll(".whypartner-tab"));
+  const inner = document.getElementById("wp-stage-inner");
+  const watermark = document.getElementById("wp-watermark");
+  const tagEl = document.getElementById("wp-tag");
+  const counterEl = document.getElementById("wp-counter");
+  const titleEl = document.getElementById("wp-title");
+  const descEl = document.getElementById("wp-desc");
+  const pointsEl = document.getElementById("wp-points");
+  const progressEl = document.getElementById("wp-progress");
 
-  const items = timeline.querySelectorAll('.wp-item');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!tabs.length || !inner) return;
 
-  // Reveal each point as it enters the viewport
-  if (reduceMotion) {
-    items.forEach(item => item.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  let activeIndex = 0;
+  let timer = null;
+  let isPaused = false;
 
-    items.forEach(item => observer.observe(item));
+  const renderTab = (index) => {
+    const tab = tabs[index];
+    if (!tab) return;
+
+    tabs.forEach((t, i) => {
+      const selected = i === index;
+      t.classList.toggle("is-active", selected);
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+
+    inner.classList.add("is-switching");
+
+    setTimeout(() => {
+      const num = tab.dataset.num;
+      watermark.textContent = num;
+      tagEl.textContent = tab.dataset.tag;
+      counterEl.textContent = `${num} / 06`;
+      titleEl.textContent = tab.dataset.title;
+      descEl.textContent = tab.dataset.desc;
+
+      const items = (tab.dataset.points || "").split("|").filter(Boolean);
+      pointsEl.innerHTML = items
+        .map((item) => `<span class="whypartner-point">${item}</span>`)
+        .join("");
+
+      progressEl.style.width = `${((index + 1) / tabs.length) * 100}%`;
+      inner.classList.remove("is-switching");
+    }, 180);
+
+    activeIndex = index;
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => renderTab(index));
+    tab.addEventListener("mouseenter", () => {
+      isPaused = true;
+      renderTab(index);
+    });
+  });
+
+  if (section) {
+    section.addEventListener("mouseenter", () => (isPaused = true));
+    section.addEventListener("mouseleave", () => (isPaused = false));
   }
 
-  // Fill the timeline track as the user scrolls through it
-  let ticking = false;
-
-  function updateProgress() {
-    const rect = timeline.getBoundingClientRect();
-    const start = window.innerHeight * 0.7;
-    const progress = Math.min(1, Math.max(0, (start - rect.top) / rect.height));
-    timeline.style.setProperty('--progress', progress.toFixed(3));
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateProgress);
-      ticking = true;
+  timer = setInterval(() => {
+    if (!isPaused) {
+      const next = (activeIndex + 1) % tabs.length;
+      renderTab(next);
     }
-  }, { passive: true });
-
-  window.addEventListener('resize', updateProgress);
-  updateProgress();
+  }, 4500);
 })();

@@ -38,8 +38,8 @@
 
     <!-- JavaScript -->
     <script src="/javascript/components/faq.js" defer></script>
-    <script src="/javascript/layout/header-footer.js" defer></script>
     <script src="/javascript/pages/why-partner.js" defer></script>
+    <script src="/javascript/layout/header-footer.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,103 +66,131 @@
             </div>
         </div>
     </section>
-<section class="whypartner-section">
-    <div class="site-container">
-        <div class="whypartner-intro">
-            <div class="whypartner-intro-left">
-                <p class="whypartner-kicker">OUR APPROACH</p>
-                <h2 class="whypartner-heading">What matters in a working relationship.</h2>
-            </div>
-            <div class="whypartner-intro-right">
-                <p class="whypartner-description">Choosing a partner is about more than comparing a list of services. It is about finding an approach that fits the way your organisation works.</p>
-            </div>
-        </div>
-
-        <div class="whypartner-timeline" id="whyPartnerTimeline">
-            <span class="wp-track" aria-hidden="true"><span class="wp-track-fill"></span></span>
-
-            <article class="wp-item wp-item--left">
-                <div class="wp-node"><span>01</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
-                    </div>
-                    <span class="wp-tag">Perspective</span>
-                    <h3>See the whole picture</h3>
-                    <p>MEGVICA business solutions consider technology, people, and customer engagement as connected parts of the same business picture.</p>
-                </div>
-            </article>
-
-            <article class="wp-item wp-item--right">
-                <div class="wp-node"><span>02</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
-                    </div>
-                    <span class="wp-tag">Guidance</span>
-                    <h3>Advice shaped by your reality</h3>
-                    <p>Discuss your objective, constraints, bottlenecks, and users before settling on a working direction.</p>
-                </div>
-            </article>
-
-            <article class="wp-item wp-item--left">
-                <div class="wp-node"><span>03</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
-                    </div>
-                    <span class="wp-tag">Capability</span>
-                    <h3>One partner, many capabilities</h3>
-                    <p>Access a digital engineering partner, HR and workforce services, and a digital marketing partner through one company.</p>
-                </div>
-            </article>
-
-            <article class="wp-item wp-item--right">
-                <div class="wp-node"><span>04</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.5 5 5.3"/></svg>
-                    </div>
-                    <span class="wp-tag">Usability</span>
-                    <h3>Built around everyday use</h3>
-                    <p>Keep the everyday experience of customers, employees, and internal teams at the centre of the conversation.</p>
-                </div>
-            </article>
-
-            <article class="wp-item wp-item--left">
-                <div class="wp-node"><span>05</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-                    </div>
-                    <span class="wp-tag">Transparency</span>
-                    <h3>No black boxes</h3>
-                    <p>Use discovery, design, development, and launch stages to keep priorities, decisions, and feedback clear.</p>
-                </div>
-            </article>
-
-            <article class="wp-item wp-item--right">
-                <div class="wp-node"><span>06</span></div>
-                <div class="wp-card">
-                    <div class="wp-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-                    </div>
-                    <span class="wp-tag">Growth</span>
-                    <h3>Built to grow with you</h3>
-                    <p>Keep future maintenance, internal ownership, and changing business requirements in mind from the start.</p>
-                </div>
-            </article>
-        </div>
+    <section class="whypartner-section">
+  <div class="site-container">
+    <!-- Top Intro -->
+    <div class="whypartner-intro">
+      <div class="whypartner-intro-left">
+        <p class="whypartner-kicker">OUR APPROACH</p>
+        <h2 class="whypartner-heading">What matters in a working relationship.</h2>
+      </div>
+      <div class="whypartner-intro-right">
+        <p class="whypartner-description">
+          Choosing a partner is about more than comparing a list of services. It is about finding an approach that fits the way your organisation works.
+        </p>
+      </div>
     </div>
+
+    <!-- Interactive Spotlight Layout -->
+    <div class="whypartner-showcase">
+      <!-- Left: 6 Selectable Tiles -->
+      <div class="whypartner-tabs" role="tablist" aria-label="Working principles">
+        <button class="whypartner-tab is-active" type="button" role="tab" aria-selected="true"
+          data-num="01"
+          data-tag="Holistic View"
+          data-title="Built around the full picture"
+          data-desc="MEGVICA business solutions consider technology, people, and customer engagement as connected parts of the same business picture."
+          data-points="Connected Strategy|Aligned Teams|Unified Execution">
+          <span class="whypartner-tab-num">01</span>
+          <span class="whypartner-tab-text">Built around the full picture</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="whypartner-tab" type="button" role="tab" aria-selected="false"
+          data-num="02"
+          data-tag="Discovery First"
+          data-title="Context before solutions"
+          data-desc="Discuss your objective, constraints, bottlenecks, and users before settling on a working direction."
+          data-points="Goal Clarity|Constraint Mapping|User Focus">
+          <span class="whypartner-tab-num">02</span>
+          <span class="whypartner-tab-text">Context before solutions</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="whypartner-tab" type="button" role="tab" aria-selected="false"
+          data-num="03"
+          data-tag="Integrated Capabilities"
+          data-title="Tech, HR &amp; Growth under one roof"
+          data-desc="Access a digital engineering partner, HR and workforce services, and a digital marketing partner through one company."
+          data-points="Digital Engineering|HR &amp; Workforce|Digital Growth">
+          <span class="whypartner-tab-num">03</span>
+          <span class="whypartner-tab-text">Tech, HR &amp; Growth under one roof</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="whypartner-tab" type="button" role="tab" aria-selected="false"
+          data-num="04"
+          data-tag="Human-Centered"
+          data-title="Designed for real users"
+          data-desc="Keep the everyday experience of customers, employees, and internal teams at the centre of the conversation."
+          data-points="Customer UX|Employee Ease|Low Friction">
+          <span class="whypartner-tab-num">04</span>
+          <span class="whypartner-tab-text">Designed for real users</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="whypartner-tab" type="button" role="tab" aria-selected="false"
+          data-num="05"
+          data-tag="Total Visibility"
+          data-title="No guesswork, just clear stages"
+          data-desc="Use discovery, design, development, and launch stages to keep priorities, decisions, and feedback clear."
+          data-points="Discovery|Design|Development|Launch">
+          <span class="whypartner-tab-num">05</span>
+          <span class="whypartner-tab-text">No guesswork, just clear stages</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="whypartner-tab" type="button" role="tab" aria-selected="false"
+          data-num="06"
+          data-tag="Future Ready"
+          data-title="Engineered to grow with you"
+          data-desc="Keep future maintenance, internal ownership, and changing business requirements in mind from the start."
+          data-points="Scalable Build|Easy Handover|Long-Term Ready">
+          <span class="whypartner-tab-num">06</span>
+          <span class="whypartner-tab-text">Engineered to grow with you</span>
+          <span class="whypartner-tab-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Right: Bold Spotlight Stage -->
+      <div class="whypartner-stage" aria-live="polite">
+        <div class="whypartner-watermark" id="wp-watermark">01</div>
+
+        <div class="whypartner-stage-inner" id="wp-stage-inner">
+          <div class="whypartner-stage-top">
+            <span class="whypartner-pill" id="wp-tag">Holistic View</span>
+            <span class="whypartner-counter" id="wp-counter">01 / 06</span>
+          </div>
+
+          <h3 class="whypartner-stage-title" id="wp-title">Built around the full picture</h3>
+          <p class="whypartner-stage-desc" id="wp-desc">
+            MEGVICA business solutions consider technology, people, and customer engagement as connected parts of the same business picture.
+          </p>
+
+          <div class="whypartner-points" id="wp-points">
+            <span class="whypartner-point">Connected Strategy</span>
+            <span class="whypartner-point">Aligned Teams</span>
+            <span class="whypartner-point">Unified Execution</span>
+          </div>
+        </div>
+
+        <!-- Bottom Progress Indicator -->
+        <div class="whypartner-progress-wrap">
+          <div class="whypartner-progress-bar" id="wp-progress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
     <!-- Connect With Us Section -->
 <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkax5Cjkb9_GMivqp15u5KnNfYsdg8Tl9cK5rzFGgZSQ&s=10');">
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">Let's create better learning journeys.</h2>
+        <h2 class="connect-with-us-heading">Have a challenge in mind? Let’s solve it together.</h2>
 
-        <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
+        <p class="connect-with-us-description">Tell us what you’re building or solving. We’ll handle it from there.</p>
 
         <button class="connect-with-us-cta">
             <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
