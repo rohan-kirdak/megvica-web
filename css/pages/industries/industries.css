@@ -418,3 +418,9 @@ section.page-hero.industries-hero::after {
         font-size: 14px;
     }
 }
+
+/* Fix FAQ left-column vertical spacing */
+.faq-section-left-container .faq-section-heading h2,
+.faq-section-left-container .faq-section-description {
+    margin: 0;
+}

@@ -1364,3 +1364,9 @@ body.reveal-ready [data-reveal="gallery-card"].is-visible {
     transform: none;
   }
 }
+
+/* Fix FAQ left-column vertical spacing */
+.faq-section-left-container .faq-section-heading h2,
+.faq-section-left-container .faq-section-description {
+    margin: 0;
+}
