@@ -608,11 +608,19 @@ svg {
   /* COMPANY & HR SOLUTIONS: compact anchored popovers */
   .company-menu,
   .hr-menu {
-    left: 0;
     width: 296px;
     max-width: calc(100vw - 32px);
     padding: 12px;
     transform: translateY(8px);
+  }
+
+  .hr-menu {
+    left: 0;
+  }
+
+  .company-menu {
+    left: auto;
+    right: 0;
   }
 
   .nav-item:hover > .company-menu,
