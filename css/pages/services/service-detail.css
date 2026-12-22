@@ -146,28 +146,6 @@
 }
 
 
-@media (max-width: 768px) {
-    .page-hero {
-        min-height: 440px;
-    }
-
-    .page-hero__container {
-        width: calc(100% - 48px);
-    }
-
-    .page-hero__content {
-        padding: 56px 0;
-    }
-
-    .page-hero__content h1 {
-        font-size: clamp(38px, 6vw, 48px);
-    }
-
-    .page-hero__content p {
-        font-size: 16px;
-    }
-}
-
 @media (max-width: 600px) {
     .page-hero {
         min-height: 390px;
@@ -217,7 +195,21 @@
 
 
 @media (max-width: 768px) {
+    .page-hero {
+        min-height: 440px;
+    }
 
+    .page-hero__container {
+        width: calc(100% - 48px);
+    }
+
+    .page-hero__content h1 {
+        font-size: clamp(38px, 6vw, 48px);
+    }
+
+    .page-hero__content p {
+        font-size: 16px;
+    }
 
     .Practical-perpectives {
         flex-direction: column;
