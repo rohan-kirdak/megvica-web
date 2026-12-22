@@ -240,8 +240,8 @@ const HEADER_TEMPLATE = `
                 </svg>
               </span>
               <span class="mega-heading-text">
-                <strong>Company</strong>
-                <small>Who we are &amp; how we work</small>
+                <strong>Who We Are</strong>
+                <small>Know us more &amp; how we work</small>
               </span>
               <span class="mega-heading-arrow" aria-hidden="true">↗</span>
             </a>
