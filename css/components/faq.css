@@ -3,7 +3,7 @@
 .connect-with-us-section {
   width: 100%;
   background-color: var(--color-white);
-  padding: var(--space-16) var(--page-gutter);
+  padding: var(--section-padding);
 }
 
 .faq-section {
@@ -160,53 +160,64 @@
   z-index: 0;
 }
 
-.connect-with-us-content {
-  min-width: 0;
-  width: min(700px, 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-content: baseline;
-  gap: 1rem;
-  position: relative;
-  z-index: 1;
+.connect-with-us-label,
+.connect-with-us-heading,
+.connect-with-us-description {
+    margin: 0;
 }
 
+.connect-with-us-label {
+    line-height: 1.4;
+}
 
-/* =========================================
-   CONNECT WITH US - COMMON VIDEO BACKGROUND
-========================================= */
+.connect-with-us-heading {
+    line-height: 1.22;
+    width: auto;
+    max-width: 100%;
+}
 
-.connect-with-us-section {
+.connect-with-us-description {
+    line-height: 1.6;
+}
+
+.connect-with-us-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  width: min(700px, 100%);
+  position: relative;
+  z-index: 2;
+}
+
+.connect-with-us-section--image {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #071d36;
 }
 
-/* Background video */
-.connect-with-us-video {
+.connect-with-us-image {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    pointer-events: none;
 }
 
-/* Dark gradient overlay */
-.connect-with-us-section::before {
+/* Dark overlay for readable content */
+.connect-with-us-section--image::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: -1;
     background: linear-gradient(
         90deg,
-        rgba(3, 29, 59, 0.88) 0%,
-        rgba(3, 29, 59, 0.65) 45%,
-        rgba(3, 29, 59, 0.20) 100%
+        rgba(5, 13, 36, 0.75) 0%,
+        rgba(5, 13, 36, 0.50) 55%,
+        rgba(5, 13, 36, 0.25) 100%
     );
     pointer-events: none;
 }
@@ -328,11 +339,6 @@
 
 /* Tablet Responsive*/
 @media screen and (max-width: 1024px) {
-  .faq-section,
-  .connect-with-us-section {
-    padding: 55px 45px;
-  }
-
   .faq-section {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -370,6 +376,7 @@
 
   .connect-with-us-content {
     width: 60%;
+    gap: 16px;
   }
 
   .connect-with-us-heading {
@@ -380,11 +387,6 @@
 
 /* Mobile  */
 @media screen and (max-width: 768px) {
-  .faq-section,
-  .connect-with-us-section {
-    padding: 50px 35px;
-  }
-
   .faq-section {
     display: flex;
     flex-direction: column;
@@ -430,7 +432,7 @@
 
   .connect-with-us-content {
     width: 85%;
-    gap: 1rem;
+    gap: 12px;
   }
 
   .connect-with-us-heading {
@@ -446,11 +448,6 @@
 
 /* Small Mobile*/
 @media screen and (max-width: 480px) {
-  .faq-section,
-  .connect-with-us-section {
-    padding: 40px 20px;
-  }
-
   .faq-section {
     gap: 32px;
   }
@@ -501,7 +498,7 @@
 
   .connect-with-us-content {
     width: 100%;
-    gap: 0.85rem;
+    gap: 12px;
   }
 
   .connect-with-us-heading {

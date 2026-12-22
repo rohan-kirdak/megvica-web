@@ -1,6 +1,6 @@
 /* Industry Directory Section */
 .industry-directory {
-    padding: 80px 72px;
+    padding: var(--section-padding);
     background-color: var(--color-white);
 }
 .section-label {
@@ -239,11 +239,17 @@
     .industry-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    section.page-hero.industries-hero::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
 }
 @media (max-width: 640px) {
-    .industry-directory {
-        padding: 48px 24px;
-    }
     .industry-grid {
         grid-template-columns: 1fr;
     }
@@ -266,13 +272,36 @@
         transform: translateY(0);
     }
 }
+
+/* =========================================
+   MAIN INDUSTRIES PAGE - HERO OVERLAY
+========================================= */
+
+section.page-hero.industries-hero::after {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
+    );
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    section.page-hero.industries-hero::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.50) 0%,
+            rgba(5, 13, 36, 0.65) 100%
+        );
+    }
+}
 /* =========================================
    RESPONSIVE DESIGN
    ========================================= */
 
 /* Laptops and smaller desktop screens */
 @media (max-width: 1200px) {
-    .industry-directory,
     .faq-parent-container,
     .cnt-us-parent-container {
         padding-left: 40px;
@@ -381,4 +410,10 @@
     .accordion {
         font-size: 14px;
     }
+}
+
+/* Fix FAQ left-column vertical spacing */
+.faq-section-left-container .faq-section-heading h2,
+.faq-section-left-container .faq-section-description {
+    margin: 0;
 }

@@ -78,6 +78,8 @@
   --container-width: 1320px;
   --page-gutter: 64px;
   --section-space: 80px;
+  --section-inline: max(var(--page-gutter), calc((100% - var(--container-width)) / 2));
+  --section-padding: var(--section-space) var(--section-inline);
   --radius-small: 6px;
   --radius-medium: 8px;
   --radius-card: 16px;
@@ -355,6 +357,20 @@ select:focus-visible {
   outline: none;
   border-color: var(--color-blue-600);
   box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+@keyframes shine {
+  0% {
+    left: -100px;
+  }
+
+  60% {
+    left: 100%;
+  }
+
+  to {
+    left: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

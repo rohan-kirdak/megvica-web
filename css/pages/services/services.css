@@ -58,12 +58,12 @@
 .service-content {
     width: 50%;
     height: 470px;
-    padding: 40px 6%;
+    padding: var(--space-12) var(--page-gutter);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    gap: 14px;
+    gap: var(--space-4);
 }
 .service-content h2,
 .service-content p {
@@ -207,6 +207,15 @@ WHITE BACKGROUND*/
     .service-type a {
         font-size: 13px;
     }
+    
+    section.page-hero:has(.page-hero__video)::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
 }
 /*MOBILE (<= 768px) */
 @media (max-width: 768px) {
@@ -278,15 +287,16 @@ section.page-hero .page-hero__video {
 }
 section.page-hero:has(.page-hero__video)::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 19, 43, 0.88),
-    rgba(7, 19, 43, 0.48)
-  );
-  z-index: 1;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
 }
 section.page-hero:has(.page-hero__video) > .page-hero__container {
   position: relative;

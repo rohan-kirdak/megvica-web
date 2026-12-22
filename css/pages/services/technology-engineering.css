@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
-  padding: 70px 70px;
+  gap: var(--space-12);
+  padding: var(--section-padding);
   background-color: var(--color-white);
 }
 /* LEFT SIDE CONTENT */
@@ -35,7 +35,7 @@
 /* First paragraph ("Software that works...") */
 .prac-description {
   color: #526071;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.45;
   max-width: 460px;
@@ -109,7 +109,7 @@
 }
 /* Industry Directory Section */
 .industry-directory {
-  padding: 80px 60px;
+  padding: var(--section-padding);
   background-color: var(--color-white);
 }
 .section-label {
@@ -339,7 +339,42 @@
     min-height: 340px;
   }
 }
-/*MOBILE*/
+/* BREAKPOINT 1: TABLET / SMALL LAPTOP
+   1024px and below*/
+@media (max-width: 1024px) {
+  .Practical-perpectives {
+    min-height: auto;
+    gap: 32px;
+  }
+  .prac-heading {
+    width: 48%;
+    min-width: 0;
+  }
+  .prac-heading h2 {
+    font-size: 36px;
+  }
+  .prac-description {
+    font-size: 17px;
+  }
+  .prac-image {
+    width: 48%;
+    min-width: 0;
+    height: 380px;
+  }
+  .industry-title {
+    font-size: 40px;
+  }
+  .industry-header {
+    gap: 20px;
+    min-width: 0;
+  }
+  .industry-subtitle {
+    white-space: normal;
+    max-width: 350px;
+  }
+}
+/* BREAKPOINT 2: MOBILE
+   768px and below*/
 @media (max-width: 768px) {
   .industry-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -407,53 +442,6 @@
   .industry-card .arrow-icon {
     font-size: 15px;
   }
-}
-/* BREAKPOINT 1: TABLET / SMALL LAPTOP
-   1024px and below*/
-@media (max-width: 1024px) {
-  .Practical-perpectives {
-    min-height: auto;
-    padding: 56px 36px;
-    gap: 32px;
-  }
-  .prac-heading {
-    width: 48%;
-    min-width: 0;
-  }
-  .prac-heading h2 {
-    font-size: 36px;
-  }
-  .prac-description {
-    font-size: 17px;
-  }
-  .prac-image {
-    width: 48%;
-    min-width: 0;
-    height: 380px;
-  }
-  .industry-directory {
-    padding: 68px 40px;
-  }
-  .industry-title {
-    font-size: 40px;
-  }
-  .industry-header {
-    gap: 20px;
-    min-width: 0;
-  }
-  .industry-subtitle {
-    white-space: normal;
-    max-width: 350px;
-  }
-}
-/* BREAKPOINT 2: MOBILE
-   768px and below*/
-@media (max-width: 768px) {
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: clip;
-  }
   .Practical-perpectives,
   .industry-directory {
     max-width: 100%;
@@ -465,7 +453,6 @@
     flex-direction: column !important;
     align-items: flex-start !important;
     min-height: auto;
-    padding: 48px 24px;
     gap: 32px;
   }
   .prac-heading {

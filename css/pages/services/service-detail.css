@@ -86,6 +86,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
+    font-size: 18px;
 }
 
 .connectedpers1 h2 {
@@ -120,6 +121,7 @@
     margin-bottom: 15px;
 }
 .perspect p{
+    font-size: 18px;
     margin-top: 15px;
     margin-bottom: 15px;
 
@@ -144,28 +146,6 @@
 }
 
 
-@media (max-width: 768px) {
-    .page-hero {
-        min-height: 440px;
-    }
-
-    .page-hero__container {
-        width: calc(100% - 48px);
-    }
-
-    .page-hero__content {
-        padding: 56px 0;
-    }
-
-    .page-hero__content h1 {
-        font-size: clamp(38px, 6vw, 48px);
-    }
-
-    .page-hero__content p {
-        font-size: 16px;
-    }
-}
-
 @media (max-width: 600px) {
     .page-hero {
         min-height: 390px;
@@ -187,7 +167,7 @@
     }
 
     .page-hero__content h1 {
-        margin-bottom: 16px;
+        margin: 0 0 var(--space-16);
         font-size: clamp(34px, 9vw, 44px);
     }
 
@@ -215,7 +195,21 @@
 
 
 @media (max-width: 768px) {
+    .page-hero {
+        min-height: 440px;
+    }
 
+    .page-hero__container {
+        width: calc(100% - 48px);
+    }
+
+    .page-hero__content h1 {
+        font-size: clamp(38px, 6vw, 48px);
+    }
+
+    .page-hero__content p {
+        font-size: 16px;
+    }
 
     .Practical-perpectives {
         flex-direction: column;

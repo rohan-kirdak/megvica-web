@@ -169,34 +169,8 @@ stage.addEventListener('pointerup', e => {
       output: "Workflow Audit & Scope Brief",
       metric: "<strong>100%</strong> Requirements Traceability",
       badge: "01 / AUDIT",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <defs>
-            <clipPath id="stage1Lens">
-              <circle cx="280" cy="158" r="96"/>
-            </clipPath>
-          </defs>
-          <!-- Topographic audit contours (drift slowly horizontally) -->
-          <g class="stg-drift-x">
-            <path d="M-40 120 C80 70, 180 185, 300 115 C420 45, 520 155, 620 105" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
-            <path d="M-40 175 C90 135, 190 230, 310 170 C430 110, 520 210, 620 165" stroke="#00b8f0" stroke-opacity="0.32" stroke-width="1.8"/>
-            <path d="M-40 230 C85 200, 175 270, 305 220 C425 175, 520 250, 620 215" stroke="#7dd3fc" stroke-opacity="0.18" stroke-width="1.2"/>
-          </g>
-          <!-- Magnified insight lens with sweeping radar/aperture reticle -->
-          <g clip-path="url(#stage1Lens)">
-            <circle cx="280" cy="158" r="96" fill="#071936" fill-opacity="0.72"/>
-            <g class="stg-sweep" style="transform-origin:280px 158px">
-              <path d="M280 158 L280 62 A96 96 0 0 1 363 110 Z" fill="#38bdf8" fill-opacity="0.18"/>
-            </g>
-            <circle cx="238" cy="136" r="5" fill="#7dd3fc" class="stg-ping"/>
-            <circle cx="322" cy="182" r="6" fill="#00b8f0" class="stg-ping" style="animation-delay:0.9s"/>
-            <circle cx="294" cy="126" r="4" fill="#e0f2fe" class="stg-ping" style="animation-delay:1.7s"/>
-          </g>
-          <circle cx="280" cy="158" r="96" stroke="#38bdf8" stroke-width="1.8"/>
-          <path d="M280 46 V72 M280 244 V270 M168 158 H194 M366 158 H392" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.5"/>
-          <text x="58" y="64" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.18em">AUDIT LENS · 01</text>
-          <text x="404" y="268" fill="#bae6fd" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">ROOT CAUSE LOCKED</text>
-        </svg>`
+      image: "/assets/images/home/Discover.jpg",
+      alt: "MEGVICA discovery stage workflow audit and business requirements mapping"
     },
     {
       title: "Strategize",
@@ -205,24 +179,8 @@ stage.addEventListener('pointerup', e => {
       output: "Architecture & Delivery Roadmap",
       metric: "<strong>4</strong> Sprint Milestones Mapped",
       badge: "02 / BLUEPRINT",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Drafting baseline & sliding caliper bar -->
-          <line x1="64" y1="238" x2="496" y2="238" stroke="#38bdf8" stroke-opacity="0.28"/>
-          <g class="stg-caliper">
-            <line x1="190" y1="48" x2="190" y2="254" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="4 4"/>
-            <polygon points="190,42 184,54 196,54" fill="#38bdf8"/>
-          </g>
-          <!-- Stepped architectural strata (reveal upward like blueprints stacking) -->
-          <rect x="84" y="186" width="144" height="44" rx="6" fill="#091f42" stroke="#38bdf8" stroke-opacity="0.45" class="stg-rise"/>
-          <text x="102" y="213" fill="#bae6fd" font-family="Inter,sans-serif" font-size="12" font-weight="600">01 · Foundation</text>
-
-          <rect x="176" y="138" width="172" height="44" rx="6" fill="#0c2a59" stroke="#00b8f0" stroke-opacity="0.65" class="stg-rise" style="animation-delay:0.25s"/>
-          <text x="194" y="165" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="12" font-weight="600">02 · Core Modules</text>
-
-          <rect x="274" y="90" width="196" height="44" rx="6" fill="#0f3670" stroke="#38bdf8" class="stg-rise" style="animation-delay:0.5s"/>
-          <text x="292" y="117" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">03 · Scale &amp; Launch</text>
-        </svg>`
+      image: "/assets/images/home/Strategize.jpg",
+      alt: "MEGVICA strategize stage architecture planning and milestone roadmap"
     },
     {
       title: "Design",
@@ -231,28 +189,8 @@ stage.addEventListener('pointerup', e => {
       output: "Figma UI Kit & Interactive Prototype",
       metric: "<strong>WCAG AA</strong> Contrast Verified",
       badge: "03 / DESIGN SYSTEM",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Fanning design tokens / swatches (springy pendulum settle) -->
-          <g class="stg-fan-left" style="transform-origin:165px 235px">
-            <rect x="95" y="76" width="140" height="168" rx="14" fill="#071936" stroke="#38bdf8" stroke-opacity="0.4"/>
-            <text x="115" y="128" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="42" font-weight="700">Aa</text>
-            <rect x="115" y="156" width="96" height="8" rx="4" fill="#38bdf8" fill-opacity="0.5"/>
-            <rect x="115" y="176" width="64" height="8" rx="4" fill="#7dd3fc" fill-opacity="0.35"/>
-          </g>
-          <g class="stg-fan-right" style="transform-origin:395px 235px">
-            <rect x="315" y="88" width="156" height="156" rx="14" fill="#0b2652" stroke="#00b8f0"/>
-            <circle cx="356" cy="134" r="16" fill="#0284c7"/>
-            <circle cx="398" cy="134" r="16" fill="#00b8f0"/>
-            <circle cx="440" cy="134" r="16" fill="#bae6fd"/>
-            <rect x="340" y="178" width="106" height="34" rx="17" fill="#06142b" stroke="#38bdf8" stroke-opacity="0.6"/>
-            <circle cx="428" cy="195" r="10" fill="#38bdf8" class="stg-toggle-thumb"/>
-          </g>
-          <!-- Bezier handle curve connecting the two token cards -->
-          <path d="M235 160 C268 110, 282 210, 315 160" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="4 4" class="stg-dash-march"/>
-          <circle cx="235" cy="160" r="4" fill="#38bdf8"/>
-          <circle cx="315" cy="160" r="4" fill="#38bdf8"/>
-        </svg>`
+      image: "/assets/images/home/Design.jpg",
+      alt: "MEGVICA design stage UI kit, wireframes, and interactive prototype"
     },
     {
       title: "Develop",
@@ -261,26 +199,8 @@ stage.addEventListener('pointerup', e => {
       output: "Versioned Production Codebase",
       metric: "<strong>Zero</strong> Vendor Lock-In",
       badge: "04 / ENGINEERING",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Interlocking precision gears / code blocks (counter-rotating, NOT generic pulse rings) -->
-          <g class="stg-gear-cw" style="transform-origin:195px 162px">
-            <circle cx="195" cy="162" r="54" stroke="#38bdf8" stroke-width="12" stroke-dasharray="14 10"/>
-            <circle cx="195" cy="162" r="26" fill="#081a38" stroke="#7dd3fc" stroke-width="2"/>
-          </g>
-          <g class="stg-gear-ccw" style="transform-origin:326px 128px">
-            <circle cx="326" cy="128" r="38" stroke="#00b8f0" stroke-width="10" stroke-dasharray="11 8"/>
-            <circle cx="326" cy="128" r="16" fill="#0a234a" stroke="#e0f2fe" stroke-width="2"/>
-          </g>
-          <!-- Live streaming code lines beside the assembly -->
-          <g class="stg-code-stream">
-            <rect x="382" y="176" width="116" height="7" rx="3.5" fill="#38bdf8"/>
-            <rect x="398" y="194" width="84" height="7" rx="3.5" fill="#7dd3fc" opacity="0.75"/>
-            <rect x="398" y="212" width="102" height="7" rx="3.5" fill="#0284c7"/>
-            <rect x="382" y="230" width="64" height="7" rx="3.5" fill="#bae6fd" opacity="0.5"/>
-          </g>
-          <text x="64" y="64" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">MODULAR BUILD · v2.4</text>
-        </svg>`
+      image: "/assets/images/home/Develop.jpg",
+      alt: "MEGVICA develop stage modular software engineering and integrations"
     },
     {
       title: "Validate",
@@ -289,33 +209,8 @@ stage.addEventListener('pointerup', e => {
       output: "QA Report & Security Sign-Off",
       metric: "<strong>99.4%</strong> Automated Check Pass",
       badge: "05 / QUALITY",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Unique: Dual-axis oscilloscope / telemetry waveform + precision reticle sweep -->
-          <rect x="52" y="48" width="456" height="218" rx="16" fill="#06142b" stroke="#38bdf8" stroke-opacity="0.28"/>
-          <!-- Horizontal verification lanes -->
-          <line x1="76" y1="104" x2="484" y2="104" stroke="#38bdf8" stroke-opacity="0.14"/>
-          <line x1="76" y1="158" x2="484" y2="158" stroke="#38bdf8" stroke-opacity="0.14"/>
-          <line x1="76" y1="212" x2="484" y2="212" stroke="#38bdf8" stroke-opacity="0.14"/>
-          <!-- Animated waveform draw-in -->
-          <path
-            d="M76 158 L148 158 L174 96 L204 214 L234 128 L258 164 L348 164 L372 116 L396 164 L484 164"
-            stroke="#00b8f0"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="stg-ecg-draw"
-          />
-          <!-- Vertical laser probe sliding across checks -->
-          <g class="stg-probe">
-            <line x1="0" y1="62" x2="0" y2="252" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <circle cx="0" cy="158" r="5" fill="#ffffff"/>
-          </g>
-          <!-- Corner status readouts (clean, no floating pill badges) -->
-          <text x="76" y="82" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">LATENCY 18ms</text>
-          <text x="232" y="82" fill="#bae6fd" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">A11Y AA+</text>
-          <text x="366" y="82" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">CVE 0</text>
-        </svg>`
+      image: "/assets/images/home/Validate.jpg",
+      alt: "MEGVICA validate stage quality assurance, accessibility, and security testing"
     },
     {
       title: "Deploy",
@@ -324,20 +219,8 @@ stage.addEventListener('pointerup', e => {
       output: "Zero-Downtime Production Release",
       metric: "<strong>CI/CD</strong> Automated Rollback",
       badge: "06 / PIPELINE",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Release packets launching along an arc into production -->
-          <path d="M72 238 C185 238, 255 96, 488 86" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
-          <g class="stg-packet" style="offset-path: path('M72 238 C185 238, 255 96, 488 86');">
-            <rect x="-18" y="-10" width="36" height="20" rx="6" fill="#00b8f0"/>
-            <text x="0" y="4" text-anchor="middle" fill="#041024" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9" font-weight="700">v2.4</text>
-          </g>
-          <!-- Production horizon bar -->
-          <rect x="360" y="198" width="144" height="58" rx="10" fill="#0b2854" stroke="#38bdf8"/>
-          <circle cx="386" cy="227" r="6" fill="#38bdf8" class="stg-ping"/>
-          <text x="404" y="223" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">PROD ACTIVE</text>
-          <text x="404" y="241" fill="#7dd3fc" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">0ms DROP</text>
-        </svg>`
+      image: "/assets/images/home/Deploy.jpg",
+      alt: "MEGVICA deploy stage automated CI/CD release and telemetry"
     },
     {
       title: "Support",
@@ -346,21 +229,8 @@ stage.addEventListener('pointerup', e => {
       output: "SLA Monitoring & Growth Roadmap",
       metric: "<strong>24/7</strong> Uptime Telemetry",
       badge: "07 / EVOLVE",
-      svg: `
-        <svg viewBox="0 0 560 315" fill="none" aria-hidden="true">
-          <!-- Rising equalizer / telemetry bars with organic phase stagger -->
-          <g class="stg-bars" fill="#38bdf8">
-            <rect x="92" y="150" width="24" height="106" rx="6" fill-opacity="0.35" class="stg-bar" style="--h:0.65; animation-delay:0s"/>
-            <rect x="144" y="120" width="24" height="136" rx="6" fill-opacity="0.5" class="stg-bar" style="--h:0.85; animation-delay:0.15s"/>
-            <rect x="196" y="140" width="24" height="116" rx="6" fill-opacity="0.65" class="stg-bar" style="--h:0.72; animation-delay:0.3s"/>
-            <rect x="248" y="96" width="24" height="160" rx="6" fill-opacity="0.8" class="stg-bar" style="--h:0.95; animation-delay:0.45s"/>
-            <rect x="300" y="112" width="24" height="144" rx="6" fill="#00b8f0" class="stg-bar" style="--h:0.88; animation-delay:0.6s"/>
-            <rect x="352" y="84" width="24" height="172" rx="6" fill="#38bdf8" class="stg-bar" style="--h:1; animation-delay:0.75s"/>
-          </g>
-          <line x1="68" y1="256" x2="492" y2="256" stroke="#7dd3fc" stroke-opacity="0.4"/>
-          <text x="404" y="122" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="24" font-weight="700">99.99%</text>
-          <text x="404" y="144" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="11" letter-spacing="0.12em">SLA CONTINUITY</text>
-        </svg>`
+      image: "/assets/images/home/Support.jpg",
+      alt: "MEGVICA support stage SLA monitoring and continuous platform evolution"
     }
   ];
 
@@ -390,7 +260,13 @@ stage.addEventListener('pointerup', e => {
   function renderVisual(stage) {
     stageVisual.innerHTML = `
       <span class="process-visual-badge">${stage.badge}</span>
-      ${stage.svg}
+      <img
+        class="process-stage-image"
+        src="${stage.image}"
+        alt="${stage.alt}"
+        loading="eager"
+        decoding="async"
+      />
       <div class="process-visual-metric">${stage.metric}</div>
       <div class="process-scanline" aria-hidden="true"></div>
     `;
@@ -501,6 +377,7 @@ stage.addEventListener('pointerup', e => {
   selectStage(1, true);
 })();
 
+
 /* ============================================================
    SUB-SECTION 2: PARTNERS (#partners) — SPOTLIGHT, TILT & REVEAL
    ============================================================ */
@@ -568,6 +445,7 @@ stage.addEventListener('pointerup', e => {
     cards.forEach((c) => observer.observe(c));
   }
 })();
+
 
 /* ============================================================
    BACKGROUND VIDEO HELPER — Muted autoplay & tab pause
