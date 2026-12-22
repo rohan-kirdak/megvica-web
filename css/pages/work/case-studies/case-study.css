@@ -373,7 +373,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #07132b;
+    background-color: var(--color-navy-900);
 }
 
 /* Background video */
