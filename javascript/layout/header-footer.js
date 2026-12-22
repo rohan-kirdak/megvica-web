@@ -350,9 +350,44 @@ function renderReusableFooter() {
   footer.innerHTML = FOOTER_TEMPLATE;
 }
 
+function initializeScrollTopButton() {
+  if (document.querySelector(".scroll-top-btn")) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "scroll-top-btn";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.setAttribute("title", "Back to top");
+  btn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  `;
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("is-visible", window.scrollY > 200);
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  });
+}
+
 function initializeNavigation() {
   renderReusableHeader();
   renderReusableFooter();
+  initializeScrollTopButton();
 
   const header = document.querySelector(".site-header");
   const menuToggle = document.querySelector(".menu-toggle");
