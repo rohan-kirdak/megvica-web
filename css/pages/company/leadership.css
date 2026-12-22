@@ -14,6 +14,7 @@
   /* Scoped leader motion tokens */
   --leader-cyan: #38bdf8;
   --leader-blue: #0077ff;
+  --leader-navy: #07142c;
   --leader-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -28,7 +29,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
   color: var(--color-text-primary);
   background-color: var(--color-bg-page);
 }
@@ -39,26 +40,32 @@ body {
 
 .directors-section {
   width: 100%;
-  padding: clamp(50px, 7vw, 105px) clamp(20px, 5vw, 96px);
+  padding: clamp(56px, 7vw, 108px) clamp(20px, 4vw, 48px);
   background-color: var(--color-bg-section);
 }
 
 .directors-header {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  max-width: 1440px;
-  margin: 0 auto 55px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 56px);
+  max-width: none;
+  width: 100%;
+  margin: 0 0 clamp(48px, 6vw, 80px);
+  padding-left: 22px;
+}
+
+.directors-header .directors-heading {
+  padding-left: 0;
 }
 
 .section-label {
-  display: block;
-  margin: 0;
+  display: inline-block;
+  margin: 0 0 10px;
   color: var(--color-brand-accent);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.14em;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -66,86 +73,75 @@ body {
 .directors-heading h1 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(30px, 4vw, 55px);
+  font-size: clamp(30px, 4vw, 48px);
   font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -1.3px;
+  letter-spacing: -0.025em;
 }
 
 .directors-intro {
   max-width: 480px;
   margin: 0 0 0 auto;
+  padding-right: clamp(0px, 4vw, 48px);
   color: var(--color-text-secondary);
-  font-size: clamp(16px, 1.4vw, 20px);
+  font-size: clamp(15px, 1.25vw, 17px);
   font-weight: 400;
   line-height: 1.7;
 }
 
 /* =====================================================
-   03. DIRECTOR PROFILE LAYOUT
+   03. STACKED OVERLAPPING DIRECTOR CARDS (DIAGRAM LAYOUT)
 ===================================================== */
 
 .director-profile {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  grid-template-columns: 310px minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(40px, 7vw, 110px);
-  max-width: 1440px;
-  margin: 0 auto;
+  max-width: 1120px;
+  margin: 0 auto clamp(56px, 7vw, 96px);
+  padding-top: 24px;
+  padding-bottom: 24px;
 }
 
-.director-profile-first {
-  margin-bottom: clamp(60px, 7vw, 100px);
+.director-profile:last-child {
+  margin-bottom: 0;
 }
 
-.director-profile-second {
-  margin-top: 0;
-}
-
-/* =====================================================
-   04. DIRECTOR IMAGE & MOTION
-===================================================== */
-
+/* Portrait: sits on the left, overlaps into the bio panel */
 .director-image {
   position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
   width: 100%;
-  max-width: 430px;
-  aspect-ratio: 0.85 / 1;
+  aspect-ratio: 3 / 4;
+  border-radius: 28px;
   overflow: hidden;
-  border-radius: 14px;
-  box-shadow: 0 18px 42px rgba(23, 38, 59, 0.12);
-  border: 1px solid rgba(57, 121, 189, 0.22);
+  background: linear-gradient(155deg, #e0f2fe 0%, #dbeafe 100%);
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 24px 54px -14px rgba(7, 20, 44, 0.28),
+    0 0 0 6px var(--color-bg-section);
   transition:
-    box-shadow 0.5s var(--leader-ease),
-    border-color 0.5s var(--leader-ease);
+    transform 0.55s var(--leader-ease),
+    box-shadow 0.55s var(--leader-ease),
+    border-color 0.45s var(--leader-ease);
 }
 
-/* Subtle cyan rim sheen on hover */
 .director-image::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.28) 0%,
+    165deg,
+    rgba(56, 189, 248, 0.16) 0%,
     transparent 45%,
-    rgba(0, 119, 255, 0.18) 100%
+    rgba(7, 20, 44, 0.22) 100%
   );
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s var(--leader-ease);
-}
-
-.director-image:hover {
-  border-color: rgba(56, 189, 248, 0.65);
-  box-shadow:
-    0 24px 56px rgba(0, 119, 255, 0.22),
-    0 0 0 1px rgba(56, 189, 248, 0.25);
-}
-
-.director-image:hover::after {
-  opacity: 1;
 }
 
 .director-photo {
@@ -153,20 +149,15 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  transform-origin: 50% 20%;
+  object-position: 50% 12%;
+  transform-origin: 50% 18%;
   will-change: transform;
-  animation: leaderKenBurns 14s ease-in-out infinite alternate;
-  transition: transform 0.65s var(--leader-ease);
+  animation: leaderKenBurns 15s ease-in-out infinite alternate;
+  transition: transform 0.7s var(--leader-ease);
 }
 
 .director-profile-second .director-photo {
-  animation-delay: -7s;
-}
-
-.director-image:hover .director-photo {
-  animation-play-state: paused;
-  transform: scale(1.07) translateY(-6px);
+  animation-delay: -7.5s;
 }
 
 @keyframes leaderKenBurns {
@@ -174,24 +165,66 @@ body {
     transform: scale(1.01) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.07) translate3d(0, -1.8%, 0);
+    transform: scale(1.05) translate3d(0, -1.2%, 0);
   }
 }
 
-/* =====================================================
-   05. DIRECTOR INFORMATION & STAGGERED TRANSITIONS
-===================================================== */
-
+/* Bio panel: wider rounded card overlapping behind the portrait */
 .director-information {
-  width: 100%;
-  max-width: 520px;
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-left: 145px;
+  padding: clamp(32px, 4vw, 52px) clamp(32px, 4.5vw, 60px) clamp(32px, 4vw, 52px) 215px;
+  border-radius: 36px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(56, 189, 248, 0.1), transparent 60%),
+    var(--color-bg-page);
+  border: 1px solid rgba(23, 38, 59, 0.09);
+  box-shadow:
+    0 24px 64px -20px rgba(23, 38, 59, 0.14),
+    0 6px 20px rgba(23, 38, 59, 0.05);
+  transition:
+    transform 0.5s var(--leader-ease),
+    box-shadow 0.5s var(--leader-ease),
+    border-color 0.45s var(--leader-ease);
 }
+
+.director-profile:hover .director-image {
+  transform: translateY(-6px);
+  border-color: var(--leader-cyan);
+  box-shadow:
+    0 30px 64px -14px rgba(0, 119, 255, 0.28),
+    0 0 0 6px var(--color-bg-section);
+}
+
+.director-profile:hover .director-image::after {
+  opacity: 1;
+}
+
+.director-profile:hover .director-photo {
+  animation-play-state: paused;
+  transform: scale(1.06);
+}
+
+.director-profile:hover .director-information {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 30px 72px -20px rgba(0, 119, 255, 0.18),
+    0 8px 24px rgba(23, 38, 59, 0.07);
+}
+
+/* =====================================================
+   04. TYPOGRAPHY & DIVIDER
+===================================================== */
 
 .director-heading-group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 6px;
 }
 
 .director-heading-group .section-label,
@@ -200,151 +233,141 @@ body {
 .director-heading-group .director-role {
   margin: 0;
   padding: 0;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .director-name,
 .director-information h2 {
-  margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(26px, 3vw, 36px);
+  font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.02em;
 }
 
 .director-role {
-  display: block;
-  margin: 0;
   color: var(--color-brand-accent);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 1.4;
 }
 
-/* Animated cyan divider rule */
 .director-divider {
   width: 100%;
   height: 2px;
-  margin: 18px 0;
-  background: linear-gradient(90deg, var(--leader-blue), var(--leader-cyan), transparent);
+  margin: 18px 0 20px;
+  background: linear-gradient(90deg, var(--leader-blue), var(--leader-cyan), rgba(23, 38, 59, 0.08));
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.8s var(--leader-ease) 0.22s;
+  transform: scaleX(0.28);
+  transition: transform 0.8s var(--leader-ease) 0.2s;
 }
 
 .director-description {
-  margin: 0 0 14px;
-  color: var(--color-text-secondary);
-  font-size: clamp(15px, 1.2vw, 18px);
-  font-weight: 400;
-  line-height: 1.75;
-}
-
-.director-note {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height: 1.8;
 }
 
-/* Reveal states (only active when JS adds .leader-motion-ready) */
+/* =====================================================
+   05. SCROLL REVEAL STATES
+===================================================== */
+
 .leader-motion-ready .director-image,
-.leader-motion-ready .director-heading-group .section-label,
-.leader-motion-ready .director-heading-group .director-name,
-.leader-motion-ready .director-heading-group .director-role,
-.leader-motion-ready .director-description {
+.leader-motion-ready .director-information {
   opacity: 0;
   transition:
-    opacity 0.75s var(--leader-ease),
-    transform 0.75s var(--leader-ease);
+    opacity 0.78s var(--leader-ease),
+    transform 0.78s var(--leader-ease);
 }
 
 .leader-motion-ready .director-image {
-  transform: translate3d(-28px, 18px, 0) scale(0.98);
+  transform: translate3d(-28px, 18px, 0);
 }
 
-.leader-motion-ready .director-profile-second .director-image {
-  transform: translate3d(28px, 18px, 0) scale(0.98);
-}
-
-.leader-motion-ready .director-heading-group .section-label,
-.leader-motion-ready .director-heading-group .director-name,
-.leader-motion-ready .director-heading-group .director-role,
-.leader-motion-ready .director-description {
-  transform: translate3d(24px, 0, 0);
-}
-
-.leader-motion-ready .director-profile-second .director-heading-group .section-label,
-.leader-motion-ready .director-profile-second .director-heading-group .director-name,
-.leader-motion-ready .director-profile-second .director-heading-group .director-role,
-.leader-motion-ready .director-profile-second .director-description {
-  transform: translate3d(-24px, 0, 0);
+.leader-motion-ready .director-information {
+  transform: translate3d(28px, 18px, 0);
 }
 
 .leader-motion-ready .director-profile.is-revealed .director-image,
-.leader-motion-ready .director-profile.is-revealed .director-heading-group .section-label,
-.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-name,
-.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-role,
-.leader-motion-ready .director-profile.is-revealed .director-description {
+.leader-motion-ready .director-profile.is-revealed .director-information,
+.leader-motion-ready .director-profile.is-visible .director-image,
+.leader-motion-ready .director-profile.is-visible .director-information {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
-.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-name {
-  transition-delay: 0.08s;
+.leader-motion-ready .director-profile.is-revealed .director-information,
+.leader-motion-ready .director-profile.is-visible .director-information {
+  transition-delay: 0.12s;
 }
 
-.leader-motion-ready .director-profile.is-revealed .director-heading-group .director-role {
-  transition-delay: 0.16s;
-}
-
-.leader-motion-ready .director-profile.is-revealed .director-divider {
+.leader-motion-ready .director-profile.is-revealed .director-divider,
+.leader-motion-ready .director-profile.is-visible .director-divider,
+.director-profile:hover .director-divider {
   transform: scaleX(1);
 }
 
-.leader-motion-ready .director-profile.is-revealed .director-description {
-  transition-delay: 0.28s;
-}
-
 /* =====================================================
-   06. HERO SECTION (IF USED ON PAGE)
+   06. RESPONSIVE & REDUCED MOTION
 ===================================================== */
 
-.leadership-hero {
-  min-height: 540px;
-  padding: clamp(40px, 6vw, 75px) clamp(20px, 5vw, 96px);
+@media (max-width: 900px) {
+  .directors-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+    padding-left: 0;
+  }
+
+  .directors-header .directors-heading {
+    padding-left: 0;
+  }
+
+  .directors-intro {
+    margin-left: 0;
+    max-width: 100%;
+    padding-right: 0;
+  }
+
+  .director-profile {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .director-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(300px, 76%);
+    margin: 0 auto;
+    box-shadow: 0 20px 44px -14px rgba(7, 20, 44, 0.25);
+  }
+
+  .director-information {
+    grid-column: 1;
+    grid-row: 2;
+    margin-left: 0;
+    margin-top: -64px;
+    padding: 88px 24px 28px;
+    border-radius: 24px;
+  }
 }
 
-.leadership-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 24px;
-  font-size: 13px;
+@media (max-width: 576px) {
+  .directors-header .directors-heading {
+    padding-left: 0;
+  }
 }
 
-.leadership-hero-heading {
-  margin: 0 0 18px;
-  font-size: clamp(34px, 5.5vw, 68px);
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-}
+@media (max-width: 480px) {
+  .director-image {
+    border-radius: 20px;
+  }
 
-.leadership-hero-description {
-  max-width: 750px;
-  font-size: clamp(15px, 1.5vw, 18px);
-  line-height: 1.6;
+  .director-information {
+    margin-top: -56px;
+    padding: 76px 20px 24px;
+  }
 }
-
-.leadership-hero-image {
-  object-position: center;
-}
-
-/* =====================================================
-   07. RESPONSIVE & REDUCED MOTION
-===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .director-photo {
@@ -352,74 +375,10 @@ body {
   }
 
   .leader-motion-ready .director-image,
-  .leader-motion-ready .director-heading-group .section-label,
-  .leader-motion-ready .director-heading-group .director-name,
-  .leader-motion-ready .director-heading-group .director-role,
-  .leader-motion-ready .director-description,
-  .leader-motion-ready .director-divider {
+  .leader-motion-ready .director-information,
+  .director-divider {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .directors-header {
-    gap: 24px;
-    margin-bottom: 45px;
-  }
-
-  .director-profile {
-    column-gap: 36px;
-  }
-
-  .director-image {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .directors-header {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 40px;
-  }
-
-  .directors-intro {
-    margin-left: 0;
-    max-width: 100%;
-  }
-
-  .director-profile {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .director-profile-second .director-image {
-    order: 1;
-  }
-
-  .director-profile-second .director-information {
-    order: 2;
-  }
-
-  .director-image {
-    max-width: 480px;
-    aspect-ratio: 1 / 0.9;
-  }
-
-  .director-information {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .leadership-hero {
-    min-height: 400px;
-  }
-
-  .director-image {
-    aspect-ratio: 0.95 / 1;
-    border-radius: 10px;
   }
 }
