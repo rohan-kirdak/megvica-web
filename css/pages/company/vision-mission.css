@@ -536,7 +536,7 @@
   width: 100%;
   background-color: var(--color-navy-900);
   color: var(--color-text-white, var(--color-white));
-  padding: 70px;
+  padding: var(--section-padding);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -568,7 +568,7 @@
 
 .mission-container {
   width: 100%;
-  max-width: 1800px;
+  max-width: var(--container-width);
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -736,7 +736,7 @@
   background-size: 200% 200%;
   animation: vmSoftGradient 12s ease-in-out infinite alternate;
   color: var(--color-text-white);
-  padding: 70px;
+  padding: var(--section-padding);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -879,7 +879,7 @@
 
   .mission-section,
   .mission-section-hr-consulting {
-    padding: 50px 40px;
+    padding: var(--section-padding);
   }
 
   .mission-header {
@@ -927,7 +927,7 @@
 
   .mission-section,
   .mission-section-hr-consulting {
-    padding: 40px 20px;
+    padding: var(--section-padding);
   }
 
   .mission-header {
