@@ -197,8 +197,8 @@
 .page-hero .section-bg-overlay {
   background: linear-gradient(
     180deg,
-    rgba(5, 13, 34, 0.55),
-    rgba(5, 13, 34, 0.78)
+    #284fb152,
+    rgba(52, 87, 177, 0.438)
   );
 }
 
@@ -375,7 +375,7 @@
 
 .vision-description {
   color: var(--color-text-body);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.8;
   margin-top: 20px;
 }
@@ -912,7 +912,7 @@
   }
 
   .vision-description {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .vision-image-wrapper {

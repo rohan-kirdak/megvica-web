@@ -25,85 +25,9 @@ const HEADER_TEMPLATE = `
     >
       <a class="nav-link" href="/index.html">Home</a>
 
-      <!-- COMPANY -->
-      <div class="nav-item has-mega-menu">
-        <div class="nav-trigger-group">
-          <a class="nav-link nav-trigger-link" href="/pages/company/company.html">Company</a>
-          <button
-            class="nav-link nav-trigger"
-            type="button"
-            aria-label="Toggle Company menu"
-            aria-expanded="false"
-          >
-            <span class="chevron" aria-hidden="true"></span>
-          </button>
-        </div>
+      
 
-        <div class="mega-menu company-menu">
-          <div class="mega-column">
-            <a class="mega-heading-link" href="/pages/company/company.html">
-              <span class="mega-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                  <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path>
-                </svg>
-              </span>
-              <span class="mega-heading-text">
-                <strong>Who We Are</strong>
-                <small>Know us more &amp; how we work</small>
-              </span>
-              <span class="mega-heading-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="mega-links">
-              <a href="/pages/company/company.html">About</a>
-              <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-              <a href="/pages/company/leadership.html">Leadership</a>
-              <a href="/pages/company/why-partner.html">Why Partner</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- HR SOLUTIONS -->
-      <div class="nav-item has-mega-menu">
-        <div class="nav-trigger-group">
-          <a class="nav-link nav-trigger-link" href="/pages/services/people-consulting/people-consulting.html">HR Solutions</a>
-          <button
-            class="nav-link nav-trigger"
-            type="button"
-            aria-label="Toggle HR Solutions menu"
-            aria-expanded="false"
-          >
-            <span class="chevron" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="mega-menu hr-menu">
-          <div class="mega-column">
-            <a class="mega-heading-link" href="/pages/services/people-consulting/people-consulting.html">
-              <span class="mega-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </span>
-              <span class="mega-heading-text">
-                <strong>People &amp; Consulting</strong>
-                <small>HR strategy, HRMS &amp; workflows</small>
-              </span>
-              <span class="mega-heading-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="mega-links">
-              <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
-              <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
-              <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      
       <!-- TECH SOLUTIONS -->
       <div class="nav-item has-mega-menu">
         <div class="nav-trigger-group">
@@ -138,11 +62,12 @@ const HEADER_TEMPLATE = `
               <a href="/pages/services/technology-engineering/custom-software.html">Custom Software</a>
               <a href="/pages/services/technology-engineering/erp-crm.html">ERP &amp; CRM</a>
               <a href="/pages/services/technology-engineering/web-development.html">Web Development</a>
-              <a href="/pages/services/technology-engineering/ai.html">Artificial Intelligence</a>
               <a href="/pages/services/technology-engineering/mobile-apps.html">Mobile Apps</a>
               <a href="/pages/services/technology-engineering/e-commerce.html">E-commerce</a>
+              <a href="/pages/services/technology-engineering/ai.html">Artificial Intelligence</a>
               <a href="/pages/services/technology-engineering/cyber-security.html">Cyber Security</a>
               <a href="/pages/services/technology-engineering/automation-integrations.html">Automation &amp; Integrations</a>
+
             </div>
           </div>
 
@@ -197,6 +122,47 @@ const HEADER_TEMPLATE = `
         </div>
       </div>
 
+      <!-- HR SOLUTIONS -->
+      <div class="nav-item has-mega-menu">
+        <div class="nav-trigger-group">
+          <a class="nav-link nav-trigger-link" href="/pages/services/people-consulting/people-consulting.html">HR Solutions</a>
+          <button
+            class="nav-link nav-trigger"
+            type="button"
+            aria-label="Toggle HR Solutions menu"
+            aria-expanded="false"
+          >
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="mega-menu hr-menu">
+          <div class="mega-column">
+            <a class="mega-heading-link" href="/pages/services/people-consulting/people-consulting.html">
+              <span class="mega-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span class="mega-heading-text">
+                <strong>People &amp; Consulting</strong>
+                <small>HR strategy, HRMS &amp; workflows</small>
+              </span>
+              <span class="mega-heading-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="mega-links">
+              <a href="/pages/services/people-consulting/hr-consulting.html">HR Consulting</a>
+              <a href="/pages/services/people-consulting/hrms.html">HRMS</a>
+              <a href="/pages/services/people-consulting/employee-workflows.html">Employee Workflows</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
       <!-- INDUSTRIES -->
       <div class="nav-item has-mega-menu">
         <div class="nav-trigger-group">
@@ -246,15 +212,52 @@ const HEADER_TEMPLATE = `
       <!-- OUR WORK -->
       <a class="nav-link" href="/pages/work/our-work.html">Our Work</a>
 
+      <!-- CAREERS -->
+      <a class="nav-link" href="/pages/careers/careers.html">Careers</a>
+
+
+      <!-- COMPANY -->
+      <div class="nav-item has-mega-menu">
+        <div class="nav-trigger-group">
+          <a class="nav-link nav-trigger-link" href="/pages/company/company.html">Company</a>
+          <button
+            class="nav-link nav-trigger"
+            type="button"
+            aria-label="Toggle Company menu"
+            aria-expanded="false"
+          >
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="mega-menu company-menu">
+          <div class="mega-column">
+            <a class="mega-heading-link" href="/pages/company/company.html">
+              <span class="mega-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                  <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path>
+                </svg>
+              </span>
+              <span class="mega-heading-text">
+                <strong>Company</strong>
+                <small>Who we are &amp; how we work</small>
+              </span>
+              <span class="mega-heading-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="mega-links">
+              <a href="/pages/company/company.html">About</a>
+              <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
+              <a href="/pages/company/leadership.html">Leadership</a>
+              <a href="/pages/company/why-partner.html">Why Partner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- LET'S TALK -->
       <a class="header-cta" href="/pages/contact/contact-us.html">
-      Let's Talk
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path fill-rule="evenodd"
-            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
-            clip-rule="evenodd">
-        </path>
-      </svg>
+        Let's Talk <span>↗</span>
       </a>
     </nav>
   </div>
