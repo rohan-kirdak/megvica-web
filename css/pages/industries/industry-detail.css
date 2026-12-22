@@ -10,7 +10,7 @@
 
 .industry-journey {
     width: 100%;
-    padding-block: 88px;
+    padding-block: var(--section-space);
     background: var(--color-bg-primary);
 }
 
@@ -117,7 +117,7 @@
 
 .industry-scenario {
     width: 100%;
-    padding-block: 88px 100px;
+    padding-block: var(--section-space);
 
     background: var(--color-bg-secondary);
 }

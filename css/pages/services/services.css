@@ -58,12 +58,12 @@
 .service-content {
     width: 50%;
     height: 470px;
-    padding: 40px 6%;
+    padding: var(--space-12) var(--page-gutter);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    gap: 14px;
+    gap: var(--space-4);
 }
 .service-content h2,
 .service-content p {

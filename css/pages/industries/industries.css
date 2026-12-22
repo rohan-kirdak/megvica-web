@@ -1,6 +1,6 @@
 /* Industry Directory Section */
 .industry-directory {
-    padding: 80px 72px;
+    padding: var(--section-padding);
     background-color: var(--color-white);
 }
 .section-label {
