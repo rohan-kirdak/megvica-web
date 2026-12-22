@@ -37,7 +37,7 @@ body {
 
 .cnt-us-form-section, .cnt-us-faq-section {
     width: 100%;
-    padding: 70px 70px;
+    padding: var(--section-padding);
     background-color: var(--white);
 }
 
@@ -47,7 +47,7 @@ body {
 
 /*Form section CSS*/
 .cnt-us-form-section {
-    max-width: 1728px;
+    max-width: none;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -245,19 +245,14 @@ body {
     background-image: none;
 }
 
-.page-hero--video::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-
+/* Contact Us - Single balanced hero overlay */
+.page-hero--video::after {
     background: linear-gradient(
         90deg,
-        rgba(7, 19, 43, 0.88),
-        rgba(7, 19, 43, 0.48)
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
     );
-
-    pointer-events: none;
 }
 
 .page-hero__video {
@@ -275,6 +270,29 @@ body {
 .page-hero--video .page-hero__container {
     position: relative;
     z-index: 2;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.50) 0%,
+            rgba(5, 13, 36, 0.65) 100%
+        );
+    }
 }
 
 .iti {
@@ -309,7 +327,7 @@ body {
 @media (max-width: 900px) {
     .cnt-us-hero-section,
     .cnt-us-form-section {
-        padding: 56px 48px;
+        padding: var(--section-padding);
     }
 
     .cnt-us-hero-section {
@@ -354,7 +372,7 @@ body {
 @media (max-width: 600px) {
     .cnt-us-hero-section,
     .cnt-us-form-section {
-        padding: 44px 24px;
+        padding: var(--section-padding);
     }
 
     .cnt-us-hero-section {

@@ -11,7 +11,7 @@
 }
 
 .cr section {
-  padding: var(--section-space) max(var(--page-gutter), calc((100% - var(--container-width)) / 2));
+  padding: var(--section-padding);
 }
 
 .cr h1,
@@ -35,6 +35,8 @@
 }
 
 .cr .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,12 +52,36 @@
   line-height: var(--lh-nav);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.cr .btn::before,
+.ch-actions a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100px;
+  width: 100px;
+  height: 100%;
+  background-image: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .cr .btn:hover {
   background: var(--color-blue-700);
   border-color: var(--color-blue-700);
+  transform: scale(1.05);
+}
+
+.cr .btn:hover::before,
+.ch-actions a:hover::before {
+  animation: shine 1.5s ease-out infinite;
 }
 
 .cr :focus-visible {
@@ -108,26 +134,32 @@
 }
 
 .ch-actions a {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 44px;
   padding: var(--space-3) var(--space-6);
-  border: 1px solid var(--color-blue-600);
-  border-radius: var(--radius-medium);
+  border: 3px solid var(--color-ice);
+  border-radius: 15px;
   background: var(--color-white);
   color: var(--color-navy-700);
   font-family: var(--font-primary);
   font-size: var(--fs-nav);
-  font-weight: 500;
+  font-weight: 700;
   line-height: var(--lh-nav);
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 .ch-actions a:hover {
-  background: var(--color-ice);
-  transform: translateY(-1px);
+  background: var(--color-blue-600);
+  border-color: var(--color-navy-700);
+  color: var(--color-white);
+  transform: scale(1.05);
 }
 
 .ch-actions a.ch-main {
@@ -138,7 +170,7 @@
 
 .ch-actions a.ch-main:hover {
   background: var(--color-blue-700);
-  border-color: var(--color-blue-700);
+  border-color: var(--color-navy-700);
 }
 
 .ch-photos {
