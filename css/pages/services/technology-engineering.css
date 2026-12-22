@@ -92,6 +92,7 @@
   overflow: hidden;
   border-radius: 16px; /* optional, matches your cards */
   cursor: pointer;
+  
 }
 .prac-image img {
   width: 100%;
@@ -101,6 +102,7 @@
   transform: scale(1.04);
   transition: transform 1000ms ease-out;
   will-change: transform;
+  
 }
 .prac-image:hover img {
   transform: scale(1.06);
@@ -570,7 +572,7 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
 .Practical-perpectives .prac-image {
     flex: 0 1 clamp(58%, (900px - 100%) * 999, 100%);
     max-width: none;
-    height: clamp(300px, 34vw, 540px);
+    
 }
 
 .Practical-perpectives .prac-image img {

@@ -191,13 +191,15 @@
   z-index: 2;
 }
 
-.connect-with-us-section--image {
+.connect-with-us-section--image,
+.connect-with-us-section--video {
     position: relative;
     isolation: isolate;
     overflow: hidden;
 }
 
-.connect-with-us-image {
+.connect-with-us-image,
+.connect-with-us-video {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -205,10 +207,12 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    pointer-events: none;
 }
 
 /* Dark overlay for readable content */
-.connect-with-us-section--image::before {
+.connect-with-us-section--image::before,
+.connect-with-us-section--video::before {
     content: "";
     position: absolute;
     inset: 0;
