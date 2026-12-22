@@ -51,9 +51,10 @@
 
 
   <!--HERO SECTION-->
-  <section class="page-hero" style="
-        --hero-image: url(&quot;https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=&quot;);
-      ">
+  <section class="page-hero industries-hero">
+  <video class="industries-hero__video" autoplay muted loop playsinline preload="metadata" onloadedmetadata="this.playbackRate = 0.3">
+    <source src="/assets/videos/industrieshero.mp4" type="video/mp4">
+  </video>
     <div class="site-container page-hero__container">
       <div class="page-hero__content">
         <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
@@ -67,7 +68,6 @@
   </section>
 
   <!--Industry Directory-->
-      <!--Industry Directory-->
     <section class="industry-directory">
         <!-- SECTION HEADING -->
         <div class="industry-header">
@@ -92,155 +92,209 @@
             <button class="filter-btn" data-filter="professional">Professional</button>
             <button class="filter-btn" data-filter="emerging">Emerging</button>
         </div>
-
         <!-- INDUSTRY GRID (Replaces Slider) -->
         <div class="industry-grid" id="industryGrid">
-            <!-- 1. RETAIL & E-COMMERCE -->
-            <article class="industry-card" data-category="commerce">
-                <div class="card-image-wrapper">
-                    <img src="https://i.pinimg.com/736x/22/0c/39/220c3980e5c74f2bedadb68677c66626.jpg" alt="Clothing on display in a retail store">
-                </div>
-                <div class="industry-card-content">
+    <!-- 1. RETAIL & E-COMMERCE -->
+    <article class="industry-card" data-category="commerce" tabindex="0">
+        <div class="card-inner">
+            <!-- FRONT -->
+            <div class="card-front">
+                <img src="https://i.pinimg.com/736x/22/0c/39/220c3980e5c74f2bedadb68677c66626.jpg" alt="Clothing on display in a retail store">
+                <div class="card-front-overlay">
                     <span class="card-category">COMMERCE</span>
                     <h4 class="card-name">Retail & E-commerce</h4>
-                    <p class="card-description">E-commerce and retail software solutions that connect product discovery, online shopping and order management for a smoother customer journey.</p>
-                    <a href="./retail-ecommerce.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <!-- BACK -->
+            <div class="card-back">
+                <span class="card-category">COMMERCE</span>
+                <h4 class="card-name">Retail & E-commerce</h4>
+                <p class="card-description">E-commerce and retail software solutions that connect product discovery, online shopping and order management for a smoother customer journey.</p>
+                <a href="./retail-ecommerce.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 2. MANUFACTURING -->
-            <article class="industry-card" data-category="operations">
-                <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dbWUwYq2PyheeHfxG_zPmYehArbozv0CEm16uhden0oBxocIqsp1lFX-&s=10" alt="Team planning manufacturing operations">
-                </div>
-                <div class="industry-card-content">
+    <!-- 2. MANUFACTURING -->
+    <article class="industry-card" data-category="operations" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dbWUwYq2PyheeHfxG_zPmYehArbozv0CEm16uhden0oBxocIqsp1lFX-&s=10" alt="Team planning manufacturing operations">
+                <div class="card-front-overlay">
                     <span class="card-category">OPERATIONS</span>
                     <h4 class="card-name">Manufacturing</h4>
-                    <p class="card-description">Manufacturing software solutions that give planners a clearer view of operations, production planning and daily business decisions.</p>
-                    <a href="./manufacturing.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">OPERATIONS</span>
+                <h4 class="card-name">Manufacturing</h4>
+                <p class="card-description">Manufacturing software solutions that give planners a clearer view of operations, production planning and daily business decisions.</p>
+                <a href="./manufacturing.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 3. EDUCATION -->
-            <article class="industry-card" data-category="services">
-                <div class="card-image-wrapper">
-                    <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:313,cw:5017,ch:3763,q:80,w:2560/Z6AbdsaujR45gbsezMJxRk.jpg" alt="Teacher guiding students on laptops">
-                </div>
-                <div class="industry-card-content">
+    <!-- 3. EDUCATION -->
+    <article class="industry-card" data-category="services" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:313,cw:5017,ch:3763,q:80,w:2560/Z6AbdsaujR45gbsezMJxRk.jpg" alt="Teacher guiding students on laptops">
+                <div class="card-front-overlay">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Education</h4>
-                    <p class="card-description">Education software solutions that simplify digital learning and school administration for students, teachers and staff.</p>
-                    <a href="./education.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">SERVICES</span>
+                <h4 class="card-name">Education</h4>
+                <p class="card-description">Education software solutions that simplify digital learning and school administration for students, teachers and staff.</p>
+                <a href="./education.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 4. HEALTHCARE -->
-            <article class="industry-card" data-category="services">
-                <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7U4EhCYwJEawx7uNsgFVkXuWw5r--EQ21IkIDpaKziZo9_O6Zr-mOJbgv&s=10" alt="Healthcare service consultation">
-                </div>
-                <div class="industry-card-content">
+    <!-- 4. HEALTHCARE -->
+    <article class="industry-card" data-category="services" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7U4EhCYwJEawx7uNsgFVkXuWw5r--EQ21IkIDpaKziZo9_O6Zr-mOJbgv&s=10" alt="Healthcare service consultation">
+                <div class="card-front-overlay">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Healthcare</h4>
-                    <p class="card-description">Healthcare software solutions for non-clinical workflows, helping teams organise enquiries, appointment scheduling and follow-ups.</p>
-                    <a href="./healthcare.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">SERVICES</span>
+                <h4 class="card-name">Healthcare</h4>
+                <p class="card-description">Healthcare software solutions for non-clinical workflows, helping teams organise enquiries, appointment scheduling and follow-ups.</p>
+                <a href="./healthcare.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 5. FINANCE -->
-            <article class="industry-card" data-category="professional">
-                <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRGMAQlQz7JS6vzecKn2uStYoOmMytO3SLIDkFWWwph0Bqo_mpZ9qD7p4&s=10" alt="Finance team reviewing documents">
-                </div>
-                <div class="industry-card-content">
+    <!-- 5. FINANCE -->
+    <article class="industry-card" data-category="professional" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRGMAQlQz7JS6vzecKn2uStYoOmMytO3SLIDkFWWwph0Bqo_mpZ9qD7p4&s=10" alt="Finance team reviewing documents">
+                <div class="card-front-overlay">
                     <span class="card-category">PROFESSIONAL</span>
                     <h4 class="card-name">Finance</h4>
-                    <p class="card-description">Finance software solutions that make trust-sensitive workflows clear, so customers and teams can easily follow every step.</p>
-                    <a href="./finance.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">PROFESSIONAL</span>
+                <h4 class="card-name">Finance</h4>
+                <p class="card-description">Finance software solutions that make trust-sensitive workflows clear, so customers and teams can easily follow every step.</p>
+                <a href="./finance.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 6. REAL ESTATE -->
-            <article class="industry-card" data-category="commerce">
-                <div class="card-image-wrapper">
-                    <img src="https://images.squarespace-cdn.com/content/v1/6a3460e0bab66a3e338babe8/1781817572969-AK846FOJYF7J7YEB3HRU/pexels-magda-ehlers-pexels-32686113.jpg" alt="Modern property interior for real estate">
-                </div>
-                <div class="industry-card-content">
+    <!-- 6. REAL ESTATE -->
+    <article class="industry-card" data-category="commerce" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://images.squarespace-cdn.com/content/v1/6a3460e0bab66a3e338babe8/1781817572969-AK846FOJYF7J7YEB3HRU/pexels-magda-ehlers-pexels-32686113.jpg" alt="Modern property interior for real estate">
+                <div class="card-front-overlay">
                     <span class="card-category">COMMERCE</span>
                     <h4 class="card-name">Real Estate</h4>
-                    <p class="card-description">Real estate digital solutions that improve online property discovery, listing comparison and lead enquiries.</p>
-                    <a href="./real-estate.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">COMMERCE</span>
+                <h4 class="card-name">Real Estate</h4>
+                <p class="card-description">Real estate digital solutions that improve online property discovery, listing comparison and lead enquiries.</p>
+                <a href="./real-estate.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 7. PROFESSIONAL SERVICES -->
-            <article class="industry-card" data-category="professional">
-                <div class="card-image-wrapper">
-                    <img src="https://www.bny.com/content/dam/bnymellon/images/platforms/managed_professional-services-600x400.jpg" alt="Professional services team in discussion">
-                </div>
-                <div class="industry-card-content">
+    <!-- 7. PROFESSIONAL SERVICES -->
+    <article class="industry-card" data-category="professional" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://www.bny.com/content/dam/bnymellon/images/platforms/managed_professional-services-600x400.jpg" alt="Professional services team in discussion">
+                <div class="card-front-overlay">
                     <span class="card-category">PROFESSIONAL</span>
                     <h4 class="card-name">Professional Services</h4>
-                    <p class="card-description">Professional services software that brings client management, team collaboration and project tracking into a clearer workflow.</p>
-                    <a href="./professional-services.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">PROFESSIONAL</span>
+                <h4 class="card-name">Professional Services</h4>
+                <p class="card-description">Professional services software that brings client management, team collaboration and project tracking into a clearer workflow.</p>
+                <a href="./professional-services.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 8. HOSPITALITY -->
-            <article class="industry-card" data-category="services">
-                <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Cv7dKQu21yjERS-jnVeQPbuD-IsoRMaNzOED9c9SFhvTDwIedpU2pqdG&s=10" alt="Hotel interior for hospitality">
-                </div>
-                <div class="industry-card-content">
+    <!-- 8. HOSPITALITY -->
+    <article class="industry-card" data-category="services" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Cv7dKQu21yjERS-jnVeQPbuD-IsoRMaNzOED9c9SFhvTDwIedpU2pqdG&s=10" alt="Hotel interior for hospitality">
+                <div class="card-front-overlay">
                     <span class="card-category">SERVICES</span>
                     <h4 class="card-name">Hospitality</h4>
-                    <p class="card-description">Hospitality software solutions that connect online booking, guest requests and service delivery for a better guest experience.</p>
-                    <a href="./hospitality.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">SERVICES</span>
+                <h4 class="card-name">Hospitality</h4>
+                <p class="card-description">Hospitality software solutions that connect online booking, guest requests and service delivery for a better guest experience.</p>
+                <a href="./hospitality.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
+        </div>
+    </article>
 
-            <!-- 9. STARTUPS -->
-            <article class="industry-card" data-category="emerging">
-                <div class="card-image-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJwPzAS2WkKncFzkNUqUheN7yVuIQ89I7ARAZSp-Fqx5fxx3uYLqs01HF5&s=10" alt="Startup team planning a product">
-                </div>
-                <div class="industry-card-content">
+    <!-- 9. STARTUPS -->
+    <article class="industry-card" data-category="emerging" tabindex="0">
+        <div class="card-inner">
+            <div class="card-front">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJwPzAS2WkKncFzkNUqUheN7yVuIQ89I7ARAZSp-Fqx5fxx3uYLqs01HF5&s=10" alt="Startup team planning a product">
+                <div class="card-front-overlay">
                     <span class="card-category">EMERGING</span>
                     <h4 class="card-name">Startups</h4>
-                    <p class="card-description">Software development for startups that helps you build a focused MVP, test your idea and improve your product with user feedback.</p>
-                    <a href="./startups.html" class="explore-link">
-                        <span class="link-text">Explore industry</span>
-                        <span class="arrow-icon">↗</span>
-                    </a>
                 </div>
-            </article>
+            </div>
+            <div class="card-back">
+                <span class="card-category">EMERGING</span>
+                <h4 class="card-name">Startups</h4>
+                <p class="card-description">Software development for startups that helps you build a focused MVP, test your idea and improve your product with user feedback.</p>
+                <a href="./startups.html" class="explore-link">
+                    <span class="link-text">Explore industry</span>
+                    <span class="arrow-icon">↗</span>
+                </a>
+            </div>
         </div>
+    </article>
+</div>
     </section>
-
 
   <!--faq-->
   <section class="faq-section">
@@ -282,140 +336,36 @@
     </div>
 
   </section>
+  
   <!-- Connect With Us Section -->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('https://media.istockphoto.com/id/1827291486/photo/a-dedicated-mentor-is-explaining-mentees-importance-of-project-while-sitting-at-the-boardroom.jpg?s=612x612&w=0&k=20&c=whMTmOCyOUfNqoNBe8GPlmcNUM-aCfqD-0whdFPQpO4=');">
+  <section class="connect-with-us-section connect-with-us-section--video">
+        <video
+            class="connect-with-us-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true">
+        <source src="/assets/videos/cta-section-all-main-pages.mp4" type="video/mp4">
+        </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">Let's create better learning journeys.</h2>
+        <h2 class="connect-with-us-heading">Let's Find the Right Solutions for Your Industry.</h2>
 
-        <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
+        <p class="connect-with-us-description">Every industry has unique challenges. Let's explore what works for your business.</p>
 
-        <button class="connect-with-us-cta">
-            <a href="/pages/contact/contact-us.html" class="cta-link">Let's Talk</a>
-            <span>&nearr;</span>
-        </button>
+        <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
     </div>
-</section>
+  </section>
 
-<footer class="site-footer">
-
-  <div class="footer-main">
-
-    <div class="footer-brand">
-      <a href="/index.html">
-        <img
-          src="/assets/images/branding/FooterLogo.png"
-          alt="MEGVICA Globe Ventures Pvt Ltd"
-        >
-      </a>
-    </div>
-
-
-    <!-- COMPANY -->
-    <div class="footer-column">
-
-      <h2>COMPANY</h2>
-
-      <a href="/pages/company/company.html">About</a>
-
-      <a href="/pages/company/vision-mission.html">
-        Vision &amp; Mission
-      </a>
-
-      <a href="/pages/company/leadership.html">
-        Leadership
-      </a>
-
-      <a href="/pages/company/why-partner.html">
-        Why Partner
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-    </div>
-
-
-    <!-- SERVICES -->
-    <div class="footer-column">
-
-      <h2>SERVICES</h2>
-
-      <a href="/pages/services/technology-engineering/technology-engineering.html">
-        Technology &amp; Engineering
-      </a>
-
-      <a href="/pages/services/design-digital-experience/design-digital-experience.html">
-        Design &amp; Digital Experience
-      </a>
-
-      <a href="/pages/services/people-consulting/people-consulting.html">
-        People &amp; Consulting
-      </a>
-
-      <a href="/pages/services/digital-growth/digital-growth.html">
-        Digital Growth
-      </a>
-
-    </div>
-
-
-    <!-- EXPLORE -->
-    <div class="footer-column">
-
-      <h2>EXPLORE</h2>
-
-      <a href="/pages/industries/industries.html">
-        Industries
-      </a>
-
-      <a href="/pages/work/our-work.html">
-        Our Work
-      </a>
-
-      <a href="/pages/contact/contact-us.html">
-        Contact Us
-      </a>
-
-    </div>
-
-
-    <!-- CONTACT -->
-    <div class="footer-column footer-contact">
-
-      <h2>CONTACT</h2>
-
-      <a href="tel:+917249237880">
-        +91 724 923 7880
-      </a>
-
-      <a href="mailto:info@megvica.com">
-        info@megvica.com
-      </a>
-
-      <p>
-        Gera's Imperium Gateway, A Wing, 2nd Floor,
-        Office No. 229, Next to Bhosari Metro Station,
-        Kasarwadi, Pimpri-Chinchwad, Pune,
-        Maharashtra 411034, <strong>India</strong>
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="footer-bottom">
-
-    <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
-
-    <p>Ideas Today. Impact Tomorrow.</p>
-
-  </div>
-
-</footer>
+<footer class="site-footer"></footer>
 
 </body>
 

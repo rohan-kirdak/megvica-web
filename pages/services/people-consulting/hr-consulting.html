@@ -24,6 +24,7 @@
     <!-- COMPONENT CSS -->
     <link rel="stylesheet" href="/css/components/common-hero-section.css" />
     <link rel="stylesheet" href="/css/components/faq.css" />
+    <link rel="stylesheet" href="/css/pages/work/case-studies/case-study.css">
 
     <!-- PAGE CSS -->
     <link rel="stylesheet" href="/css/pages/services/service-detail.css" />
@@ -38,6 +39,7 @@
 
     <!-- PAGE JAVASCRIPT -->
     <script src="/javascript/pages/home.js" defer></script>
+    <script src="/javascript/pages/vision-mission-animations.js" defer></script>
   </head>
 
   <body>
@@ -48,33 +50,81 @@
     <main>
       <!-- HERO SECTION -->
       <section
-        class="page-hero"
-        style="--hero-image: url('/assets/images/services/hr-consult-hero.jpg');"
-      >
-        <div class="site-container page-hero__container">
-          <div class="page-hero__content">
-            <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
-              <a href="/index.html">Home</a>
-              <span aria-hidden="true">/</span>
-              <a href="/pages/services/services.html">Services</a>
-              <span aria-hidden="true">/</span>
-              <a href="/pages/services/people-consulting/people-consulting.html">
-                People &amp; Consulting
-              </a>
+  class="vision-hero"
+  data-bg-video="/assets/videos/vision/hr-consulting.mp4"
+  style="
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --hero-video: url('/assets/videos/vision/hr-consulting.mp4');
+  "
+>
+  <video
+    class="vision-hero__video section-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    "
+  >
+    <source
+      src="/assets/videos/vision/hr-consulting.mp4"
+      type="video/mp4"
+    />
+  </video>
 
-              <span aria-hidden="true">/</span>
+  <div
+    class="vision-hero__overlay section-bg-overlay"
+    aria-hidden="true"
+    style="
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(52, 84, 167, 0.58) 0%,
+        rgba(5, 13, 34, 0.82) 100%
+      );
+    "
+  ></div>
 
-              <span aria-current="page">HR Consulting</span>
-            </nav>
+  <div
+    class="site-container page-hero__container"
+    style="position: relative; z-index: 2;"
+  >
+    <div class="page-hero__content">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/services.html">Services</a>
+        <span aria-hidden="true">/</span>
+        <a href="/pages/services/people-consulting/people-consulting.html">
+          People &amp; Consulting
+        </a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">HR Consulting</span>
+      </nav>
 
-            <h1>HR Consulting Services to Strengthen Your People Operations</h1>
+      <h1>HR Consulting Services to Strengthen Your People Operations</h1>
 
-            <p>
-              Build people processes that support the way your business works.
-            </p>
-          </div>
-        </div>
-      </section>
+      <p>
+        Build people processes that support the way your business works.
+      </p>
+    </div>
+  </div>
+</section>
+
 
       <!-- INTRODUCTION SECTION -->
       <div class="vision-content-container">
@@ -100,7 +150,7 @@
           </p>
 
           <a href="/pages/contact/contact-us.html" class="prac-link">
-            Why partner with us <span>↗</span>
+            Talk about HR consulting <span>↗</span>
           </a>
         </div>
 
@@ -115,6 +165,12 @@
 
       <!-- SCOPE & DELIVERABLES -->
       <section class="mission-section-hr-consulting">
+
+        <video class="hr-mission-bg-video" autoplay muted loop playsinline>
+    <source src="/videos/hr-consulting-bg.mp4" type="video/mp4" />
+  </video>
+  <div class="hr-mission-bg-overlay" aria-hidden="true"></div>
+  
         <div class="mission-container">
           <!-- SECTION HEADER -->
           <div class="mission-header">
@@ -209,101 +265,41 @@
       </div>
 
       <!-- CONVERSATION WITH US -->
-      <section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%,rgba(3, 29, 59, 0.20) 100%), url('/assets/images/services/hr-consulting-connect.png');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
+        aria-hidden="true">
+        <source
+            src="/assets/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
       <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
-        <h2 class="connect-with-us-heading">Let’s make HR consulting useful.</h2>
+        <h2 class="connect-with-us-heading">Let's Build a Stronger Team.</h2>
         <p class="connect-with-us-description">
-          Share the context behind the brief and we can explore the right next step.
+          Find the right people and simplify your workforce management.
         </p>
-        <button class="connect-with-us-cta">
-            <a href="/pages/contact/contact-us.html" class="cta-link">Let`s Talk</a> <span>&nearr;</span>
-        </button>
+         <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
+                     </path>
+                </svg>
+            </a>
       </div>
     </section>
     </main>
 
     <!-- FOOTER START -->
-    <footer class="site-footer">
-      <div class="footer-main">
-        <!-- FOOTER LOGO -->
-        <div class="footer-brand">
-          <a href="/index.html">
-            <img
-              src="/assets/images/branding/FooterLogo.png"
-              alt="MEGVICA Globe Ventures Pvt Ltd"
-            />
-          </a>
-        </div>
-
-        <!-- COMPANY -->
-        <div class="footer-column">
-          <h2>COMPANY</h2>
-
-          <a href="/pages/company/company.html">About</a>
-          <a href="/pages/company/vision-mission.html">Vision &amp; Mission</a>
-          <a href="/pages/company/leadership.html">Leadership</a>
-          <a href="/pages/company/why-partner.html">Why Partner</a>
-          <a href="/pages/work/our-work.html">Our Work</a>
-        </div>
-
-        <!-- SERVICES -->
-        <div class="footer-column">
-          <h2>SERVICES</h2>
-
-          <a
-            href="/pages/services/technology-engineering/technology-engineering.html"
-          >
-            Technology &amp; Engineering
-          </a>
-
-          <a
-            href="/pages/services/design-digital-experience/design-digital-experience.html"
-          >
-            Design &amp; Digital Experience
-          </a>
-
-          <a href="/pages/services/people-consulting/people-consulting.html">
-            People &amp; Consulting
-          </a>
-
-          <a href="/pages/services/digital-growth/digital-growth.html">
-            Digital Growth
-          </a>
-        </div>
-
-        <!-- EXPLORE -->
-        <div class="footer-column">
-          <h2>EXPLORE</h2>
-
-          <a href="/pages/industries/industries.html">Industries</a>
-          <a href="/pages/work/our-work.html">Our Work</a>
-          <a href="/pages/contact/contact-us.html">Contact Us</a>
-        </div>
-
-        <!-- CONTACT -->
-        <div class="footer-column footer-contact">
-          <h2>CONTACT</h2>
-
-          <a href="tel:+917249237880"> +91 724 923 7880 </a>
-
-          <a href="mailto:info@megvica.com"> info@megvica.com </a>
-
-          <p>
-            Gera's Imperium Gateway, A Wing, 2nd Floor, Office No. 229, Next to
-            Bhosari Metro Station, Kasarwadi, Pimpri-Chinchwad, Pune,
-            Maharashtra 411034
-          </p>
-        </div>
-      </div>
-
-      <!-- FOOTER BOTTOM -->
-      <div class="footer-bottom">
-        <p>© 2026 MEGVICA Globe Ventures Pvt Ltd.</p>
-
-        <p>Ideas Today. Impact Tomorrow.</p>
-      </div>
-    </footer>
+    <footer class="site-footer"></footer>
     <!-- FOOTER END -->
   </body>
 </html>
