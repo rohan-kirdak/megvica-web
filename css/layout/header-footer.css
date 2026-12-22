@@ -1,3 +1,5 @@
+@import url('/css/base/design-system.css');
+
 /* ==========================================================================
    GLOBAL RESET & OVERFLOW FIX
    ========================================================================== */
@@ -176,40 +178,110 @@ svg {
   transform: rotate(225deg) translate(-1px, -1px);
 }
 
+/* Compact Header CTA */
 .header-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: 8px;
-  min-height: 44px;
-  margin-left: clamp(6px, 0.8vw, 12px);
-  padding: 0 clamp(15px, 1.4vw, 21px);
-  border-radius: 11px;
-  background: var(--color-button-primary);
-  color: var(--color-button-text);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--color-button-primary) 60%, transparent);
-  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 7px;
+
+    min-height: 38px;
+    margin-left: clamp(6px, 0.8vw, 12px);
+    padding: 5px 14px;
+
+    background-color: var(--white, #ffffff);
+    color: var(--navy, #071d36);
+    border: 2px solid var(--white);
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        border-color 0.3s ease-in-out,
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out;
 }
 
-.header-cta span {
-  display: inline-block;
-  font-size: 14px;
-  transition: transform 180ms ease;
+/* Arrow icon */
+.header-cta .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease-in-out;
 }
 
+/* Hover */
 .header-cta:hover {
-  background: var(--color-brand-primary);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--color-brand-primary) 55%, transparent);
+    border-color: var(--blue);
+    background-color: var(--blue, #0866cf);
+    color: var(--white, #ffffff);
 }
 
-.header-cta:hover span {
-  transform: translate(2px, -2px);
+.header-cta:hover .icon {
+    transform: translateX(3px);
+}
+
+/* Shine effect */
+.header-cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100px;
+    width: 80px;
+    height: 100%;
+
+    background-image: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0) 70%
+    );
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.header-cta:hover::before {
+    opacity: 0.7;
+    animation: header-cta-shine 1.5s ease-out infinite;
+}
+
+/* Shine animation */
+@keyframes header-cta-shine {
+    0% {
+        left: -100px;
+    }
+
+    60%, 100% {
+        left: 110%;
+    }
+}
+
+/* Keyboard accessibility */
+.header-cta:focus-visible {
+    outline: 2px solid var(--color-brand-cyan);
+    outline-offset: 3px;
+}
+
+/* Mobile navigation */
+@media (max-width: 1024px) {
+    .header-cta {
+        width: 100%;
+        margin: 20px 0 0;
+        min-height: 48px;
+    }
 }
 
 /* Mega Menu Shared Surface */
