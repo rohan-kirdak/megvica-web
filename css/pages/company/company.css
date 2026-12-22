@@ -15,10 +15,10 @@ body, body * { font-family: 'Roboto', Arial, sans-serif !important; }
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto !important; }
 
-:is(.mg-about, .pv-section, .jn, .pd) { color: var(--fg); overflow: hidden; padding: clamp(40px, 6vw, 80px) 20px; }
+:is(.mg-about, .pv-section, .jn, .pd) { color: var(--fg); overflow: hidden; padding: var(--section-padding); }
 :is(.mg-about, .pv-section, .jn, .pd) * { box-sizing: border-box; }
 :is(.mg-about, .pv-section) p { margin: 0 0 18px; color: var(--muted); }
-.mg-grid, .pv-wrap, .jn-wrap, .pd-wrap { max-width: 1240px; margin: auto; }
+.mg-grid, .pv-wrap, .jn-wrap, .pd-wrap { max-width: var(--container-width); margin: auto; }
 
 /* Hero (!important beats the inline style in the HTML) */
 .page-hero > div:not(.site-container) { background: linear-gradient(100deg, rgba(5,13,36,.92), rgba(9,36,82,.55)) !important; }
@@ -27,7 +27,7 @@ html.lenis { scroll-behavior: auto !important; }
 
 /* About split (no hover effects) */
 .mg-about { background: linear-gradient(160deg, #fff 55%, var(--ice)); }
-.mg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.mg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
 .mg-about p { font-size: 20px; line-height: 1.7; }
 .mg-stage { margin: 0; width: 100%; max-width: 600px; justify-self: center; aspect-ratio: 4/3; border-radius: 24px; box-shadow: 0 30px 50px -28px rgba(9,36,82,.45); }
 .mg-stage img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }

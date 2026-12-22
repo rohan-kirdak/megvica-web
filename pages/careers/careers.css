@@ -11,7 +11,7 @@
 }
 
 .cr section {
-  padding: var(--section-space) max(var(--page-gutter), calc((100% - var(--container-width)) / 2));
+  padding: var(--section-padding);
 }
 
 .cr h1,
