@@ -57,6 +57,80 @@
   animation: vmHeroRise 0.85s var(--vm-ease-out) forwards;
 }
 
+
+
+.vision-hero,
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 570px;
+}
+
+.vision-hero > .site-container.page-hero__container,
+.page-hero > .site-container.page-hero__container {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 70px;
+  padding-right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.vision-hero .page-hero__content,
+.page-hero .page-hero__content {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: 0;
+  margin-block: auto;
+  padding-block: 32px;
+}
+
+
+
+
+.page-hero__breadcrumb a {
+  position: relative;
+  color: rgba(227, 246, 250, 0.85);
+  text-decoration: none;
+  transition:
+    color 0.25s var(--vm-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    text-shadow 0.25s var(--vm-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.page-hero__breadcrumb a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--vm-cyan, #38bdf8), #bae6fd);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--vm-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.page-hero__breadcrumb a:hover,
+.page-hero__breadcrumb a:focus-visible {
+  color: #7dd3fc;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+}
+
+.page-hero__breadcrumb a:hover::after,
+.page-hero__breadcrumb a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+
+
+
+
+
 .page-hero__content h1 {
   animation-delay: 0.12s;
 }
@@ -103,15 +177,20 @@
 }
 
 
-/* Keep section content above its background video and overlay */
+/* Keep section content above background videos and overlays */
 .vision-hero > .site-container,
 .vision-content-container,
 .mission-container,
 .mission-section-hr-consulting > *,
-.connect-with-us-section > *,
 .site-footer > * {
-  position: relative;
-  z-index: 2;
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep CTA content above its background video */
+.connect-with-us-section > .connect-with-us-content {
+    position: relative;
+    z-index: 2;
 }
 
 /* =========================================
