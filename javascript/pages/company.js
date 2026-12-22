@@ -173,3 +173,32 @@ if (!still) {
   }), { threshold: 0.6 });
   document.querySelectorAll('.pd-num').forEach(num => counter.observe(num));
 }
+
+/* Blur to sharp when each heading scrolls into view */
+(() => {
+  if (still) return;
+
+  const blurObserver = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    target.classList.add('sharp');
+    blurObserver.unobserve(target);
+  }), { threshold: 0.6 });
+
+  document.querySelectorAll('#mgHeadline, #pvTitle, #jnTitle, #pdTitle').forEach(heading => {
+    // The About heading isn't split into words yet, so split it here
+    if (!heading.querySelector('.w')) {
+      const text = heading.textContent.trim();
+      heading.setAttribute('aria-label', text);
+      heading.innerHTML = text.split(/\s+/)
+        .map(word => `<span class="w" aria-hidden="true">${word}</span>`)
+        .join(' ');
+    }
+
+    heading.querySelectorAll('.w').forEach((word, i) => {
+      word.classList.add('b-word');
+      word.style.setProperty('--i', i);
+    });
+    heading.classList.add('blur-ready');
+    blurObserver.observe(heading);
+  });
+})();
