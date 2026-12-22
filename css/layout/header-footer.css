@@ -411,7 +411,7 @@ svg {
    ========================================================================== */
 .site-footer {
   width: 100%;
-  padding: 76px clamp(28px, 4.2vw, 68px) 28px;
+  padding: var(--section-space) var(--section-inline) var(--space-8);
   background: var(--color-footer-bg);
   color: var(--color-text-white);
 }
@@ -804,7 +804,7 @@ svg {
   }
 
   .site-footer {
-    padding: 56px 32px 26px;
+    padding: var(--section-space) var(--section-inline) var(--space-6);
   }
 
   .footer-main {
@@ -864,7 +864,7 @@ svg {
   }
 
   .site-footer {
-    padding: 44px 20px 22px;
+    padding: var(--section-space) var(--section-inline) var(--space-6);
   }
 
   .footer-main {

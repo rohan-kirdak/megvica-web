@@ -37,7 +37,7 @@ body {
 
 .cnt-us-form-section, .cnt-us-faq-section {
     width: 100%;
-    padding: 70px 70px;
+    padding: var(--section-padding);
     background-color: var(--white);
 }
 
@@ -47,7 +47,7 @@ body {
 
 /*Form section CSS*/
 .cnt-us-form-section {
-    max-width: 1728px;
+    max-width: none;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -309,7 +309,7 @@ body {
 @media (max-width: 900px) {
     .cnt-us-hero-section,
     .cnt-us-form-section {
-        padding: 56px 48px;
+        padding: var(--section-padding);
     }
 
     .cnt-us-hero-section {
@@ -354,7 +354,7 @@ body {
 @media (max-width: 600px) {
     .cnt-us-hero-section,
     .cnt-us-form-section {
-        padding: 44px 24px;
+        padding: var(--section-padding);
     }
 
     .cnt-us-hero-section {

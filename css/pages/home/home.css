@@ -454,7 +454,7 @@ a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 72px 4%;
+    padding: var(--section-padding);
     background-image: linear-gradient(rgba(5, 13, 36, 0.72), rgba(5, 13, 36, 0.72));
     background-size: cover;
     background-position: center;
@@ -489,9 +489,9 @@ a:focus-visible {
 
 .hero-content h1 {
   color: var(--color-white);
-  font-family: var(--font-secondary);
+  font-family: var(--font-primary);
   font-size: var(--fs-hero-h1);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--lh-hero-h1);
   letter-spacing: -0.025em;
   margin: 0 0 var(--space-6);
@@ -556,7 +556,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 70px 70px;
+  padding: var(--section-padding);
   background-color: var(--color-bg-primary);
 }
 
@@ -652,7 +652,7 @@ a:focus-visible {
 /* HOME INSIGHTS SECTION */
 .home-insights-section {
   width: 100%;
-  padding: 70px 70px;
+  padding: var(--section-padding);
   background: var(--color-bg-secondary);
   font-family: var(--font-body);
   color: var(--color-text-heading);
@@ -931,7 +931,7 @@ a:focus-visible {
   flex-direction: column;
   width: 100%;
   margin: 0;
-  padding: clamp(36px, 5vw, 76px) max(20px, min(68px, 4.5vw), calc((100% - 1260px) / 2));
+  padding: var(--section-padding);
   background:
     radial-gradient(60% 55% at 82% 20%, rgba(0, 184, 240, 0.14), transparent 65%),
     radial-gradient(45% 45% at 15% 85%, rgba(29, 78, 216, 0.18), transparent 70%),
@@ -1792,7 +1792,7 @@ a:focus-visible {
 /* SHRAVANI - BUSINESS RELEVANCE & INDUSTRY SECTIONS */
 .page-container {
   width: 100%;
-  max-width: 1500px;
+  max-width: none;
   margin: 0 auto;
   background-color: var(--color-bg-primary);
 }
@@ -1808,8 +1808,8 @@ a:focus-visible {
 
 .business-section {
   width: 100%;
-  margin-bottom: 110px;
-  padding: 70px 70px;
+  margin-bottom: 0;
+  padding: var(--section-padding);
 }
 
 .business-layout {
@@ -2170,9 +2170,10 @@ a:focus-visible {
 
 /* SUJAL - CLIENT PERSPECTIVES SECTION */
 .Client-perspective {
-  max-width: 1240px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: clamp(32px, 6vw, 64px) 20px
+  padding: var(--section-padding);
 }
 
 .perspective-head {
@@ -2419,12 +2420,12 @@ a:focus-visible {
 .work-section {
   background: var(--color-footer-bg);
   color: var(--color-text-white);
-  padding: 48px 70px;
+  padding: var(--section-padding);
   overflow: hidden;
 }
 
 .work-container {
-  width: min(90%, var(--container-width));
+  width: min(100%, var(--container-width));
   margin: 0 auto;
 }
 
@@ -2727,8 +2728,8 @@ a:focus-visible {
 /* LARGE DESKTOP MEDIA QUERY (MIN-WIDTH: 1600PX) */
 @media (min-width: 1600px) {
   .page-container {
-    max-width: 1800px;
-    padding: 85px 6%;
+    max-width: none;
+    padding: 0;
   }
 
   .business-layout {
@@ -2847,7 +2848,7 @@ a:focus-visible {
 
   .Practical-perpectives {
     min-height: 560px;
-    padding: 50px 4%;
+    padding: var(--section-padding);
   }
 
   .prac-heading {
@@ -2902,7 +2903,7 @@ a:focus-visible {
   }
 
   .work-section {
-    padding: 56px 35px;
+    padding: var(--section-padding);
   }
 
   .work-container {
@@ -2931,7 +2932,7 @@ a:focus-visible {
 /* TABLET MEDIA QUERY (768PX TO 1024PX) */
 @media (min-width: 768px) and (max-width: 1024px) {
   .process-section {
-    padding: 55px 35px;
+    padding: var(--section-padding);
   }
 
   .process-section-header {
@@ -3146,7 +3147,7 @@ a:focus-visible {
     min-height: auto;
     flex-direction: column;
     align-items: flex-start;
-    padding: 50px 5%;
+    padding: var(--section-padding);
     gap: 35px;
   }
 
@@ -3247,7 +3248,7 @@ a:focus-visible {
   }
 
   .home-insights-section {
-    padding: 40px 15px;
+    padding: var(--section-padding);
   }
 
   .home-insights-container {
@@ -3305,7 +3306,7 @@ a:focus-visible {
   }
 
   .process-section {
-    padding: 40px 20px;
+    padding: var(--section-padding);
   }
 
   .process-section-label {
@@ -3579,7 +3580,7 @@ a:focus-visible {
   }
 
   .work-section {
-    padding: 50px 0;
+    padding: var(--section-padding);
   }
 
   .work-container {
@@ -3712,7 +3713,7 @@ a:focus-visible {
   }
 
   .business-section {
-    margin-bottom: 75px;
+    margin-bottom: 0;
   }
 
   .section-label {
@@ -3837,7 +3838,7 @@ a:focus-visible {
   }
 
   .home-insights-section {
-    padding: 30px 10px;
+    padding: var(--section-padding);
   }
 
   .home-insights-container {
@@ -3870,7 +3871,7 @@ a:focus-visible {
   }
 
   .process-section {
-    padding: 35px 16px;
+    padding: var(--section-padding);
   }
 
   .process-section-heading {
@@ -4005,7 +4006,7 @@ a:focus-visible {
   }
 
   .work-section {
-    padding: 44px 0;
+    padding: var(--section-padding);
   }
 
   .work-container {
@@ -4033,7 +4034,7 @@ a:focus-visible {
 /* EXTRA SMALL PHONE MEDIA QUERY (MAX-WIDTH: 360PX) */
 @media (max-width: 360px) {
   .process-section {
-    padding: 30px 13px;
+    padding: var(--section-padding);
   }
 
   .process-section-heading {

@@ -28,7 +28,7 @@ html.lenis {
 :is(.mg-about, .pv-section, .jn, .pd) {
     color: var(--fg);
     overflow: hidden;
-    padding: clamp(40px, 6vw, 80px) 20px;
+    padding: var(--section-padding);
 }
 
 :is(.mg-about, .pv-section, .jn, .pd) * {
@@ -44,7 +44,7 @@ html.lenis {
 .pv-wrap,
 .jn-wrap,
 .pd-wrap {
-    max-width: 1240px;
+    max-width: var(--container-width);
     margin: auto;
 }
 
@@ -56,7 +56,7 @@ html.lenis {
 .mg-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    gap: var(--space-16);
     align-items: center;
 }
 
