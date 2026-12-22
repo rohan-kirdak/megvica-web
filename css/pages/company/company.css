@@ -11,7 +11,7 @@ body {
 
 section {
 
-    color: #14233b;
+    color: var(--color-text-heading);
     line-height: 1.5
 }
 
@@ -30,7 +30,7 @@ section {
 }
 
 .prac-subtitle {
-    color: #0878d1;
+    color: var(--color-blue-600);
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -49,7 +49,7 @@ section {
     display: inline-block;
     margin-top: 16px;
     font-weight: 700;
-    color: #0878d1;
+    color: var(--color-blue-600);
 }
 
 .prac-link span {
@@ -95,7 +95,7 @@ section {
     gap: 24px;
 }
 
-.cper1 h1 {
+.cper1 h2 {
     font-size: clamp(28px, 4.5vw, 48px);
     line-height: 1.15;
     margin: 0;
@@ -124,11 +124,11 @@ section {
 }
 
 .cperspec,
-.cperspec .cper1 h1,
+.cperspec .cper1 h2,
 .cperspec .cper1 p,
 .cperspec .cyper h3,
 .cperspec .cyper p {
-    color: #14233b;
+    color: var(--color-text-heading);
 }
 
 
@@ -160,7 +160,7 @@ section {
         gap: 12px;
     }
 
-    .cper1 h1 br {
+    .cper1 h2 br {
         display: none;
     }
 

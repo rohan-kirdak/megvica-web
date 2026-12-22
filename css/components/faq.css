@@ -1,44 +1,15 @@
-:root {
-  --navy-deep: #050d24;
-  --navy: #092452;
-  --blue: #0068d9;
-  --cyan: #00b9e8;
-  --white: #ffffff;
-  --warm-white: #f5f3f0;
-  --soft-platinum: #f2f6fc;
-  --ice-blue: #e0ebfc;
-  --ink: #14233b;
-  --muted: #526479;
-  --line: #d9dfea;
-  --sky-blue: #a9d9ff;
-
-  --section-label-font-weight: 500;
-  --section-heading-font-weight: 700;
-  --section-body-paragrapgh-weight: 400;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Roboto", Arial, sans-serif;
-}
-
-/* FAQ Section */
+/* FAQ & CONNECT WITH US SHARED COMPONENT (uses tokens from design-system.css) */
 .faq-section,
 .connect-with-us-section {
   width: 100%;
-  background-color: var(--white);
-  padding: 70px 70px;
+  background-color: var(--color-white);
+  padding: var(--space-16) var(--page-gutter);
 }
 
 .faq-section {
   display: flex;
   align-items: flex-start;
-  gap: 50px;
+  gap: var(--space-12);
 }
 
 .faq-section-left-container,
@@ -51,38 +22,42 @@ body {
 
 .faq-section-left-container {
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   position: sticky;
   top: 90px;
   align-self: flex-start;
 }
 
 .faq-section-label {
-  font-weight: var(--section-heading-font-weight);
-  color: var(--blue);
-  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-blue-600);
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-eyebrow);
   letter-spacing: 1.5px;
-  margin: 0 0 24px;
-    
+  margin: 0 0 var(--space-6);
 }
+
 .faq-section-heading {
-  font-size: 28px;
-  color: var(--ink);
-  font-weight: var(--section-label-font-weight);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  color: var(--color-text-heading);
+  font-weight: 700;
   width: 100%;
   max-width: 500px;
 }
 
 .faq-section-link,
 .faq-panel-link {
-  color: var(--blue);
-  font-weight: var(--section-body-paragrapgh-weight);
+  color: var(--color-blue-600);
+  font-weight: 400;
 }
 
 .faq-section-description,
 .faq-panel {
-  font-weight: var(--section-body-paragrapgh-weight);
-  color: var(--muted);
+  font-weight: 400;
+  color: var(--color-text-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .faq-section-link {
@@ -129,9 +104,9 @@ body {
 }
 
 .accordion {
-  font-weight: var(--section-body-paragrapgh-weight);
-  color: var(--ink);
-  background-color: var(--white);
+  font-weight: 400;
+  color: var(--color-text-heading);
+  background-color: var(--color-white);
   cursor: pointer;
   padding: 20px;
   text-align: left;
@@ -141,21 +116,21 @@ body {
 }
 
 .accordion:hover {
-  background-color: var(--soft-platinum);
-  color: var(--blue);
-  font-weight: var(--section-heading-font-weight);
+  background-color: var(--color-platinum);
+  color: var(--color-blue-600);
+  font-weight: 700;
 }
 
 .accordion.panel-active, .accordion.panel-active:hover {
-  background-color: var(--soft-platinum);
-  font-weight: var(--section-heading-font-weight);
-  color: var(--navy-deep);
+  background-color: var(--color-platinum);
+  font-weight: 700;
+  color: var(--color-navy-900);
 }
 
 .accordion:after {
   content: "+";
   font-size: 15px;
-  color: var(--muted);
+  color: var(--color-text-body);
   float: right;
   margin-left: 5px;
 }
@@ -167,7 +142,7 @@ body {
 .faq-panel {
   max-height: 0;
   padding: 0 18px;
-  background-color: var(--white);
+  background-color: var(--color-white);
   overflow: hidden;
   transition: 0.3s ease-out;
 }
@@ -245,15 +220,15 @@ body {
 
 
 .connect-with-us-label {
-  color: var(--sky-blue);
-  font-weight: var(--section-heading-font-weight);
+  color: var(--color-text-on-dark);
+  font-weight: 700;
   font-size:12px;
   letter-spacing: 2px;
   margin: 0 0 24px;
 }
 
 .connect-with-us-heading {
-  color: var(--white);
+  color: var(--color-white);
   font-weight: 700;
   font-size: 42px;
   width: max-content;
@@ -261,8 +236,8 @@ body {
 }
 
 .connect-with-us-description {
-  color: var(--white);
-  font-weight: var(--section-body-paragrapgh-weight);
+  color: var(--color-white);
+  font-weight: 400;
 }
 
 .connect-with-us-cta {
@@ -276,7 +251,7 @@ body {
     box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
     padding-block: 0.5rem;
     padding-inline: 1.25rem;
-    background-color: var(--white);
+    background-color: var(--color-white);
     border-radius: 15px;
     display: inline-flex;
     align-items: center;
@@ -284,11 +259,11 @@ body {
     width: fit-content;
     max-width: 100%;
     white-space: nowrap;
-    color: var(--navy);
+    color: var(--color-navy-700);
     text-decoration: none;
     gap: 10px;
     font-weight: bold;
-    border: 3px solid var(--ice-blue);
+    border: 3px solid var(--color-ice);
     outline: none;
     overflow: hidden;
     font-size: 15px;
@@ -304,9 +279,9 @@ body {
 
 .connect-with-us-cta:hover {
   transform: scale(1.05);
-  border-color: var(--navy);
-  background-color: var(--blue);
-  color: var(--white);
+  border-color: var(--color-navy-700);
+  background-color: var(--color-blue-600);
+  color: var(--color-white);
 }
 
 .connect-with-us-cta:hover .icon {
