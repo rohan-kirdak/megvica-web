@@ -365,50 +365,66 @@
    CASE STUDY VIDEO HERO
 ========================================= */
 
+/* =========================================
+   CASE STUDY VIDEO HERO
+========================================= */
+
 .page-hero--video {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #07132b;
+    background-color: var(--color-navy-900);
 }
 
 /* Background video */
-
 .page-hero--video .page-hero__video {
     position: absolute;
     inset: 0;
-    z-index: -2;
-
+    z-index: 0;
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
-}
-
-/* Dark overlay */
-
-.page-hero--video::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: linear-gradient(
-        90deg,
-        rgba(7, 19, 43, 0.88) 0%,
-        rgba(7, 19, 43, 0.58) 55%,
-        rgba(7, 19, 43, 0.35) 100%
-    );
-
     pointer-events: none;
 }
 
-/* Keep content above video */
+/* Single balanced overlay */
+.page-hero--video::after {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
+    );
+}
 
+/* Keep hero text above the overlay */
 .page-hero--video .page-hero__container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .page-hero--video::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.50) 0%,
+            rgba(5, 13, 36, 0.65) 100%
+        );
+    }
 }
 /* =========================================
    TABLET RESPONSIVE

@@ -86,6 +86,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
+    font-size: 18px;
 }
 
 .connectedpers1 h2 {
@@ -120,6 +121,7 @@
     margin-bottom: 15px;
 }
 .perspect p{
+    font-size: 18px;
     margin-top: 15px;
     margin-bottom: 15px;
 
@@ -187,7 +189,7 @@
     }
 
     .page-hero__content h1 {
-        margin-bottom: 16px;
+        margin-bottom: 24px;
         font-size: clamp(34px, 9vw, 44px);
     }
 
@@ -271,4 +273,37 @@
         letter-spacing: 1px;
         font-size: 14px;
     }
+}
+
+
+section.page-hero:has(.page-hero__video) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+section.page-hero .page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 19, 43, 0.88),
+    rgba(7, 19, 43, 0.48)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video) > .page-hero__container {
+  position: relative;
+  z-index: 2;
 }

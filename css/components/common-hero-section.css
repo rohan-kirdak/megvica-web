@@ -73,7 +73,7 @@
 
 .page-hero__content h1 {
   max-width: 1100px;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-8);
 
   color: var(--color-white);
   font-family: var(--font-primary);
@@ -101,7 +101,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #07132b;
+    background-color: var(--color-navy-900);
 }
 
 /* Background video */
@@ -117,17 +117,13 @@
 }
 
 /* Video overlay */
-.industry-hero--video::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+.industry-hero--video::after {
     background: linear-gradient(
         90deg,
-        rgba(7, 19, 43, 0.88),
-        rgba(7, 19, 43, 0.55)
+        rgba(5, 13, 36, 0.72) 0%,
+        rgba(5, 13, 36, 0.45) 55%,
+        rgba(5, 13, 36, 0.18) 100%
     );
-    pointer-events: none;
 }
 
 /* Keep hero content above video and overlay */
@@ -166,6 +162,15 @@
   z-index: 2;
 }
 
+.industry-hero--video::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.72) 0%,
+            rgba(5, 13, 36, 0.50) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
+
 @media (max-width: 768px) {
   .page-hero {
     min-height: 440px;
@@ -186,6 +191,14 @@
   .page-hero__content p {
     font-size: 16px;
   }
+
+  .industry-hero--video::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.55) 0%,
+            rgba(5, 13, 36, 0.68) 100%
+        );
+    }
 }
 
 @media (max-width: 600px) {
@@ -209,7 +222,7 @@
   }
 
   .page-hero__content h1 {
-    margin-bottom: 16px;
+    margin-bottom: 24px;
     font-size: clamp(34px, 9vw, 44px);
   }
 
