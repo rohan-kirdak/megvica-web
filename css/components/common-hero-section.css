@@ -72,8 +72,6 @@
 
 .page-hero__content h1 {
   max-width: 1100px;
-  margin: 0 0 var(--space-16);
-
   color: var(--color-white);
   font-family: var(--font-primary);
   font-size: var(--fs-page-h1);

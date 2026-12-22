@@ -403,18 +403,6 @@
     z-index: 2;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-    .page-hero--video::after {
-        background: linear-gradient(
-            90deg,
-            rgba(5, 13, 36, 0.68) 0%,
-            rgba(5, 13, 36, 0.46) 65%,
-            rgba(5, 13, 36, 0.25) 100%
-        );
-    }
-}
-
 /* Mobile */
 @media (max-width: 768px) {
     .page-hero--video::after {
@@ -430,6 +418,14 @@
 ========================================= */
 
 @media (max-width: 1024px) {
+  .page-hero--video::after {
+      background: linear-gradient(
+          90deg,
+          rgba(5, 13, 36, 0.68) 0%,
+          rgba(5, 13, 36, 0.46) 65%,
+          rgba(5, 13, 36, 0.25) 100%
+      );
+  }
 
   .case-overview__top,
   .case-overview__bottom {

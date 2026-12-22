@@ -92,6 +92,7 @@
   overflow: hidden;
   border-radius: 16px; /* optional, matches your cards */
   cursor: pointer;
+  
 }
 .prac-image img {
   width: 100%;
@@ -101,6 +102,7 @@
   transform: scale(1.04);
   transition: transform 1000ms ease-out;
   will-change: transform;
+  
 }
 .prac-image:hover img {
   transform: scale(1.06);
@@ -337,7 +339,42 @@
     min-height: 340px;
   }
 }
-/*MOBILE*/
+/* BREAKPOINT 1: TABLET / SMALL LAPTOP
+   1024px and below*/
+@media (max-width: 1024px) {
+  .Practical-perpectives {
+    min-height: auto;
+    gap: 32px;
+  }
+  .prac-heading {
+    width: 48%;
+    min-width: 0;
+  }
+  .prac-heading h2 {
+    font-size: 36px;
+  }
+  .prac-description {
+    font-size: 17px;
+  }
+  .prac-image {
+    width: 48%;
+    min-width: 0;
+    height: 380px;
+  }
+  .industry-title {
+    font-size: 40px;
+  }
+  .industry-header {
+    gap: 20px;
+    min-width: 0;
+  }
+  .industry-subtitle {
+    white-space: normal;
+    max-width: 350px;
+  }
+}
+/* BREAKPOINT 2: MOBILE
+   768px and below*/
 @media (max-width: 768px) {
   .industry-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -405,53 +442,6 @@
   .industry-card .arrow-icon {
     font-size: 15px;
   }
-}
-/* BREAKPOINT 1: TABLET / SMALL LAPTOP
-   1024px and below*/
-@media (max-width: 1024px) {
-  .Practical-perpectives {
-    min-height: auto;
-    padding: 56px 36px;
-    gap: 32px;
-  }
-  .prac-heading {
-    width: 48%;
-    min-width: 0;
-  }
-  .prac-heading h2 {
-    font-size: 36px;
-  }
-  .prac-description {
-    font-size: 17px;
-  }
-  .prac-image {
-    width: 48%;
-    min-width: 0;
-    height: 380px;
-  }
-  .industry-directory {
-    padding: 68px 40px;
-  }
-  .industry-title {
-    font-size: 40px;
-  }
-  .industry-header {
-    gap: 20px;
-    min-width: 0;
-  }
-  .industry-subtitle {
-    white-space: normal;
-    max-width: 350px;
-  }
-}
-/* BREAKPOINT 2: MOBILE
-   768px and below*/
-@media (max-width: 768px) {
-  html,
-  body {
-    max-width: 100%;
-    overflow-x: clip;
-  }
   .Practical-perpectives,
   .industry-directory {
     max-width: 100%;
@@ -463,7 +453,6 @@
     flex-direction: column !important;
     align-items: flex-start !important;
     min-height: auto;
-    padding: 48px 24px;
     gap: 32px;
   }
   .prac-heading {
@@ -583,7 +572,7 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
 .Practical-perpectives .prac-image {
     flex: 0 1 clamp(58%, (900px - 100%) * 999, 100%);
     max-width: none;
-    height: clamp(300px, 34vw, 540px);
+    
 }
 
 .Practical-perpectives .prac-image img {

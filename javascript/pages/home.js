@@ -446,6 +446,7 @@ stage.addEventListener('pointerup', e => {
   }
 })();
 
+
 /* ============================================================
    BACKGROUND VIDEO HELPER — Muted autoplay & tab pause
    ============================================================ */
