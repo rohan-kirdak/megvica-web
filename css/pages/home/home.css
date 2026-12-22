@@ -1716,6 +1716,7 @@ a:focus-visible {
   }
 }
 /* SHRAVANI - BUSINESS RELEVANCE & INDUSTRY SECTIONS */
+
 .page-container {
   width: 100%;
   max-width: none;
@@ -1729,15 +1730,16 @@ a:focus-visible {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
-
+.business-heading{
+  font-size: 42px;
+}
 .business-section {
   width: 100%;
   margin-bottom: 0;
   padding: var(--section-padding);
 }
-
 .business-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1750,13 +1752,14 @@ a:focus-visible {
 }
 
 .main-heading {
-  font-size: clamp(34px, 4vw, 54px);
+  font-size: 42px;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -1.5px;
   margin-bottom: 35px;
   max-width: 500px;
   color: var(--color-text-heading);
+
 }
 
 .category-list {
@@ -1811,24 +1814,29 @@ a:focus-visible {
 }
 
 .recommendation-card {
-  position: relative;
-  width: 100%;
-  height: 500px;
-  overflow: hidden;
-  border-radius: 10px;
-  isolation: isolate;
-  cursor: pointer;
+    position: relative;
+    width: 100%;
+    height: 500px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    isolation: isolate;
+    cursor: pointer;
+    background: transparent;
 }
 
 .recommendation-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
 }
-
 .recommendation-card:hover .recommendation-image {
   transform: scale(1.05);
 }
@@ -1891,10 +1899,10 @@ a:focus-visible {
 }
 
 .industry-section {
-  width: 100%;
-  padding-bottom: var(--section-space);
-  padding: 0 clamp(24px, 5vw, 80px) 80px; /* adds left/right breathing room */
-  padding-bottom: 80px;  /*changed today*/
+    width: 100%;
+    padding-bottom: var(--section-space);
+    padding: 0 clamp(24px, 5vw, 80px) 80px;
+    padding-bottom: 80px;
 }
 
 .industry-header {
@@ -1906,11 +1914,11 @@ a:focus-visible {
 }
 
 .industry-heading-content .section-label {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .industry-title {
-  font-size: clamp(34px, 4vw, 54px);
+  font-size: 42px;
   font-weight: 600;
   letter-spacing: -1.5px;
   color: var(--color-text-heading);
@@ -1968,6 +1976,7 @@ a:focus-visible {
   cursor: pointer;
 }
 
+
 .home-services-nav {
   display: flex;
   align-items: center;
@@ -2015,9 +2024,10 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top,
-      rgba(5, 12, 28, 0.96) 0%,
-      rgba(5, 12, 28, 0.72) 55%,
-      rgba(5, 12, 28, 0.35) 100%);
+    rgba(5, 12, 28, 0.84) 0%,
+    rgba(5, 12, 28, 0.36) 42%,
+    rgba(5, 12, 28, 0.08) 100%
+  );
   z-index: 1;
   pointer-events: none;
 }
@@ -2031,16 +2041,23 @@ a:focus-visible {
   flex-direction: column;
   /* Stack title above "Explore sector" */
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   color: var(--color-white);
   z-index: 2;
+}
+
+/* Clear inherited spacing so the name sits close to "Explore Sector" */
+.industry-card .industry-card-content > * {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
 }
 
 .industry-card-content h3 {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .industry-card-arrow {
@@ -4096,11 +4113,11 @@ a:focus-visible {
 
 
 .business-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 45px;
-  margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 45px;
+    margin-bottom: 20px;
 }
 
 .business-heading {
@@ -4131,3 +4148,10 @@ a:focus-visible {
 .faq-section-left-container .faq-section-description {
     margin: 0;
 }
+
+
+
+
+
+
+
