@@ -3,25 +3,7 @@
    SCOPED BLUE THEME VARIABLES
 ========================================= */
 :root {
-  --vm-navy: #050d22;
-  --vm-navy-deep: #020817;
-  --vm-blue: #0077ff;
-  --vm-cyan: #38bdf8;
-  --vm-ice: #e3f6fa;
-  --vm-glow: rgba(56, 189, 248, 0.38);
   --vm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Roboto", sans-serif;
-  background-color: #ffffff;
-  overflow-x: hidden;
 }
 
 /* =========================================
@@ -50,7 +32,7 @@ body {
   overflow: hidden;
 }
 
-.page-hero::after {
+.vision-hero::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -195,15 +177,20 @@ body {
 }
 
 
-/* Keep section content above its background video and overlay */
+/* Keep section content above background videos and overlays */
 .vision-hero > .site-container,
 .vision-content-container,
 .mission-container,
 .mission-section-hr-consulting > *,
-.connect-with-us-section > *,
 .site-footer > * {
-  position: relative;
-  z-index: 2;
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep CTA content above its background video */
+.connect-with-us-section > .connect-with-us-content {
+    position: relative;
+    z-index: 2;
 }
 
 /* =========================================
@@ -337,7 +324,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-brand-accent, var(--vm-blue));
+  color: var(--color-brand-accent, var(--color-blue-600));
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 1.5px;
@@ -350,8 +337,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--vm-cyan);
-  box-shadow: 0 0 0 0 var(--vm-glow);
+  background: var(--color-cyan-500);
+  box-shadow: 0 0 0 0 rgba(0, 185, 232, 0.38);
   animation: vmPulseDot 2.2s ease-out infinite;
 }
 
@@ -371,15 +358,15 @@ body {
 
 .vision-section-heading {
   max-width: 9em;
-  color: var(--color-text-heading, var(--vm-navy));
+  color: var(--color-text-heading, var(--color-navy-900));
   font-size: 64px;
   font-weight: 700;
   line-height: 1.1;
   background: linear-gradient(
     90deg,
-    var(--vm-navy) 0%,
-    var(--vm-blue) 50%,
-    var(--vm-navy) 100%
+    var(--color-navy-900) 0%,
+    var(--color-blue-600) 50%,
+    var(--color-navy-900) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -425,7 +412,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-top: 24px;
-  color: var(--vm-blue);
+  color: var(--color-blue-600);
   font-weight: 600;
   text-decoration: none;
   position: relative;
@@ -439,7 +426,7 @@ body {
   bottom: -4px;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--vm-blue), var(--vm-cyan));
+  background: linear-gradient(90deg, var(--color-blue-600), var(--color-cyan-500));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--vm-ease-out);
@@ -547,8 +534,8 @@ body {
 ========================================= */
 .mission-section {
   width: 100%;
-  background-color: var(--vm-navy);
-  color: var(--color-text-white, #ffffff);
+  background-color: var(--color-navy-900);
+  color: var(--color-text-white, var(--color-white));
   padding: 70px;
   position: relative;
   overflow: hidden;
@@ -616,7 +603,7 @@ body {
 }
 
 .mission-description p {
-  color: #a6cde5;
+  color: var(--color-text-on-dark);
   font-size: 14px;
   line-height: 1.8;
   margin: 0;
@@ -670,9 +657,9 @@ body {
   height: 2px;
   background: linear-gradient(
     90deg,
-    var(--vm-blue),
-    var(--vm-cyan),
-    var(--vm-blue)
+    var(--color-blue-600),
+    var(--color-cyan-500),
+    var(--color-blue-600)
   );
   background-size: 200% 100%;
   transform: scaleX(0);
@@ -714,7 +701,7 @@ body {
 
 .card-number {
   display: block;
-  color: var(--vm-cyan);
+  color: var(--color-cyan-500);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -729,7 +716,7 @@ body {
 }
 
 .mission-card p {
-  color: #a6cde5;
+  color: var(--color-text-on-dark);
   font-size: 13px;
   line-height: 1.65;
   margin: 0;
@@ -742,9 +729,9 @@ body {
   width: 100%;
   background: linear-gradient(
     135deg,
-    #e3f6fa 0%,
-    #d4effa 50%,
-    #ebf9fc 100%
+    var(--color-ice) 0%,
+    var(--color-platinum) 50%,
+    var(--color-white) 100%
   );
   background-size: 200% 200%;
   animation: vmSoftGradient 12s ease-in-out infinite alternate;
@@ -790,14 +777,14 @@ body {
 }
 
 .mission-heading-hr-consulting h2 {
-  color: #000103;
+  color: var(--color-text-heading);
   font-size: 64px;
   line-height: 1.15;
   font-weight: 700;
 }
 
 .mission-card-hr-consulting h3 {
-  color: #000103;
+  color: var(--color-text-heading);
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -1px;
@@ -819,7 +806,7 @@ body {
 
 .card-number-hr-consulting {
   display: block;
-  color: var(--color-brand-secondary, var(--vm-blue));
+  color: var(--color-brand-secondary, var(--color-blue-600));
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;

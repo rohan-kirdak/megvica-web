@@ -26,10 +26,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- CSS -->
 
@@ -65,60 +62,20 @@
     <header class="site-header"></header>
 
     <!--HERO SECTION-->
-    <section
-  class="vision-hero"
-  data-bg-video="/assets/videos/vision/employee-workflow.mp4"
-  style="
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    --hero-video: url('/assets/videos/vision/employee-workflow.mp4');
-  "
->
-  <video
-    class="vision-hero__video section-bg-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    aria-hidden="true"
-    style="
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.45;
-    "
-  >
-    <source
-      src="/assets/videos/vision/employee-workflow.mp4"
-      type="video/mp4"
-    />
-  </video>
+    <section class="page-hero">
+      <video
+        class="page-hero__media"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="/assets/videos/vision/employee-workflow.mp4" type="video/mp4" />
+      </video>
 
-  <div
-    class="vision-hero__overlay section-bg-overlay"
-    aria-hidden="true"
-    style="
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(20, 48, 120, 0.58) 0%,
-        rgba(5, 13, 34, 0.82) 100%
-      );
-    "
-  ></div>
-
-  <div
-    class="site-container page-hero__container"
-    style="position: relative; z-index: 2;"
-  >
+      <div class="site-container page-hero__container">
     <div class="page-hero__content">
       <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
         <a href="/index.html">Home</a>
@@ -238,29 +195,23 @@
 
       <!--Conversation with us Section-->
     <!-- Connect With Us Section -->
-<section
-      class="connect-with-us-section case-study-cta--video"
-      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
-
-    <video
-        class="case-study-cta__video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
-        aria-hidden="true">
-        <source
-            src="/assets/videos/case-studies/case-study-cta.mp4"
-            type="video/mp4">
-    </video>
+<section class="connect-with-us-section connect-with-us-section--video">
+        <video
+            class="connect-with-us-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true">
+        <source src="/assets/videos/cta-section-all-main-pages.mp4" type="video/mp4">
+        </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">Let's create better learning journeys.</h2>
+        <h2 class="connect-with-us-heading">Let's Build a Stronger Team.</h2>
 
-        <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
+        <p class="connect-with-us-description">Find the right people and simplify your workforce management.</p>
 
          <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor">

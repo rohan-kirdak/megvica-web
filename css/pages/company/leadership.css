@@ -3,13 +3,11 @@
 ===================================================== */
 
 :root {
-  --color-bg-page: #ffffff;
-  --color-bg-section: #f7f9fc;
-  --color-text-primary: #17263b;
-  --color-text-secondary: #606b79;
-  --color-text-muted: #858e99;
-  --color-brand-accent: #3979bd;
-  --color-border: #d7dce3;
+  --color-bg-page: var(--color-white);
+  --color-bg-section: var(--color-platinum);
+  --color-text-primary: var(--color-text-heading);
+  --color-text-secondary: var(--color-text-body);
+  --color-brand-accent: var(--color-blue-600);
 
   /* Scoped leader motion tokens */
   --leader-cyan: #38bdf8;
@@ -70,7 +68,7 @@ body {
   text-transform: uppercase;
 }
 
-.directors-heading h1 {
+.directors-heading h2 {
   margin: 0;
   color: var(--color-text-primary);
   font-size: clamp(30px, 4vw, 48px);
@@ -80,13 +78,13 @@ body {
 }
 
 .directors-intro {
-  max-width: 480px;
+  max-width: 60ch;
   margin: 0 0 0 auto;
   padding-right: clamp(0px, 4vw, 48px);
   color: var(--color-text-secondary);
   font-size: clamp(15px, 1.25vw, 17px);
   font-weight: 400;
-  line-height: 1.7;
+  line-height: var(--lh-lead);
 }
 
 /* =====================================================

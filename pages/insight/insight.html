@@ -17,6 +17,7 @@
 <!-- COMPONENTS -->
 <link rel="stylesheet" href="/css/components/common-hero-section.css">
 <link rel="stylesheet" href="/css/components/faq.css">
+<link rel="stylesheet" href="/css/pages/work/case-studies/case-study.css">
 
 <!-- PAGE SPECIFIC -->
 <link rel="stylesheet" href="/css/pages/services/service-detail.css">
@@ -24,11 +25,17 @@
 <!-- COMMON JAVASCRIPT -->
 <script src="/javascript/layout/header-footer.js" defer></script>
 <script src="/javascript/components/faq.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="site-header"></header>
 <!-- Hero -->
-<section class="page-hero" style="--hero-image: url('https://thumbs.dreamstime.com/b/overwhelmed-desk-floating-sticky-notes-information-overload-cluttered-busy-home-office-creative-workspace-419122687.jpg');">
+<section class="page-hero industries-hero">
+  <video class="industries-hero__video" autoplay muted loop playsinline>
+    <source src="/assets/videos/insightshero.mp4" type="video/mp4">
+  </video>
   <div class="site-container page-hero__container">
     <div class="page-hero__content">
       <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
@@ -147,13 +154,29 @@
     </div>
     <button class="accordion">Can I discuss how one of these ideas applies to my business?</button>
     <div class="faq-panel">
-      <p>Yes. Every perspective links directly to our <a class="faq-panel-link" href="">Contact</a> page so you can explore how these solutions fit your exact operational context.</p>
+      <p>Yes. Every perspective links directly to our <a class="faq-panel-link" href="/pages/contact/contact-us.html">Contact</a> page so you can explore how these solutions fit your exact operational context.</p>
     </div>
   </div>
 </section>
 
 <!--Conversation with us Section-->
-<section class="connect-with-us-section" style="background-image: linear-gradient(90deg, rgba(3, 29, 59, 0.88) 0%, rgba(3, 29, 59, 0.65) 45%, rgba(3, 29, 59, 0.20) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkax5Cjkb9_GMivqp15u5KnNfYsdg8Tl9cK5rzFGgZSQ&s=10');">
+<section
+      class="connect-with-us-section case-study-cta--video"
+      style="background-image: url('/assets/images/industries/industries-cta-image.jpg');">
+
+    <video
+        class="case-study-cta__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/images/industries/industries-cta-image.jpg"
+        aria-hidden="true">
+        <source
+            src="/assets/videos/case-studies/case-study-cta.mp4"
+            type="video/mp4">
+    </video>
   <div class="connect-with-us-content">
     <p class="connect-with-us-label">START A CONVERSATION</p>
     <h2 class="connect-with-us-heading">Turn an idea into action.</h2>

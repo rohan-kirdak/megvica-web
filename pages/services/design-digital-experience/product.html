@@ -41,14 +41,19 @@
     <!-- COMMON JAVASCRIPT -->
     <script src="/javascript/layout/header-footer.js" defer></script>
     <script src="/javascript/components/faq.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header class="site-header"></header>
 
     <!-- Hero -->
-    <section class="page-hero"
-        style="--hero-image: url('https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');">
+   <section class="page-hero industries-hero">
+  <video class="industries-hero__video" autoplay muted loop playsinline>
+    <source src="/assets/videos/productdesignhero.mp4" type="video/mp4">
+  </video>
         <div class="site-container page-hero__container">
             <div class="page-hero__content">
                 <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
@@ -81,7 +86,7 @@
 <section class="connectedpers">
   <p class="prac-subtitle">SCOPE & DELIVERABLES</p>
   <div class="connectedpers1">
-    <h1>What Product Design Can Include</h1>
+    <h2>What Product Design Can Include</h2>
     <p>Clear direction for what to build, prioritise and improve.</p>
   </div>
   <div class="lines">
@@ -122,29 +127,23 @@
   </div>
 </section>
     <!-- Connect With Us Section -->
-<section
-      class="connect-with-us-section case-study-cta--video"
-      style="background-image: url('/assets/images/services/services-cta-image.jpg');">
-
-    <video
-        class="case-study-cta__video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="/assets/images/industries//assets/images/services/services-cta-image.jpg"
-        aria-hidden="true">
-        <source
-            src="/assets/videos/case-studies/case-study-cta.mp4"
-            type="video/mp4">
-    </video>
+<section class="connect-with-us-section connect-with-us-section--video">
+        <video
+            class="connect-with-us-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true">
+        <source src="/assets/videos/cta-section-all-main-pages.mp4" type="video/mp4">
+        </video>
     <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
-        <h2 class="connect-with-us-heading">Let's create better learning journeys.</h2>
+        <h2 class="connect-with-us-heading">Let's Create Experiences That Stand Out.</h2>
 
-        <p class="connect-with-us-description">Give learners and teams a clearer way forward.</p>
+        <p class="connect-with-us-description">Design better experiences. Build stronger brands.</p>
 
          <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor">

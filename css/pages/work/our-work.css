@@ -507,13 +507,13 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   background: #f1f5f9;
-  color: #475569;
+  color: var(--color-text-body);
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 .erp-stage[data-state="after"] .erp-stage__state-label {
   background: #e8f2fc;
-  color: #0872cf;
+  color: var(--color-blue-600);
 }
 
 .erp-stage__controls {
@@ -561,8 +561,8 @@
   display: flex;
   flex-direction: column;
   border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #d8dee6;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s ease;
@@ -614,12 +614,12 @@
   height: 34px;
   padding: 0 16px;
   background: #f8fafc;
-  border-bottom: 1px solid #d8dee6;
+  border-bottom: 1px solid var(--color-border);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 .erp-item {
@@ -651,9 +651,9 @@
 .erp-obj--email {
   padding: 12px 14px;
   border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-left: 3px solid #0872cf;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-blue-600);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -662,19 +662,19 @@
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 .erp-obj__tag {
   font-weight: 700;
-  color: #0872cf;
+  color: var(--color-blue-600);
 }
 .erp-obj--email strong {
   font-size: 13px;
-  color: #14233b;
+  color: var(--color-text-heading);
 }
 .erp-obj--email small {
   font-size: 11px;
-  color: #475569;
+  color: var(--color-text-body);
 }
 
 /* 2. Chat Bubble */
@@ -692,19 +692,19 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #14233b;
+  color: var(--color-text-heading);
   line-height: 1.3;
 }
 .erp-obj--chat small {
   font-size: 11px;
-  color: #475569;
+  color: var(--color-text-body);
 }
 
 /* 3. Spreadsheet Cells */
 .erp-obj--sheet {
   border-radius: 4px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
   overflow: hidden;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   display: flex;
@@ -716,17 +716,17 @@
   grid-template-columns: 1.2fr 0.8fr 0.8fr;
   align-items: center;
   font-size: 11px;
-  color: #14233b;
+  color: var(--color-text-heading);
 }
 .erp-obj__sheet-head {
   background: #eaf5ee;
   font-weight: 700;
   color: #166534;
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: 1px solid var(--color-border);
 }
 .erp-obj__sheet-row span {
   padding: 6px 8px;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--color-border);
 }
 .erp-obj__sheet-row span:last-child {
   border-right: 0;
@@ -789,8 +789,8 @@
 .erp-obj--call {
   padding: 10px 14px;
   border-radius: 999px;
-  background: #14233b;
-  color: #ffffff;
+  background: var(--color-text-heading);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -808,12 +808,12 @@
 .erp-obj--call strong {
   display: block;
   font-size: 12px;
-  color: #ffffff;
+  color: var(--color-white);
 }
 .erp-obj--call small {
   display: block;
   font-size: 11px;
-  color: #cbd5e1;
+  color: var(--color-border);
 }
 
 /* ERP Table Row (After state) */
@@ -827,7 +827,7 @@
   padding: 0 16px;
   border-bottom: 1px solid #eef2f7;
   font-size: 12px;
-  color: #14233b;
+  color: var(--color-text-heading);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease 0.45s;
@@ -840,19 +840,19 @@
 
 .erp-row__source {
   font-weight: 700;
-  color: #475569;
+  color: var(--color-text-body);
 }
 
 .erp-row__item {
   font-weight: 600;
-  color: #14233b;
+  color: var(--color-text-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .erp-row__owner {
-  color: #475569;
+  color: var(--color-text-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -877,7 +877,7 @@
 
 .erp-row__status--blue {
   background: #e8f2fc;
-  color: #0872cf;
+  color: var(--color-blue-600);
 }
 
 .our-work-featured__content {
@@ -1340,7 +1340,6 @@ body.reveal-ready [data-reveal="gallery-card"].is-visible {
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .our-work-hero__cta,
   .erp-stage__state-label,
   .erp-stage__btn,
   .erp-stage__window,
