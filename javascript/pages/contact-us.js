@@ -16,12 +16,15 @@ const iti = window.intlTelInput(numberInput, {
 
 const countryInput = document.getElementById("country");
 function updateCountry() {
+    if (!countryInput) return;
+
     const selectedCountry = iti.getSelectedCountryData();
     countryInput.value = selectedCountry.name || "";
 }
-
-numberInput.addEventListener("countrychange", updateCountry);
-updateCountry();
+if (countryInput) {
+    numberInput.addEventListener("countrychange", updateCountry);
+    updateCountry();
+}
 
 // Form submission
 form.addEventListener("submit", async function (event) {
