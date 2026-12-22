@@ -7,8 +7,8 @@ if (window.Lenis && !still) {
   requestAnimationFrame(raf);
 }
 
-/* Headings: split into letters for the hover wave */
-document.querySelectorAll('.mg-headline').forEach(h => {
+/* Headings: split into letters for the hover wave (not in About) */
+document.querySelectorAll('.mg-headline:not(#mgHeadline)').forEach(h => {
   const text = h.textContent.trim();
   let n = 0;
   h.setAttribute('aria-label', text);
@@ -26,7 +26,7 @@ if (!still) {
   }), { threshold: 0.2 });
   document.querySelectorAll('.mg-copy > p').forEach((p, i) => {
     p.classList.add('reveal');
-    p.style.transitionDelay = `${i * 120}ms`;
+    p.style.transitionDelay = `${i * 70}ms`;
     io.observe(p);
   });
 }
@@ -45,7 +45,7 @@ if (!still) {
     const front = wrap(pos);
     cards.forEach((card, i) => {
       const a = ((i - pos) / total) * Math.PI * 2;
-      const depth = (1 - Math.cos(a)) / 2; // 0 = front, 1 = back
+      const depth = (1 - Math.cos(a)) / 2;
       const x = Math.sin(a) * Math.min(520, innerWidth * 0.4);
       card.style.transform = `translateX(${x}px) translateZ(${-600 * depth}px) rotateY(${-38 * Math.sin(a)}deg)`;
       card.style.opacity = 1 - depth * 0.75;
@@ -59,7 +59,7 @@ if (!still) {
     clearInterval(timer);
     if (!still) timer = setInterval(() => {
       if (!held && !ring.contains(document.activeElement)) { pos++; draw(); }
-    }, 5000);
+    }, 3000);
   };
   const go = step => { pos += step; draw(); play(); };
 
@@ -130,7 +130,7 @@ if (!still) {
   };
   const run = () => {
     clearInterval(timer);
-    if (!still) timer = setInterval(() => { if (!held) show((now + 1) % total); }, 5000);
+    if (!still) timer = setInterval(() => { if (!held) show((now + 1) % total); }, 3000);
   };
 
   [cards, blocks].forEach(list => list.forEach((el, i) => {
@@ -146,7 +146,7 @@ if (!still) {
   }, { threshold: 0.3 }).observe(section);
 })();
 
-/* Projects: overlay position, tilt and count-up */
+/* Numbers: overlay position, tilt and count-up */
 document.querySelectorAll('.pd-card').forEach(card => {
   card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
@@ -165,7 +165,7 @@ if (!still) {
     let start;
     const step = time => {
       start ??= time;
-      const p = Math.min(1, (time - start) / 1500);
+      const p = Math.min(1, (time - start) / 900);
       target.textContent = Math.round(target.dataset.to * p) + target.dataset.after;
       if (p < 1) requestAnimationFrame(step);
     };
