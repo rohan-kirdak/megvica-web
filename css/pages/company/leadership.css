@@ -3,6 +3,22 @@
 ===================================================== */
 
 :root {
+  --font-primary: Roboto, Arial, sans-serif;
+  --font-secondary: "Noto Serif Display", Georgia, serif;
+
+  --color-navy-900: #050d24;
+  --color-navy-800: #092452;
+  --color-blue-600: #0068d9;
+  --color-cyan-500: #00b9e8;
+  --color-white: #ffffff;
+  --color-platinum: #f2f6fc;
+  --color-ice: #e0ebfc;
+  --color-silver-mist: #dce5f0;
+  --color-text-heading: #14233b;
+  --color-text-body: #526479;
+  --color-muted-slate: #94a3b8;
+  --color-text-on-dark: #dce8f8;
+
   --color-bg-page: var(--color-white);
   --color-bg-section: var(--color-platinum);
   --color-text-primary: var(--color-text-heading);
@@ -11,9 +27,11 @@
 
   /* Scoped leader motion tokens */
   --leader-cyan: #38bdf8;
-  --leader-blue: #0077ff;
-  --leader-navy: #07142c;
+  --leader-blue: #0068d9;
+  --leader-navy: #050d24;
   --leader-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --leader-pad: 70px;
+  --leader-max-width: 1400px;
 }
 
 * {
@@ -27,7 +45,10 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--color-text-primary);
   background-color: var(--color-bg-page);
 }
@@ -38,7 +59,7 @@ body {
 
 .directors-section {
   width: 100%;
-  padding: clamp(56px, 7vw, 108px) clamp(20px, 4vw, 48px);
+  padding: var(--leader-pad);
   background-color: var(--color-bg-section);
 }
 
@@ -46,11 +67,10 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
   align-items: end;
-  gap: clamp(20px, 4vw, 56px);
-  max-width: none;
+  gap: 56px;
+  max-width: var(--leader-max-width);
   width: 100%;
-  margin: 0 0 clamp(48px, 6vw, 80px);
-  padding-left: 22px;
+  margin: 0 auto 70px;
 }
 
 .directors-header .directors-heading {
@@ -61,30 +81,32 @@ body {
   display: inline-block;
   margin: 0 0 10px;
   color: var(--color-brand-accent);
+  font-family: var(--font-primary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
-  line-height: 1.2;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .directors-heading h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(30px, 4vw, 48px);
+  font-family: var(--font-primary);
+  font-size: 42px;
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.22;
   letter-spacing: -0.025em;
 }
 
 .directors-intro {
   max-width: 60ch;
   margin: 0 0 0 auto;
-  padding-right: clamp(0px, 4vw, 48px);
   color: var(--color-text-secondary);
-  font-size: clamp(15px, 1.25vw, 17px);
+  font-family: var(--font-primary);
+  font-size: 17px;
   font-weight: 400;
-  line-height: var(--lh-lead);
+  line-height: 1.6;
 }
 
 /* =====================================================
@@ -97,7 +119,7 @@ body {
   grid-template-columns: 310px minmax(0, 1fr);
   align-items: center;
   max-width: 1120px;
-  margin: 0 auto clamp(56px, 7vw, 96px);
+  margin: 0 auto 80px;
   padding-top: 24px;
   padding-bottom: 24px;
 }
@@ -114,12 +136,12 @@ body {
   grid-row: 1;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 28px;
+  border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(155deg, #e0f2fe 0%, #dbeafe 100%);
-  border: 2px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(155deg, var(--color-ice) 0%, var(--color-platinum) 100%);
+  border: 2px solid rgba(0, 185, 232, 0.45);
   box-shadow:
-    0 24px 54px -14px rgba(7, 20, 44, 0.28),
+    0 24px 54px -14px rgba(5, 13, 36, 0.28),
     0 0 0 6px var(--color-bg-section);
   transition:
     transform 0.55s var(--leader-ease),
@@ -133,9 +155,9 @@ body {
   inset: 0;
   background: linear-gradient(
     165deg,
-    rgba(56, 189, 248, 0.16) 0%,
+    rgba(0, 185, 232, 0.16) 0%,
     transparent 45%,
-    rgba(7, 20, 44, 0.22) 100%
+    rgba(5, 13, 36, 0.22) 100%
   );
   opacity: 0;
   pointer-events: none;
@@ -174,15 +196,15 @@ body {
   grid-column: 1 / -1;
   grid-row: 1;
   margin-left: 145px;
-  padding: clamp(32px, 4vw, 52px) clamp(32px, 4.5vw, 60px) clamp(32px, 4vw, 52px) 215px;
-  border-radius: 36px;
+  padding: 48px 56px 48px 215px;
+  border-radius: 20px;
   background:
-    radial-gradient(90% 70% at 100% 0%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(90% 70% at 100% 0%, rgba(0, 185, 232, 0.1), transparent 60%),
     var(--color-bg-page);
-  border: 1px solid rgba(23, 38, 59, 0.09);
+  border: 1px solid var(--color-silver-mist);
   box-shadow:
-    0 24px 64px -20px rgba(23, 38, 59, 0.14),
-    0 6px 20px rgba(23, 38, 59, 0.05);
+    0 24px 64px -20px rgba(20, 35, 59, 0.14),
+    0 6px 20px rgba(20, 35, 59, 0.05);
   transition:
     transform 0.5s var(--leader-ease),
     box-shadow 0.5s var(--leader-ease),
@@ -191,9 +213,9 @@ body {
 
 .director-profile:hover .director-image {
   transform: translateY(-6px);
-  border-color: var(--leader-cyan);
+  border-color: var(--color-cyan-500);
   box-shadow:
-    0 30px 64px -14px rgba(0, 119, 255, 0.28),
+    0 30px 64px -14px rgba(0, 104, 217, 0.28),
     0 0 0 6px var(--color-bg-section);
 }
 
@@ -208,10 +230,10 @@ body {
 
 .director-profile:hover .director-information {
   transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: rgba(0, 185, 232, 0.35);
   box-shadow:
-    0 30px 72px -20px rgba(0, 119, 255, 0.18),
-    0 8px 24px rgba(23, 38, 59, 0.07);
+    0 30px 72px -20px rgba(0, 104, 217, 0.18),
+    0 8px 24px rgba(20, 35, 59, 0.07);
 }
 
 /* =====================================================
@@ -231,28 +253,31 @@ body {
 .director-heading-group .director-role {
   margin: 0;
   padding: 0;
-  line-height: 1.15;
 }
 
 .director-name,
 .director-information h2 {
   color: var(--color-text-primary);
-  font-size: clamp(24px, 2.5vw, 34px);
+  font-family: var(--font-primary);
+  font-size: 28px;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .director-role {
   color: var(--color-brand-accent);
+  font-family: var(--font-primary);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .director-divider {
   width: 100%;
   height: 2px;
   margin: 18px 0 20px;
-  background: linear-gradient(90deg, var(--leader-blue), var(--leader-cyan), rgba(23, 38, 59, 0.08));
+  background: linear-gradient(90deg, var(--leader-blue), var(--color-cyan-500), var(--color-silver-mist));
   transform-origin: left center;
   transform: scaleX(0.28);
   transition: transform 0.8s var(--leader-ease) 0.2s;
@@ -261,8 +286,10 @@ body {
 .director-description {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: clamp(15px, 1.15vw, 16.5px);
-  line-height: 1.8;
+  font-family: var(--font-primary);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* =====================================================
@@ -305,66 +332,26 @@ body {
 }
 
 /* =====================================================
-   06. RESPONSIVE & REDUCED MOTION
+   06. HERO OVERLAY & ACCESSIBILITY
 ===================================================== */
 
-@media (max-width: 900px) {
-  .directors-header {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 40px;
-    padding-left: 0;
-  }
-
-  .directors-header .directors-heading {
-    padding-left: 0;
-  }
-
-  .directors-intro {
-    margin-left: 0;
-    max-width: 100%;
-    padding-right: 0;
-  }
-
-  .director-profile {
-    grid-template-columns: 1fr;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .director-image {
-    grid-column: 1;
-    grid-row: 1;
-    width: min(300px, 76%);
-    margin: 0 auto;
-    box-shadow: 0 20px 44px -14px rgba(7, 20, 44, 0.25);
-  }
-
-  .director-information {
-    grid-column: 1;
-    grid-row: 2;
-    margin-left: 0;
-    margin-top: -64px;
-    padding: 88px 24px 28px;
-    border-radius: 24px;
-  }
+.page-hero.vision-hero .section-bg-video {
+  opacity: 1;
 }
 
-@media (max-width: 576px) {
-  .directors-header .directors-heading {
-    padding-left: 0;
-  }
+.page-hero.vision-hero .vision-hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 13, 36, 0.65) 0%,
+    rgba(5, 13, 36, 0.4) 55%,
+    rgba(5, 13, 36, 0.2) 100%
+  );
 }
 
-@media (max-width: 480px) {
-  .director-image {
-    border-radius: 20px;
-  }
-
-  .director-information {
-    margin-top: -56px;
-    padding: 76px 20px 24px;
-  }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -381,27 +368,102 @@ body {
   }
 }
 
-/* Leadership hero background visibility */
-.page-hero.vision-hero .section-bg-video {
-    opacity: 1;
-}
+/* =====================================================
+   07. MEDIA QUERY 1: TABLETS & SMALL LAPTOPS (<= 992px)
+===================================================== */
 
-.page-hero.vision-hero .vision-hero__overlay {
+@media (max-width: 992px) {
+  :root {
+    --leader-pad: 40px;
+  }
+
+  .directors-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .directors-heading h2 {
+    font-size: 36px;
+  }
+
+  .directors-intro {
+    margin-left: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .director-profile {
+    grid-template-columns: 1fr;
+    margin-bottom: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .director-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 300px;
+    max-width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 20px 44px -14px rgba(5, 13, 36, 0.25);
+  }
+
+  .director-information {
+    grid-column: 1;
+    grid-row: 2;
+    margin-left: 0;
+    margin-top: -64px;
+    padding: 88px 32px 32px;
+    border-radius: 20px;
+  }
+
+  .director-name,
+  .director-information h2 {
+    font-size: 24px;
+  }
+
+  .page-hero.vision-hero .vision-hero__overlay {
     background: linear-gradient(
-        90deg,
-        rgba(5, 13, 36, 0.65) 0%,
-        rgba(5, 13, 36, 0.40) 55%,
-        rgba(5, 13, 36, 0.20) 100%
+      180deg,
+      rgba(5, 13, 36, 0.5) 0%,
+      rgba(5, 13, 36, 0.65) 100%
     );
+  }
 }
 
-/* Mobile overlay */
-@media (max-width: 768px) {
-    .page-hero.vision-hero .vision-hero__overlay {
-        background: linear-gradient(
-            180deg,
-            rgba(5, 13, 36, 0.50) 0%,
-            rgba(5, 13, 36, 0.65) 100%
-        );
-    }
+/* =====================================================
+   08. MEDIA QUERY 2: MOBILE PHONES (<= 576px)
+===================================================== */
+
+@media (max-width: 576px) {
+  :root {
+    --leader-pad: 24px;
+  }
+
+  .directors-heading h2 {
+    font-size: 28px;
+  }
+
+  .directors-intro,
+  .director-description {
+    font-size: 16px;
+  }
+
+  .director-image {
+    width: 240px;
+    max-width: 100%;
+    border-radius: 20px;
+  }
+
+  .director-information {
+    margin-top: -56px;
+    padding: 76px 20px 24px;
+    border-radius: 20px;
+  }
+
+  .director-name,
+  .director-information h2 {
+    font-size: 22px;
+  }
 }
