@@ -546,7 +546,10 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
   z-index: 2;
 }
 
-/* CAPABILITY PATHWAY: all screen sizes */
+/* =========================================
+   CAPABILITY PATHWAY: OVERLAP CARD
+   All screen sizes, this section only
+========================================= */
 .Practical-perpectives {
     flex-direction: row !important;
     flex-wrap: wrap !important;
@@ -554,28 +557,32 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
     align-items: center !important;
     column-gap: 0;
     row-gap: 24px;
-    padding: clamp(48px, 6.9vw, 70px) clamp(20px, 5vw, 60px) 40px;
+    padding: clamp(40px, 5vw, 70px) clamp(20px, 4vw, 60px) 40px;
 }
+
 .Practical-perpectives .prac-heading {
     flex: 0 1 clamp(46%, (900px - 100%) * 999, 100%);
     margin-right: calc(-1 * clamp(0px, (100% - 900px) * 999, 4%));
     max-width: none;
     min-width: 0;
     box-sizing: border-box;
-    padding: clamp(24px, 3.9vw, 52px) clamp(20px, 3.6vw, 48px);
+    padding: clamp(24px, 3.2vw, 52px) clamp(20px, 3vw, 48px);
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     box-shadow: 0 24px 60px -24px rgba(16, 39, 68, 0.28);
 }
+
 .Practical-perpectives .prac-heading h2 {
-    font-size: clamp(34px, 2.6vw, 48px);
+    font-size: clamp(28px, 3vw, 48px);
 }
+
 .Practical-perpectives .prac-image {
     flex: 0 1 clamp(58%, (900px - 100%) * 999, 100%);
     max-width: none;
-    height: clamp(300px, 31vw, 540px);
+    height: clamp(300px, 34vw, 540px);
 }
+
 .Practical-perpectives .prac-image img {
     object-position: center 80%;
 }

@@ -1872,7 +1872,7 @@ a:focus-visible {
 .card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 13, 36, 0.92), rgba(5, 13, 36, 0.35), transparent);
+  background: linear-gradient(to top, rgba(5, 10, 30, 0.35), rgba(5, 13, 36, 0.08), transparent);
   z-index: 1;
 }
 
@@ -1928,6 +1928,8 @@ a:focus-visible {
 
 .industry-section {
   width: 100%;
+  padding: 0 clamp(24px, 5vw, 80px) 80px; /* adds left/right breathing room */
+  padding-bottom: 80px;  /*changed today*/
 }
 
 .industry-header {
@@ -1969,6 +1971,7 @@ a:focus-visible {
   width: 100%;
   display: flex;
   align-items: center;
+  margin-bottom: 16px; /*changed today*/
 }
 
 .industry-slider {
