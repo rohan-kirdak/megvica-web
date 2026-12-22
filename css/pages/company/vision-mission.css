@@ -877,11 +877,6 @@
     align-self: stretch;
   }
 
-  .mission-section,
-  .mission-section-hr-consulting {
-    padding: var(--section-padding);
-  }
-
   .mission-header {
     flex-direction: column;
     align-items: flex-start;
@@ -898,6 +893,16 @@
   .mission-card,
   .mission-card-hr-consulting {
     flex: 1 1 calc((100% - 28px) / 2);
+  }
+
+  .vision-content-container > .vision-text-content,
+  .vision-content-container > .vision-image-wrapper {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .vision-content-container > .vision-image-wrapper {
+    height: 380px;
   }
 }
 
@@ -925,11 +930,6 @@
     height: 260px;
   }
 
-  .mission-section,
-  .mission-section-hr-consulting {
-    padding: var(--section-padding);
-  }
-
   .mission-header {
     gap: 18px;
     margin-bottom: 32px;
@@ -944,6 +944,10 @@
   .mission-card-hr-consulting {
     flex: 1 1 100%;
     width: 100%;
+  }
+
+  .vision-content-container > .vision-image-wrapper {
+    height: 270px;
   }
 }
 
@@ -973,22 +977,4 @@
 .vision-content-container .vision-section-heading {
   font-size: clamp(40px, 4.2vw, 56px);
   max-width: 100%;
-}
-
-@media (max-width: 992px) {
-  .vision-content-container > .vision-text-content,
-  .vision-content-container > .vision-image-wrapper {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-
-  .vision-content-container > .vision-image-wrapper {
-    height: 380px;
-  }
-}
-
-@media (max-width: 576px) {
-  .vision-content-container > .vision-image-wrapper {
-    height: 270px;
-  }
 }
