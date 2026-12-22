@@ -359,6 +359,20 @@ select:focus-visible {
   box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
+@keyframes shine {
+  0% {
+    left: -100px;
+  }
+
+  60% {
+    left: 100%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
