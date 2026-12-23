@@ -12,6 +12,8 @@ if (homeServicesSection) {
   let elapsed = 0;
   let lastFrame = performance.now();
   let isPaused = false;
+  let isInView = true;
+  let servicesRafId = null;
 
   function homeServicesShowSlide(index) {
     homeServicesCurrentIndex = (index + total) % total;
@@ -36,29 +38,41 @@ if (homeServicesSection) {
   }
 
   function homeServicesLoop(now) {
+    servicesRafId = null;
+    if (isPaused || !isInView || document.hidden) return;
+
     const dt = now - lastFrame;
     lastFrame = now;
-
-    if (!isPaused && !document.hidden) {
-      elapsed += dt;
-      const pct = Math.min((elapsed / DURATION) * 100, 100);
-      const activeTab = homeServicesTabs[homeServicesCurrentIndex];
-      if (activeTab) {
-        activeTab.style.setProperty("--progress", `${pct}%`);
-      }
-
-      if (elapsed >= DURATION) {
-        homeServicesShowSlide(homeServicesCurrentIndex + 1);
-      }
+    elapsed += dt;
+    const pct = Math.min((elapsed / DURATION) * 100, 100);
+    const activeTab = homeServicesTabs[homeServicesCurrentIndex];
+    if (activeTab) {
+      activeTab.style.setProperty("--progress", `${pct}%`);
     }
 
-    requestAnimationFrame(homeServicesLoop);
+    if (elapsed >= DURATION) {
+      homeServicesShowSlide(homeServicesCurrentIndex + 1);
+    }
+
+    servicesRafId = requestAnimationFrame(homeServicesLoop);
+  }
+
+  function updateServicesLoop() {
+    if (!isPaused && isInView && !document.hidden) {
+      if (servicesRafId === null) {
+        lastFrame = performance.now();
+        servicesRafId = requestAnimationFrame(homeServicesLoop);
+      }
+    } else if (servicesRafId !== null) {
+      cancelAnimationFrame(servicesRafId);
+      servicesRafId = null;
+    }
   }
 
   homeServicesTabs.forEach((tab, i) => {
     tab.addEventListener("click", () => homeServicesShowSlide(i));
-    tab.addEventListener("mouseenter", () => { isPaused = true; });
-    tab.addEventListener("mouseleave", () => { isPaused = false; });
+    tab.addEventListener("mouseenter", () => { isPaused = true; updateServicesLoop(); });
+    tab.addEventListener("mouseleave", () => { isPaused = false; updateServicesLoop(); });
   });
 
   homeServicesSlides.forEach((slide, i) => {
@@ -70,8 +84,8 @@ if (homeServicesSection) {
   });
 
   if (homeServicesSlider) {
-    homeServicesSlider.addEventListener("mouseenter", () => { isPaused = true; });
-    homeServicesSlider.addEventListener("mouseleave", () => { isPaused = false; });
+    homeServicesSlider.addEventListener("mouseenter", () => { isPaused = true; updateServicesLoop(); });
+    homeServicesSlider.addEventListener("mouseleave", () => { isPaused = false; updateServicesLoop(); });
   }
 
   const homeServicesPrev = homeServicesSection.querySelector("#homeServicesPrev");
@@ -90,7 +104,16 @@ if (homeServicesSection) {
   }
 
   homeServicesShowSlide(0);
-  requestAnimationFrame(homeServicesLoop);
+  if ("IntersectionObserver" in window) {
+    const servicesObserver = new IntersectionObserver(entries => {
+      isInView = entries[0].isIntersecting;
+      updateServicesLoop();
+    }, { threshold: 0.05 });
+    servicesObserver.observe(homeServicesSection);
+  } else {
+    updateServicesLoop();
+  }
+  document.addEventListener("visibilitychange", updateServicesLoop);
 }
 
 //Sujal//
@@ -103,59 +126,98 @@ const ROW1 = [
   { hue: 210, img: 'https://images.pexels.com/photos/4348394/pexels-photo-4348394.jpeg', tag: 'FEATURED · SAMPLE TESTIMONIAL · BRAND IDENTITY DESIGN', quote: 'Their brand identity design brought consistency and purpose to how our company presents itself across every channel.', name: 'Sample Brand Manager', role: 'Illustrative feedback · client attribution added on approval' }
 ];
 const SPEED = 0.12;   // cards per second (lower = slower; 0.12 = one card every ~8 seconds)
- 
+
 /* ================== LOGIC (no need to edit) ================== */
 const $ = s => document.querySelector(s);
 const n = ROW1.length;
 const st = s => `--hue:${s.hue};${s.img ? `--img:url('${s.img}')` : ''}`;
- 
-$('#testimonialTrack').innerHTML = ROW1.map(s => `
+
+const track = $('#testimonialTrack');
+const stage = $('#testimonialStage');
+const prevBtn = $('#prevBtn');
+const nextBtn = $('#nextBtn');
+
+if (track && stage && prevBtn && nextBtn) {
+  track.innerHTML = ROW1.map(s => `
   <article class="testimonial-card ${s.img ? '' : 'is-placeholder'}" style="${st(s)}" aria-roledescription="slide"><div class="testimonial-card-inner">
     <div class="testimonial-media"><div class="testimonial-image"></div></div>
     <div class="testimonial-content"><div class="testimonial-tag">${s.tag}</div><p class="testimonial-quote">“${s.quote}”</p><div class="testimonial-author"><b>${s.name}</b><span>${s.role}</span></div></div>
   </div></article>`).join('');
- 
-const stage = $('#testimonialStage');
-const cards = [...document.querySelectorAll('.testimonial-card')];
-const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;   // visitors who prefer no motion: arrows only
-let pos = 0, vel = reduceMotion ? 0 : SPEED, nudge = 0, hovering = false;
-let last = performance.now(), offs = [];
- 
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  vel += ((hovering || reduceMotion ? 0 : SPEED) - vel) * (1 - Math.exp(-dt * 4));   // eases to a stop / back to speed
-  const take = nudge * (1 - Math.exp(-dt * 5)); nudge -= take;
-  pos += vel * dt + take;
-  cards.forEach((el, i) => {
-    let o = i - pos; o -= n * Math.round(o / n);
-    const a = Math.abs(o); offs[i] = o;
-    el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--a', a.toFixed(3));
-    el.style.setProperty('--op', (a <= 2 ? 1 - a * .22 : Math.max(0, (3 - a) * .56)).toFixed(3));
-    el.style.zIndex = Math.round(100 - a * 10);
-  });
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(t => { last = t; frame(t); });
- 
-/* pointer anywhere on the slider -> it stays still; pointer leaves -> it moves again */
-stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
- 
-$('#prevBtn').onclick = () => nudge += Math.round(pos) - pos - 1;
-$('#nextBtn').onclick = () => nudge += Math.round(pos) - pos + 1;
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#nextBtn').click(); if (e.key === 'ArrowLeft') $('#prevBtn').click(); });
-let sx = null;
-stage.addEventListener('pointerdown', e => sx = e.clientX);
-stage.addEventListener('pointerup', e => {
-  if (sx === null) return;
-  const d = e.clientX - sx; sx = null;
-  if (Math.abs(d) > 50) nudge += d < 0 ? 1 : -1;                 // swipe
-  else if (Math.abs(d) < 8) {                                    // click a side card -> bring to centre
-    const i = cards.indexOf(e.target.closest('.testimonial-card'));
-    if (i > -1 && Math.abs(offs[i]) > 0.5) nudge += offs[i];
-  }
-}); 
 
+  const cards = [...document.querySelectorAll('.testimonial-card')];
+  const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;   // visitors who prefer no motion: arrows only
+  let pos = 0, vel = reduceMotion ? 0 : SPEED, nudge = 0, hovering = false, isInView = true, testimonialRafId = null;
+  let last = performance.now(), offs = [];
+
+  function drawCards() {
+    cards.forEach((el, i) => {
+      let o = i - pos; o -= n * Math.round(o / n);
+      const a = Math.abs(o); offs[i] = o;
+      el.style.setProperty('--o', o.toFixed(3)); el.style.setProperty('--a', a.toFixed(3));
+      el.style.setProperty('--op', (a <= 2 ? 1 - a * .22 : Math.max(0, (3 - a) * .56)).toFixed(3));
+      el.style.zIndex = Math.round(100 - a * 10);
+    });
+  }
+
+  function frame(now) {
+    testimonialRafId = null;
+    if (!isInView || document.hidden) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    vel += ((hovering || reduceMotion ? 0 : SPEED) - vel) * (1 - Math.exp(-dt * 4));   // eases to a stop / back to speed
+    const take = nudge * (1 - Math.exp(-dt * 5)); nudge -= take;
+    pos += vel * dt + take;
+    drawCards();
+    const settled = (hovering || reduceMotion) && Math.abs(vel) < 0.001 && Math.abs(nudge) < 0.001;
+    if (!settled) testimonialRafId = requestAnimationFrame(frame);
+  }
+
+  function updateTestimonialLoop() {
+    if (isInView && !document.hidden) {
+      if (testimonialRafId === null) {
+        last = performance.now();
+        testimonialRafId = requestAnimationFrame(frame);
+      }
+    } else if (testimonialRafId !== null) {
+      cancelAnimationFrame(testimonialRafId);
+      testimonialRafId = null;
+    }
+  }
+
+  drawCards();
+  const testimonialSection = stage.closest('section') || stage;
+  if ('IntersectionObserver' in window) {
+    const testimonialObserver = new IntersectionObserver(entries => {
+      isInView = entries[0].isIntersecting;
+      updateTestimonialLoop();
+    }, { threshold: 0.05 });
+    testimonialObserver.observe(testimonialSection);
+  } else {
+    updateTestimonialLoop();
+  }
+  document.addEventListener('visibilitychange', updateTestimonialLoop);
+
+  /* pointer anywhere on the slider -> it stays still; pointer leaves -> it moves again */
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; updateTestimonialLoop(); } });
+
+  prevBtn.addEventListener('click', () => { nudge += Math.round(pos) - pos - 1; updateTestimonialLoop(); });
+  nextBtn.addEventListener('click', () => { nudge += Math.round(pos) - pos + 1; updateTestimonialLoop(); });
+  testimonialSection.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') nextBtn.click();
+    if (e.key === 'ArrowLeft') prevBtn.click();
+  });
+  let sx = null;
+  stage.addEventListener('pointerdown', e => sx = e.clientX);
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const d = e.clientX - sx; sx = null;
+    if (Math.abs(d) > 50) { nudge += d < 0 ? 1 : -1; updateTestimonialLoop(); }               // swipe
+    else if (Math.abs(d) < 8 && e.target instanceof Element) {                                 // click a side card -> bring to centre
+      const i = cards.indexOf(e.target.closest('.testimonial-card'));
+      if (i > -1 && Math.abs(offs[i]) > 0.5) { nudge += offs[i]; updateTestimonialLoop(); }
+    }
+  });
+}
 //Ankita//
 /* ============================================================
    SUB-SECTION 1: PROCESS (#process) — AURORA CLIP + ALL-STAGE MOTION
@@ -251,6 +313,26 @@ stage.addEventListener('pointerup', e => {
   const progressFill = document.getElementById("processProgressFill");
   const processAurora = document.getElementById("processAurora");
   const autoplayStatus = document.getElementById("processAutoplayStatus");
+  const prevStageBtn = document.getElementById("processPrevStage");
+  const nextStageBtn = document.getElementById("processNextStage");
+
+  if (
+    !stageButtons.length ||
+    !stageContent ||
+    !stageNumber ||
+    !stageTitle ||
+    !stageDescription ||
+    !stageOutput ||
+    !stageVisual ||
+    !stageVisualShell ||
+    !progressFill ||
+    !processAurora ||
+    !autoplayStatus ||
+    !prevStageBtn ||
+    !nextStageBtn
+  ) {
+    return;
+  }
 
   let currentStage = 1;
   let isHoverPaused = false;
@@ -351,11 +433,11 @@ stage.addEventListener('pointerup', e => {
     });
   });
 
-  document.getElementById("processPrevStage").addEventListener("click", () => {
+  prevStageBtn.addEventListener("click", () => {
     selectStage(currentStage <= 1 ? processStages.length : currentStage - 1);
   });
 
-  document.getElementById("processNextStage").addEventListener("click", () => {
+  nextStageBtn.addEventListener("click", () => {
     selectStage(currentStage >= processStages.length ? 1 : currentStage + 1);
   });
 
@@ -461,13 +543,13 @@ stage.addEventListener('pointerup', e => {
     return;
   }
 
-  video.play().catch(() => {});
+  video.play().catch(() => { });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       video.pause();
     } else {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
   });
 })();
@@ -481,71 +563,71 @@ const recommendationCards = document.querySelectorAll(".recommendation-card");
 let activeCardIndex = 0;
 // Show the selected recommendation card
 function showRecommendation(index) {
-    if (
-        index < 0 ||
-        index >= recommendationCards.length ||
-        index >= categoryButtons.length
-    ) {
-        return;
+  if (
+    index < 0 ||
+    index >= recommendationCards.length ||
+    index >= categoryButtons.length
+  ) {
+    return;
+  }
+
+  // Remove active state from all buttons
+  categoryButtons.forEach((button) => {
+    button.classList.remove("active");
+    button.setAttribute("aria-pressed", "false");
+  });
+
+  // Activate the selected button
+  categoryButtons[index].classList.add("active");
+  categoryButtons[index].setAttribute("aria-pressed", "true");
+
+  // Hide all recommendation cards
+  recommendationCards.forEach((card) => {
+    card.style.display = "none";
+  });
+
+  // Show the selected card
+  const selectedCard = recommendationCards[index];
+  selectedCard.style.display = "block";
+
+  // Smooth entrance animation
+  selectedCard.animate(
+    [
+      {
+        opacity: 0,
+        transform: "translateY(15px)"
+      },
+      {
+        opacity: 1,
+        transform: "translateY(0)"
+      }
+    ],
+    {
+      duration: 450,
+      easing: "ease-out"
     }
+  );
 
-    // Remove active state from all buttons
-    categoryButtons.forEach((button) => {
-        button.classList.remove("active");
-        button.setAttribute("aria-pressed", "false");
-    });
-
-    // Activate the selected button
-    categoryButtons[index].classList.add("active");
-    categoryButtons[index].setAttribute("aria-pressed", "true");
-
-    // Hide all recommendation cards
-    recommendationCards.forEach((card) => {
-        card.style.display = "none";
-    });
-
-    // Show the selected card
-    const selectedCard = recommendationCards[index];
-    selectedCard.style.display = "block";
-
-    // Smooth entrance animation
-    selectedCard.animate(
-        [
-            {
-                opacity: 0,
-                transform: "translateY(15px)"
-            },
-            {
-                opacity: 1,
-                transform: "translateY(0)"
-            }
-        ],
-        {
-            duration: 450,
-            easing: "ease-out"
-        }
-    );
-
-    activeCardIndex = index;
+  activeCardIndex = index;
 }
 
 // Add events to category buttons
 categoryButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-        showRecommendation(index);
-    });
+  button.addEventListener("click", () => {
+    showRecommendation(index);
+  });
 
-    button.addEventListener("mouseenter", () => {
-        showRecommendation(index);
-    });
+  button.addEventListener("mouseenter", () => {
+    showRecommendation(index);
+  });
 
-    button.addEventListener("focus", () => {
-        showRecommendation(index);
-    });
+  button.addEventListener("focus", () => {
+    showRecommendation(index);
+  });
 });
 
 if (categoryButtons.length && recommendationCards.length) {
-    showRecommendation(0);
+  showRecommendation(0);
 }
 
 // Industry Slider
@@ -554,135 +636,160 @@ const industryPrev = document.getElementById("industryPrev");
 const industryNext = document.getElementById("industryNext");
 
 if (industrySlider) {
-    const originalCards = Array.from(
-        industrySlider.querySelectorAll(".industry-card")
-    );
+  const originalCards = Array.from(
+    industrySlider.querySelectorAll(".industry-card")
+  );
 
-    // Duplicate cards to create a continuous loop
-    originalCards.forEach(card => {
-        const clone = card.cloneNode(true);
+  // Duplicate cards to create a continuous loop
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
 
-        clone.setAttribute("aria-hidden", "true");
+    clone.setAttribute("aria-hidden", "true");
 
-        clone.querySelectorAll("a, button, input, select, textarea").forEach(element => {
-            element.setAttribute("tabindex", "-1");
-        });
-
-        industrySlider.appendChild(clone);
+    clone.querySelectorAll("a, button, input, select, textarea").forEach(element => {
+      element.setAttribute("tabindex", "-1");
     });
 
-    let position = 0;
-    let speed = 65;
-    let lastTime = 0;
-    let isPaused = false;
-    let isAnimating = false;
+    industrySlider.appendChild(clone);
+  });
 
-    function getLoopWidth() {
-        return industrySlider.scrollWidth / 2;
+  let position = 0;
+  let speed = 65;
+  let lastTime = 0;
+  let isHovered = false;
+  let isInView = true;
+  let isAnimating = false;
+  let sliderRafId = null;
+
+  function getLoopWidth() {
+    return industrySlider.scrollWidth / 2;
+  }
+
+  function animateSlider(timestamp) {
+    sliderRafId = null;
+    if (isHovered || isAnimating || !isInView || document.hidden) return;
+
+    if (!lastTime) {
+      lastTime = timestamp;
     }
 
-    function animateSlider(timestamp) {
-        if (!lastTime) {
-            lastTime = timestamp;
-        }
+    const deltaTime = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
 
-        const deltaTime = (timestamp - lastTime) / 1000;
-        lastTime = timestamp;
+    position += speed * deltaTime;
 
-        if (!isPaused && !isAnimating) {
-            position += speed * deltaTime;
+    const loopWidth = getLoopWidth();
 
-            const loopWidth = getLoopWidth();
-
-            if (position >= loopWidth) {
-                position -= loopWidth;
-            }
-
-            industrySlider.scrollLeft = position;
-        }
-
-        requestAnimationFrame(animateSlider);
+    if (position >= loopWidth) {
+      position -= loopWidth;
     }
 
-    function moveByCard(direction) {
-        if (isAnimating) return;
+    industrySlider.scrollLeft = position;
 
-        const card = originalCards[0];
+    sliderRafId = requestAnimationFrame(animateSlider);
+  }
 
-        if (!card) return;
-
-        const styles = getComputedStyle(industrySlider);
-        const gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
-        const step = card.getBoundingClientRect().width + gap;
-
-        isAnimating = true;
-
-        const startPosition = position;
-        const targetPosition = startPosition + (step * direction);
-        const startTime = performance.now();
-        const duration = 450;
-
-        function move(timestamp) {
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
-
-            position = startPosition +
-                (targetPosition - startPosition) * easedProgress;
-
-            const loopWidth = getLoopWidth();
-
-            if (position < 0) {
-                position += loopWidth;
-            }
-
-            if (position >= loopWidth) {
-                position -= loopWidth;
-            }
-
-            industrySlider.scrollLeft = position;
-
-            if (progress < 1) {
-                requestAnimationFrame(move);
-            } else {
-                isAnimating = false;
-            }
-        }
-
-        requestAnimationFrame(move);
-    }
-
-    if (industryPrev) {
-        industryPrev.addEventListener("click", () => moveByCard(-1));
-    }
-
-    if (industryNext) {
-        industryNext.addEventListener("click", () => moveByCard(1));
-    }
-
-    // Pause when the mouse enters the slider
-    industrySlider.addEventListener("mouseenter", () => {
-        isPaused = true;
-    });
-
-    industrySlider.addEventListener("mouseleave", () => {
-        isPaused = false;
-    });
-
-    document.addEventListener("visibilitychange", () => {
-        isPaused = document.hidden;
+  function updateSliderLoop() {
+    if (!isHovered && !isAnimating && isInView && !document.hidden) {
+      if (sliderRafId === null) {
         lastTime = 0;
-    });
+        sliderRafId = requestAnimationFrame(animateSlider);
+      }
+    } else if (sliderRafId !== null) {
+      cancelAnimationFrame(sliderRafId);
+      sliderRafId = null;
+    }
+  }
 
-    requestAnimationFrame(animateSlider);
-}
-document.querySelectorAll(".industry-card").forEach(card => {
-    card.addEventListener("click", function (e) {
-        const link = this.querySelector(".industry-card-arrow");
-        if (link) {
-            window.location.href = link.href;
-        }
+  function moveByCard(direction) {
+    if (isAnimating) return;
+
+    const card = originalCards[0];
+
+    if (!card) return;
+
+    const styles = getComputedStyle(industrySlider);
+    const gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
+    const step = card.getBoundingClientRect().width + gap;
+
+    isAnimating = true;
+
+    const startPosition = position;
+    const targetPosition = startPosition + (step * direction);
+    const startTime = performance.now();
+    const duration = 450;
+
+    function move(timestamp) {
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      position = startPosition +
+        (targetPosition - startPosition) * easedProgress;
+
+      const loopWidth = getLoopWidth();
+
+      if (position < 0) {
+        position += loopWidth;
+      }
+
+      if (position >= loopWidth) {
+        position -= loopWidth;
+      }
+
+      industrySlider.scrollLeft = position;
+
+      if (progress < 1) {
+        requestAnimationFrame(move);
+      } else {
+        isAnimating = false;
+        updateSliderLoop();
+      }
+    }
+
+    updateSliderLoop();
+    requestAnimationFrame(move);
+  }
+
+  if (industryPrev) {
+    industryPrev.addEventListener("click", () => moveByCard(-1));
+  }
+
+  if (industryNext) {
+    industryNext.addEventListener("click", () => moveByCard(1));
+  }
+
+  // Pause when the mouse enters the slider
+  industrySlider.addEventListener("mouseenter", () => {
+    isHovered = true;
+    updateSliderLoop();
+  });
+
+  industrySlider.addEventListener("mouseleave", () => {
+    isHovered = false;
+    updateSliderLoop();
+  });
+
+  document.addEventListener("visibilitychange", updateSliderLoop);
+
+  industrySlider.querySelectorAll(".industry-card").forEach(card => {
+    card.addEventListener("click", function () {
+      const link = this.querySelector(".industry-card-arrow");
+      if (link) {
+        window.location.href = link.href;
+      }
     });
-});
+  });
+
+  if ("IntersectionObserver" in window) {
+    const sliderObserver = new IntersectionObserver(entries => {
+      isInView = entries[0].isIntersecting;
+      updateSliderLoop();
+    }, { threshold: 0.05 });
+    sliderObserver.observe(industrySlider);
+  } else {
+    updateSliderLoop();
+  }
+}
 
 //Kartik//
 /*let acc = document.getElementsByClassName("accordion");

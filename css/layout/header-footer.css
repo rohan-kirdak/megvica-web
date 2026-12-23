@@ -1,5 +1,3 @@
-@import url('/css/base/design-system.css');
-
 /* ==========================================================================
    GLOBAL RESET & OVERFLOW FIX
    ========================================================================== */
@@ -192,9 +190,9 @@ svg {
     margin-left: clamp(6px, 0.8vw, 12px);
     padding: 5px 14px;
 
-    background-color: var(--white, #ffffff);
-    color: var(--navy, #071d36);
-    border: 2px solid var(--white);
+    background-color: var(--color-white);
+    color: var(--color-navy-900);
+    border: 2px solid var(--color-white);
     border-radius: 12px;
 
     font-size: 13px;
@@ -223,9 +221,9 @@ svg {
 
 /* Hover */
 .header-cta:hover {
-    border-color: var(--blue);
-    background-color: var(--blue, #0866cf);
-    color: var(--white, #ffffff);
+    border-color: var(--color-blue-600);
+    background-color: var(--color-blue-600);
+    color: var(--color-white);
 }
 
 .header-cta:hover .icon {
