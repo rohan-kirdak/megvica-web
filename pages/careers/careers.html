@@ -8,10 +8,10 @@
   <title>Careers | MEGVICA</title>
   <link rel="stylesheet" href="/css/base/design-system.css">
   <link rel="stylesheet" href="/css/layout/header-footer.css">
-  <link rel="stylesheet" href="./careers.css">
-  <script src="/javascript/layout/header-footer.js" defer></script>
-  <script src="./careers.js" defer></script>
   <link rel="stylesheet" href="/css/components/faq.css">
+  <link rel="stylesheet" href="/css/pages/careers.css">
+  <script src="/javascript/layout/header-footer.js" defer></script>
+  <script src="/javascript/pages/careers.js" defer></script>
   <script src="/javascript/components/faq.js" defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,30 +25,36 @@
   <header class="site-header"></header>
 
   <main class="cr">
-    <section class="ch">
-      <div class="ch-in">
-        <div>
-          <h1>Build what’s next with MEGVICA</h1>
-          <p>Join a team that designs and ships software for real businesses, and grow with every project.</p>
-          <div class="ch-actions">
-            <a href="#openings" class="connect-with-us-cta"> View Open Roles
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
-                     </path>
-                </svg>
+    <section class="careers-hero" aria-labelledby="careers-hero-heading">
+      <div class="careers-hero__inner">
+        <div class="careers-hero__copy">
+          <h1 id="careers-hero-heading">Build what&rsquo;s next with MEGVICA</h1>
+          <p>This ID card is missing one thing: you. Join a team that ships software for real businesses.</p>
+          <div class="careers-hero__actions">
+            <a class="careers-hero__btn careers-hero__btn--primary" href="#openings">
+              <span>View open roles</span>
+              <span class="careers-hero__arrow" aria-hidden="true">&nearr;</span>
             </a>
-            <a href="#life" class="connect-with-us-cta"> Life at MEGVICA
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd">
-                     </path>
-                </svg>
+            <a class="careers-hero__btn careers-hero__btn--secondary" href="#life">
+              <span>Life at MEGVICA</span>
+              <span class="careers-hero__arrow" aria-hidden="true">&nearr;</span>
             </a>
           </div>
         </div>
-        <div class="ch-photos">
-          <img class="ch-big" src="/assets/images/company/company-cta-image.jpg" alt="The MEGVICA team at work">
-          <img class="ch-top" src="/assets/images/home/Develop.jpg" alt="Developer at work">
-          <img class="ch-bottom" src="/assets/images/case-studies/case-study-02.png" alt="Team planning together">
+
+        <div class="careers-hero__visual">
+          <div class="careers-hero__badge-wrap">
+            <div class="careers-hero__strap" aria-hidden="true"></div>
+            <div class="careers-hero__clip" aria-hidden="true"></div>
+            <div class="careers-hero__card" aria-label="Employee ID card preview">
+              <div class="careers-hero__slot" aria-hidden="true"></div>
+              <img class="careers-hero__logo" src="https://www.megvica.com/logo.png" alt="MEGVICA logo">
+              <div class="careers-hero__photo">Your photo</div>
+              <div class="careers-hero__name">Your Name</div>
+              <div class="careers-hero__role">Your next role</div>
+              <div class="careers-hero__barcode" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -354,7 +360,8 @@
 
     <!-- Connect With Us Section -->
     <section class="connect-with-us-section connect-with-us-section--image">
-        <img class="connect-with-us-image" src="/assets/images/cta-section-image.jpg" alt="" aria-hidden="true" loading="lazy">
+      <img class="connect-with-us-image" src="/assets/images/cta-section-image.jpg" alt="" aria-hidden="true"
+        loading="lazy">
       <div class="connect-with-us-content">
         <p class="connect-with-us-label">START A CONVERSATION</p>
 
@@ -364,13 +371,13 @@
           build next.</p>
 
         <a href="/pages/contact/contact-us.html" class="connect-with-us-cta"> Let's Talk
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path fill-rule="evenodd"
-                            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
-                            clip-rule="evenodd">
-                        </path>
-                    </svg>
-                </a>
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+              clip-rule="evenodd">
+            </path>
+          </svg>
+        </a>
       </div>
     </section>
   </main>
