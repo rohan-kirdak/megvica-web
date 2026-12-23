@@ -2739,6 +2739,47 @@ a:focus-visible {
   line-height: 1.6;
 }
 
+/* INDUSTRY EXPLORATION SPACING */
+
+.industry-heading-content .section-label {
+    margin-bottom: 5px !important;
+}
+
+.industry-title {
+    margin: 0 !important;
+    line-height: 2;
+}
+
+.industry-header {
+    margin-bottom: 8px !important;
+}
+
+.industry-slider-wrapper {
+    margin-top: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showreel-strip,
+  .showreel-strip > img,
+  .showreel-strip__overlay,
+  .showreel-strip__icon,
+  .showreel-strip__tab,
+  .showreel-strip__content,
+  .showreel-explore__big-arrow,
+  .work-card__link {
+    transition: none;
+  }
+  .showreel-strip__progress {
+    display: none;
+  }
+  .showreel-strip > img {
+    transform: scale(1);
+  }
+  .showreel-strip__content {
+    transform: none;
+  }
+}
+
 /* LARGE DESKTOP MEDIA QUERY (MIN-WIDTH: 1600PX) */
 @media (min-width: 1600px) {
   .business-layout {
@@ -4219,13 +4260,6 @@ a:focus-visible {
     transform: none;
   }
 }
-
-
-
-
-
-
-
 .business-header {
   display: flex;
   justify-content: space-between;
