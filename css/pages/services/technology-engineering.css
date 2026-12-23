@@ -587,12 +587,6 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
     object-fit: cover;
     object-position: center 80%;
 }
-<<<<<<< HEAD
-
-.Practical-perpectives.capability-pathway--centered {
-    padding-inline: var(--section-inline);
-}
-=======
 /* TABLET AND MOBILE */
 @media (max-width: 900px) {
     .Practical-perpectives {
@@ -613,4 +607,3 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
         margin-left: 0;
     }
 }
->>>>>>> 84b2354238255398ede514dd2dca0b9c656ac765
