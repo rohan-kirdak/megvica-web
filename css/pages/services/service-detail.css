@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    padding: clamp(24px, 6vw, 70px);
+    padding: var(--section-padding);
 }
 
 .prac-heading {
@@ -77,7 +77,7 @@
 
 /* 3rd section: connected perspective ---------- */
 .connectedpers {
-    padding: clamp(24px, 6vw, 70px);
+    padding: var(--section-padding);
     background: #eef4fb;
 }
 

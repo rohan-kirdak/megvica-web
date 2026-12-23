@@ -437,6 +437,12 @@
   font-weight: 500;
   line-height: 1.4;
   color: var(--color-blue-600);
+<<<<<<< HEAD
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+=======
+>>>>>>> 84b2354238255398ede514dd2dca0b9c656ac765
   text-decoration: none;
   position: relative;
   transition: color 0.3s ease;
@@ -464,6 +470,8 @@
 .prac-link span,
 .faq-link-arrow {
   display: inline-block;
+  font-size: 18px;
+  line-height: 1;
   transition: transform 0.3s var(--vm-ease-out);
 }
 
@@ -741,10 +749,6 @@
 /* =========================================
    CONNECT WITH US CTA & FOCUS RINGS
 ========================================= */
-.connect-with-us-section {
-  padding: var(--vm-page-pad);
-}
-
 .connect-with-us-cta {
   position: relative;
   display: inline-flex;
@@ -941,5 +945,20 @@ button:focus-visible,
   .mission-card-hr-consulting {
     flex: 1 1 100%;
     width: 100%;
+  }
+}
+
+.section-label {
+  display: block;
+  color: var(--color-brand-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+  .section-label {
+    font-size: 10px;
   }
 }

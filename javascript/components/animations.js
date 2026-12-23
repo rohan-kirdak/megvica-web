@@ -15,13 +15,18 @@
     }
 
     var hasCaseStudyReveal = document.documentElement.classList.contains("js-reveal");
+    var hasLeaderMotion = document.body.classList.contains("leader-motion-ready");
+    var hasHireReveal = Boolean(document.querySelector(".hire.is-anim-ready"));
     var candidates = [];
     var seen = new Set();
 
     function isExcluded(el) {
       if (!el || el.nodeType !== 1) return true;
-      if (el.hasAttribute("data-reveal")) return true;
-      if (el.closest(".hero-section, .page-hero, .site-header, .industry-slider")) return true;
+      if (el.hasAttribute("data-reveal") || el.classList.contains("vm-reveal")) return true;
+      if (el.closest(".hero-section, .page-hero, .site-header, .industry-slider, .vm-reveal")) return true;
+      if (el.querySelector(".vm-reveal")) return true;
+      if (hasHireReveal && el.closest(".hire")) return true;
+      if (hasLeaderMotion && el.closest(".director-profile")) return true;
       if (hasCaseStudyReveal && el.closest(".case-overview-section, .visual-gallery-section, .deliverables-section")) {
         return true;
       }
@@ -111,7 +116,7 @@
     // 4. Generic top-level content sections not yet targeted
     document.querySelectorAll("main > section, body > section").forEach(function (sec) {
       if (isExcluded(sec) || sec.classList.contains("connect-with-us-section")) return;
-      if (seen.has(sec) || sec.querySelector("[data-mgv-reveal], [data-reveal]")) return;
+      if (seen.has(sec) || sec.querySelector("[data-mgv-reveal], [data-reveal], .vm-reveal")) return;
       register(sec, "up", 0, false);
     });
 
