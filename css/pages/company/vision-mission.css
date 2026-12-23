@@ -749,10 +749,6 @@
 /* =========================================
    CONNECT WITH US CTA & FOCUS RINGS
 ========================================= */
-.connect-with-us-section {
-  padding: var(--vm-page-pad);
-}
-
 .connect-with-us-cta {
   position: relative;
   display: inline-flex;
