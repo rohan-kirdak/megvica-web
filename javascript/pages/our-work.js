@@ -159,8 +159,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     item.style.transitionDuration = "0ms";
                     item.style.transitionDelay = "0ms";
                 } else {
-                    item.style.transitionDuration = "1.2s";
-                    item.style.transitionDelay = state === "after" ? `${index * 60}ms` : "0ms";
+                    item.style.transitionDuration = "2.2s";
+                    item.style.transitionDelay = state === "after" ? `${index * 160}ms` : "0ms";
                 }
                 item.style.width = `${r.w}px`;
                 item.style.height = `${r.h}px`;
@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             hasPlayedOnce = true;
                             setTimeout(() => {
                                 applyState("after", false);
-                            }, 500);
+                            }, 1200);
                             obs.unobserve(entry.target);
                         }
                     });

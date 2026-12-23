@@ -704,8 +704,15 @@ svg {
     --header-height: 73px;
   }
 
-  body.nav-open {
-    overflow: hidden;
+  body {
+    padding-top: var(--header-height);
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
   }
 
   .header-inner {
@@ -722,11 +729,12 @@ svg {
   }
 
   .primary-navigation {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: var(--header-height);
     left: 0;
     right: 0;
     z-index: 1001;
+    overscroll-behavior: contain;
     display: none;
     flex-direction: column;
     align-items: stretch;
@@ -979,6 +987,65 @@ svg {
     align-items: flex-start;
     gap: 8px;
   }
+
+  .scroll-top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Floating Back-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid rgba(0, 185, 232, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-navy-700), var(--color-blue-600));
+  color: var(--color-white);
+  box-shadow:
+    0 12px 28px rgba(5, 13, 36, 0.34),
+    0 0 0 4px rgba(0, 104, 217, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 16px 34px rgba(5, 13, 36, 0.42),
+    0 0 0 5px rgba(0, 185, 232, 0.24);
+}
+
+.scroll-top-btn:focus-visible {
+  outline: 3px solid var(--color-cyan-500);
+  outline-offset: 3px;
+}
+
+.scroll-top-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 /* Reduced Motion */
@@ -997,7 +1064,8 @@ svg {
   .mega-links > a,
   .mega-links > a::after,
   .footer-column a,
-  .menu-toggle span {
+  .menu-toggle span,
+  .scroll-top-btn {
     transition: none;
   }
 }
