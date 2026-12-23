@@ -54,6 +54,13 @@ html.lenis { scroll-behavior: auto !important; }
 .pv-vals b { color: #fff; }
 .pv-vals b::after { content: ": "; }
 
+/* Principles arrows */
+.pv-section .pv-controls { position: relative; z-index: 20; display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.pv-section .pv-controls .pv-arrow { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #0068D9; color: #fff; cursor: pointer; opacity: 1; box-shadow: 0 10px 22px -10px rgba(0, 104, 217, .8); transition: background .2s; }
+.pv-section .pv-controls .pv-arrow svg { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pv-section .pv-controls .pv-arrow:hover { background: #092452; }
+.pv-section .pv-controls .pv-arrow:focus-visible { outline: 3px solid #00B9E8; outline-offset: 3px; }
+
 /* Journey */
 .jn { background: linear-gradient(160deg, var(--platinum), var(--ice)); }
 .jn-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; }
