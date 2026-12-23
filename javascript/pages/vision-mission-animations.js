@@ -38,6 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
         source.type = "video/mp4";
 
         video.appendChild(source);
+        video.addEventListener("error", () => {
+            console.error("Failed to load video:", src, video.error);
+        });
+        video.load();
 
         // Create overlay only if one does not already exist
         let overlay = section.querySelector(".section-bg-overlay");
@@ -199,9 +203,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
-
-
-video.addEventListener("error", () => {
-  console.error("Failed to load video:", src, video.error);
-});
-video.load();
