@@ -37,7 +37,9 @@ if (!still) {
   if (!ring) return;
   const stage = ring.querySelector('.pv-stage');
   const cards = [...ring.querySelectorAll('.pv-card')];
+  const controls = ring.closest('.pv-section').querySelector('.pv-controls');
   const total = cards.length;
+  const DELAY = 8000; // time each card stays, in ms
   let pos = 0, held = false, timer, startX = 0;
   const wrap = n => ((n % total) + total) % total;
 
@@ -58,10 +60,14 @@ if (!still) {
   const play = () => {
     clearInterval(timer);
     if (!still) timer = setInterval(() => {
-      if (!held && !ring.contains(document.activeElement)) { pos++; draw(); }
-    }, 3000);
+      const busy = held || ring.contains(document.activeElement) || controls.querySelector(':focus-visible');
+      if (!busy) { pos++; draw(); }
+    }, DELAY);
   };
   const go = step => { pos += step; draw(); play(); };
+
+  controls.querySelector('.pv-prev').addEventListener('click', () => go(-1));
+  controls.querySelector('.pv-next').addEventListener('click', () => go(1));
 
   cards.forEach((card, i) => {
     card.addEventListener('pointermove', e => {

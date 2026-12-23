@@ -449,27 +449,27 @@
     box-sizing: border-box;
   }
   .Practical-perpectives {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    display: flex ;
+    flex-direction: column ;
+    align-items: flex-start ;
     min-height: auto;
     gap: 32px;
   }
   .prac-heading {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100% ;
+    max-width: 100% ;
     min-width: 0;
   }
   .prac-heading h2 {
-    font-size: 34px;
+    font-size: 42px;
     overflow-wrap: anywhere;
   }
   .prac-description {
     font-size: 17px;
   }
   .prac-image {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 100% ;
+    max-width: 100% ;
     min-width: 0;
     flex-shrink: 1;
     height: 300px;
@@ -481,9 +481,9 @@
     padding: 46px 20px;
   }
   .industry-header {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    display: flex ;
+    flex-direction: column ;
+    align-items: flex-start ;
     gap: 12px;
     min-width: 0;
   }
@@ -498,7 +498,7 @@
   }
   .industry-subtitle {
     max-width: 100%;
-    white-space: normal !important;
+    white-space: normal ;
     font-size: 14px;
     margin: 0;
   }
@@ -545,9 +545,9 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
     margin: 0;
     box-sizing: border-box;
     padding: var(--section-padding);
-    justify-content: flex-start !important;
+    justify-content: flex-start ;
     align-items: center;
-    gap: 0 !important;
+    gap: 0;
 }
 
 /* WHITE TEXT CARD */
@@ -596,9 +596,9 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
 /* TABLET AND MOBILE */
 @media (max-width: 900px) {
     .Practical-perpectives {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 24px !important;
+        flex-direction: column ;
+        align-items: stretch ;
+        gap: 24px ;
     }
     .Practical-perpectives .prac-heading {
         flex: 0 0 auto;
