@@ -296,7 +296,6 @@
 
 .connect-with-us-cta:hover {
   transform: scale(1.05);
-  border-color: var(--color-navy-700);
   background-color: var(--color-blue-600);
   color: var(--color-white);
 }
