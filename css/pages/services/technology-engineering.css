@@ -545,7 +545,7 @@ section.page-hero:has(.page-hero__video) > .page-hero__container {
     margin: 0;
     box-sizing: border-box;
     padding: var(--section-padding);
-    justify-content: flex-start ;
+    justify-content: Center ;
     align-items: center;
     gap: 0;
 }
