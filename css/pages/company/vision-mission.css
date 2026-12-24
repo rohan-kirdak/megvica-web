@@ -1,529 +1,958 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    font-family: "Roboto", sans-serif;
-    background-color: #ffffff;
-    padding: 0;
-    
+/* =========================================
+   SCOPED BLUE THEME & LAYOUT VARIABLES
+========================================= */
+:root {
+  --font-primary: Roboto, Arial, sans-serif;
+  --font-secondary: "Noto Serif Display", Georgia, serif;
+
+  --color-navy-900: #050d24;
+  --color-navy-800: #092452;
+  --color-blue-600: #0068d9;
+  --color-cyan-500: #00b9e8;
+  --color-white: #ffffff;
+  --color-platinum: #f2f6fc;
+  --color-ice: #e0ebfc;
+  --color-silver-mist: #dce5f0;
+  --color-text-heading: #14233b;
+  --color-text-body: #526479;
+  --color-muted-slate: #94a3b8;
+  --color-text-on-dark: #dce8f8;
+
+  --vm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vm-page-pad: 70px;
+  --vm-max-content: 1400px;
+  --vm-cyan-fallback: #38bdf8;
 }
 
-.vision-content-container {
-  display: grid;
-  margin: 70px;
-  grid-template-columns: 1fr 1fr;
+/* =========================================
+   SCROLL REVEAL & HERO ENTRANCE
+========================================= */
+.vm-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s var(--vm-ease-out),
+    transform 0.75s var(--vm-ease-out),
+    filter 0.75s var(--vm-ease-out);
+  will-change: opacity, transform, filter;
+}
+
+.vm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.page-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 570px;
+  padding: var(--vm-page-pad);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.vision-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(0, 119, 255, 0.22) 0%,
+    transparent 45%,
+    rgba(56, 189, 248, 0.16) 100%
+  );
+  background-size: 200% 200%;
+  animation: vmHeroSheen 9s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page-hero > .site-container.page-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--vm-max-content);
+  margin-inline: auto;
+  padding: 0;
+  display: flex;
   align-items: center;
-  gap: clamp(32px, 10vw, 150px);
-  background: var(--color-white);
+  justify-content: flex-start;
 }
 
-.vision-section-label {
-    display: block;
-    color: var(--color-brand-accent);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    margin-bottom: 27px;
+.page-hero .page-hero__content {
+  width: 100%;
+  max-width: 1100px;
+  margin-block: auto;
+}
+
+.page-hero__breadcrumb,
+.page-hero__content h1,
+.page-hero__content p {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: vmHeroRise 0.85s var(--vm-ease-out) forwards;
+}
+
+.page-hero__breadcrumb {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.page-hero__content h1 {
+  font-family: var(--font-primary);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.12;
+  animation-delay: 0.12s;
+}
+
+.page-hero__content p {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  animation-delay: 0.26s;
+}
+
+/* .page-hero__breadcrumb a {
+  position: relative;
+  color: rgba(227, 246, 250, 0.85);
+  text-decoration: none;
+  transition:
+    color 0.25s var(--vm-ease-out),
+    text-shadow 0.25s var(--vm-ease-out);
+}
+
+.page-hero__breadcrumb a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--vm-cyan, var(--vm-cyan-fallback)), #bae6fd);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--vm-ease-out);
+}
+
+.page-hero__breadcrumb a:hover,
+.page-hero__breadcrumb a:focus-visible {
+  color: #7dd3fc;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+}
+
+.page-hero__breadcrumb a:hover::after,
+.page-hero__breadcrumb a:focus-visible::after {
+  transform: scaleX(1);
+} */
+
+/* =========================================
+   SECTION BACKGROUND VIDEO & OVERLAYS
+========================================= */
+.vision-section,
+.mission-section,
+.mission-section-hr-consulting,
+.connect-with-us-section,
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section-bg-video,
+.page-hero__media,
+.mission-bg-video,
+.hr-mission-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.section-bg-overlay,
+.mission-bg-overlay,
+.hr-mission-bg-overlay,
+.vision-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vision-hero > .site-container,
+.vision-content-container,
+.mission-container,
+.mission-section-hr-consulting > *,
+.connect-with-us-section > .connect-with-us-content,
+.site-footer > * {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero .section-bg-video,
+.page-hero .page-hero__media {
+  opacity: 0.35;
+}
+
+.page-hero.vision-hero .section-bg-video {
+  opacity: 1;
+}
+
+.page-hero .section-bg-overlay {
+  background: linear-gradient(180deg, rgba(40, 79, 177, 0.32), rgba(52, 87, 177, 0.44));
+}
+
+.page-hero.vision-hero .vision-hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 13, 36, 0.65) 0%,
+    rgba(5, 13, 36, 0.4) 55%,
+    rgba(5, 13, 36, 0.2) 100%
+  );
+}
+
+.vision-section .section-bg-video {
+  opacity: 0.45;
+}
+
+.vision-section .section-bg-overlay {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.mission-section .section-bg-video,
+.mission-bg-video {
+  opacity: 0.55;
+}
+
+.mission-section .section-bg-overlay,
+.mission-bg-overlay {
+  background: linear-gradient(180deg, rgba(5, 13, 34, 0.72), rgba(5, 13, 34, 0.82));
+}
+
+.mission-section-hr-consulting .section-bg-video,
+.hr-mission-bg-video {
+  opacity: 0.35;
+}
+
+.mission-section-hr-consulting .section-bg-overlay,
+.hr-mission-bg-overlay {
+  background: linear-gradient(180deg, rgba(227, 246, 250, 0.72), rgba(227, 246, 250, 0.78));
+}
+
+.connect-with-us-section .section-bg-video {
+  opacity: 0.35;
+}
+
+.connect-with-us-section .section-bg-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(3, 29, 59, 0.88) 0%,
+    rgba(3, 29, 59, 0.65) 45%,
+    rgba(3, 29, 59, 0.25) 100%
+  );
+}
+
+.site-footer .section-bg-video {
+  opacity: 0.22;
+}
+
+.site-footer .section-bg-overlay {
+  background: rgba(5, 13, 34, 0.82);
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+@keyframes vmHeroRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vmHeroSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes vmPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes vmBorderFlow {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes vmSoftGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* =========================================
+   VISION & HR INTRO / APPROACH SECTIONS
+========================================= */
+.vision-content-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: calc(var(--vm-max-content) + (var(--vm-page-pad) * 2));
+  margin-inline: auto;
+  padding: var(--vm-page-pad);
+  background: transparent;
+}
+
+.vision-content-container > .vision-text-content {
+  flex: 0 1 42%;
+  max-width: 580px;
+  min-width: 0;
+}
+
+.vision-content-container > .vision-image-wrapper {
+  flex: 1 1 58%;
+  max-width: 780px;
+  height: 520px;
+  min-height: 360px;
+  margin-left: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 20px 50px rgba(5, 13, 34, 0.14);
+  transition:
+    transform 0.45s var(--vm-ease-out),
+    box-shadow 0.45s var(--vm-ease-out);
+}
+
+.vision-section-label,
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-primary);
+  color: var(--color-brand-accent, var(--color-blue-600));
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.vision-section-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-cyan-500, var(--vm-cyan-fallback));
+  box-shadow: 0 0 0 0 rgba(0, 185, 232, 0.38);
+  animation: vmPulseDot 2.2s ease-out infinite;
 }
 
 .vision-section-heading {
-  max-width: 9em;
-  color: var(--color-text-heading);
-  font-size: clamp(34px, 4.6vw, 80px);;
+  max-width: 100%;
+  font-family: var(--font-primary);
+  color: var(--color-text-heading, var(--color-navy-900));
+  font-size: 42px;
   font-weight: 700;
-  line-height: 1.10;
+  line-height: 1.22;
+  margin: 0;
 }
 
 .vision-description {
+  font-family: var(--font-primary);
   color: var(--color-text-body);
-  font-size: 20px;
-  line-height: 1.8;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
   margin-top: 20px;
 }
 
 .vision-description-hr {
+  font-family: var(--font-primary);
   color: var(--color-text-body);
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
   margin-top: 20px;
 }
 
-.vision-image-wrapper {
-    width: 500px;
-    height: 400px;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-.vision-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease-in-out;
-}
-
-.vision-image-wrapper:hover img {
-    transform: scale(1.06);
-}
-
-/* =========================================
-   VISION & MISSION RESPONSIVE DESIGN
-========================================= */
-
-/* Large tablets and small laptops */
-@media (max-width: 1200px) {
-
-  .vision-content-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    margin: 0;
-    padding: 48px 20px;
-  }
-
-  .vision-image-wrapper {
-    width: 100%;
-    height: 420px;
-  }
-}
-
-
-/* Tablets */
-@media (max-width: 768px) {
-
-  .vision-content-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    margin: 0;
-    padding: 60px 0;
-  }
-
-  .vision-section-heading {
-    max-width: 100%;
-    font-size: clamp(34px, 5.5vw, 52px);
-  }
-
-  .vision-description {
-    font-size: 18px;
-    line-height: 1.7;
-  }
-
-  .vision-image-wrapper {
-    width: 100%;
-    height: 420px;
-  }
-}
-
-
-/* Mobile devices */
-@media (max-width: 480px) {
-
-  .vision-content-container {
-    padding: 48px 20px;
-    gap: 28px;
-  }
-
-  .vision-section-label {
-    font-size: 12px;
-    margin-bottom: 18px;
-  }
-
-  .vision-section-heading {
-    font-size: 36px;
-    line-height: 1.15;
-  }
-
-  .vision-description {
-    font-size: 16px;
-    line-height: 1.7;
-    margin-top: 15px;
-  }
-
-  .vision-image-wrapper {
-    width: 100%;
-    height: 300px;
-  }
-}
-
-
-/* Small mobile devices */
-@media (max-width: 320px) {
-
-  .vision-content-container {
-    padding: 35px 0;
-  }
-
-  .vision-section-heading {
-    font-size: 32px;
-  }
-
-  .vision-description {
-    font-size: 15px;
-  }
-
-  .vision-image-wrapper {
-    height: 250px;
-  }
-}
-
-/* Mission Section */
-
-.mission-section {
-    width: 100%;
-    height : 40%;
-    background-color: #050d22;
-    color: var(--color-text-white);
-    padding: 70px 70px;
-    box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
-}
-
-.mission-container {
-    width: 100%;
-    height : 40%;
-    max-width: 1800px;
-    margin: 0 auto;
-}
-
-
-/* Header Section */
-
-.mission-header {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: end;
-    gap: 60px;
-    margin-bottom: 52px;
-}
-
-.section-label {
-    display: block;
-    color: var(--color-brand-secondary);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    margin-bottom: 27px;
-}
-
-.mission-heading h2 {
-    font-size: clamp(38px, 4.1vw, 70px);
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -2.5px;
-    margin: 0;
-}
-
-.mission-section-hr-consulting {
-    width: 100%;
-    height : 40%;
-    background-color: #e3f6fa;
-    color: var(--color-text-white);
-    padding: 70px 70px;
-    box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
-}
-
-
-.mission-section-hr-consulting {
-  width: 100%;
-  height: 40%;
-  background-color: #e3f6fa;
-  color: var(--color-text-white);
-  padding: 70px 70px;
-  box-sizing: border-box;
-  font-family: 'Roboto', sans-serif;
-}
-
 .description-small-text {
-    font-size: 14px;
-    color: var(--color-text-body);
-    display: block;
-    margin-top: 10px;
-}
-
-/* Tablets & Small Laptops */
-@media (max-width: 992px) {
-  .mission-section-hr-consulting {
-    padding: 56px 40px;
-  }
-}
-
-/* Mobile & Portrait Tablets */
-@media (max-width: 768px) {
-  .mission-section-hr-consulting {
-    padding: 44px 24px;
-    height: auto;
-  }
-}
-
-/* Small Mobile */
-@media (max-width: 480px) {
-  .mission-section-hr-consulting {
-    padding: 32px 18px;
-  }
-}
-
-
-
-.mission-heading-hr-consulting h2 {
-    color: #000103;
-    font-size: clamp(38px, 4.1vw, 70px);
-    line-height: 1.15;
-    font-weight: 700;
-}
-
-.mission-card-hr-consulting h3 {
-    color: #000103;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin: 0 0 15px;
-}
-
-.mission-card-hr-consulting p {
-    color: var(--color-text-body);
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-.mission-description-hr-consulting p {
-    color: var(--color-text-body);
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-.card-number-hr-consulting {
-    display: block;
-    color: var(--color-brand-secondary);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-
-.mission-card-hr-consulting {
-    border-top: 2px solid #b5c1d1;
-    padding-top: 25px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-body);
+  display: block;
+  margin-top: 10px;
 }
 
 .what-you-get-bold {
-    font-weight: 700;
+  font-weight: 700;
 }
 
-.mission-description {
-    max-width: 570px;
-    padding-bottom: 5px;
+.prac-link,
+.faq-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-blue-600);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.prac-link::after,
+.faq-section-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue-600), var(--color-cyan-500, var(--vm-cyan-fallback)));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--vm-ease-out);
+}
+
+.prac-link:hover::after,
+.faq-section-link:hover::after {
+  transform: scaleX(1);
+}
+
+.prac-link span,
+.faq-link-arrow {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.3s var(--vm-ease-out);
+}
+
+.prac-link:hover span,
+.faq-section-link:hover .faq-link-arrow {
+  transform: translate(4px, -4px);
+}
+
+.vision-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition:
+    transform 0.65s var(--vm-ease-out),
+    filter 0.45s ease;
+}
+
+.vision-image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(56, 189, 248, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s var(--vm-ease-out);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vision-image-wrapper:hover {
+  box-shadow:
+    0 24px 60px rgba(0, 119, 255, 0.28),
+    0 0 0 1px rgba(56, 189, 248, 0.55);
+}
+
+.vision-image-wrapper:hover::before {
+  transform: translateX(120%);
+}
+
+.vision-image-wrapper:hover img {
+  transform: scale(1.05);
+  filter: saturate(1.12);
+}
+
+/* =========================================
+   MISSION & HR CONSULTING SECTIONS
+========================================= */
+.mission-section {
+  width: 100%;
+  background-color: var(--color-navy-900);
+  color: var(--color-text-white, var(--color-white));
+  padding: var(--vm-page-pad);
+}
+
+.mission-section-hr-consulting {
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--color-ice) 0%,
+    var(--color-platinum) 50%,
+    var(--color-white) 100%
+  );
+  background-size: 200% 200%;
+  animation: vmSoftGradient 12s ease-in-out infinite alternate;
+  color: var(--color-text-heading);
+  padding: var(--vm-page-pad);
+}
+
+.mission-container {
+  width: 100%;
+  max-width: var(--vm-max-content);
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.mission-header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 60px;
+  margin-bottom: 52px;
+}
+
+.mission-heading,
+.mission-heading-hr-consulting {
+  flex: 1.5;
+  min-width: 0;
+}
+
+.mission-description,
+.mission-description-hr-consulting {
+  width: 100%;
+  max-width: 570px;
+  padding-bottom: 5px;
+  flex: 1;
+}
+
+.mission-heading h2 {
+  font-family: var(--font-primary);
+  font-size: 44px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.mission-heading-hr-consulting h2 {
+  font-family: var(--font-primary);
+  color: var(--color-text-heading);
+  font-size: 42px;
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0;
 }
 
 .mission-description p {
-    color: #a6cde5;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
+  font-family: var(--font-primary);
+  color: var(--color-text-on-dark);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
 }
 
-
-/* Mission Cards */
+.mission-description-hr-consulting p {
+  font-family: var(--font-primary);
+  color: var(--color-text-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+}
 
 .mission-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 32px;
+  perspective: 1100px;
+}
+
+.mission-card,
+.mission-card-hr-consulting {
+  position: relative;
+  border-top: 2px solid rgba(181, 193, 209, 0.35);
+  padding: 28px 24px 26px;
+  border-radius: 0 0 12px 12px;
+  flex: 1 1 calc((100% - 64px) / 3);
+  min-width: 0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--vm-ease-out),
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .mission-card {
-    border-top: 2px solid #b5c1d1;
-    padding-top: 25px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+}
+
+.mission-card-hr-consulting {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.mission-card::before,
+.mission-card-hr-consulting::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-blue-600),
+    var(--color-cyan-500, var(--vm-cyan-fallback)),
+    var(--color-blue-600)
+  );
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--vm-ease-out);
+  animation: vmBorderFlow 3s linear infinite;
+}
+
+.mission-card:hover,
+.mission-card-hr-consulting:hover {
+  transform: translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.mission-card:hover {
+  background: rgba(0, 119, 255, 0.14);
+  box-shadow: 0 22px 45px rgba(0, 168, 255, 0.22);
+}
+
+.mission-card-hr-consulting:hover {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 40px rgba(0, 119, 255, 0.16);
+}
+
+.mission-card:hover::before,
+.mission-card-hr-consulting:hover::before {
+  transform: scaleX(1);
 }
 
 .card-number {
-    display: block;
-    color: #a6cde5;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
+  display: block;
+  font-family: var(--font-primary);
+  color: var(--color-cyan-500, var(--vm-cyan-fallback));
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.card-number-hr-consulting {
+  display: block;
+  font-family: var(--font-primary);
+  color: var(--color-brand-secondary, var(--color-blue-600));
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  margin-bottom: 20px;
 }
 
 .mission-card h3 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin: 0 0 15px;
+  font-family: var(--font-primary);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0 0 15px;
 }
 
 .mission-card p {
-    color: #a6cde5;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 0;
+  font-family: var(--font-primary);
+  color: var(--color-text-on-dark);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
 }
 
-
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-/* Large Desktop - 1440px and above */
-@media (min-width: 1440px) {
-
-    .mission-section {
-        padding: 90px 100px;
-    }
-
-    .mission-header {
-        gap: 80px;
-    }
-
-    .mission-cards {
-        gap: 45px;
-    }
+.mission-card-hr-consulting h3 {
+  font-family: var(--font-primary);
+  color: var(--color-text-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0 0 15px;
 }
 
-
-/* Laptop - 992px to 1199px */
-@media (max-width: 1199px) {
-
-    .mission-section {
-        padding: 65px 50px;
-    }
-
-    .mission-header {
-        gap: 40px;
-    }
-
-    .mission-heading h2 {
-        font-size: clamp(38px, 4.5vw, 55px);
-    }
-
-    .mission-cards {
-        gap: 25px;
-    }
+.mission-card-hr-consulting p {
+  font-family: var(--font-primary);
+  color: var(--color-text-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
 }
 
-
-/* Tablet - 768px to 991px */
-@media (max-width: 991px) {
-
-    .mission-section {
-        padding: 55px 35px;
-    }
-
-    .mission-header {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        margin-bottom: 40px;
-    }
-
-    .mission-description {
-        max-width: 700px;
-    }
-
-    .mission-cards {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 35px;
-    }
-
-    .mission-heading h2 {
-        font-size: clamp(38px, 5.5vw, 52px);
-    }
+/* =========================================
+   CONNECT WITH US CTA & FOCUS RINGS
+========================================= */
+.connect-with-us-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    transform 0.3s var(--vm-ease-out),
+    box-shadow 0.3s ease;
 }
 
-
-/* Large Mobile - 576px to 767px */
-@media (max-width: 767px) {
-
-    .mission-section {
-        padding: 50px 28px;
-    }
-
-    .mission-heading h2 {
-        font-size: 42px;
-        letter-spacing: -1.5px;
-    }
-
-    .mission-description p {
-        font-size: 15px;
-    }
-
-    .mission-cards {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 35px 22px;
-    }
-
-    .mission-card h3 {
-        font-size: 21px;
-    }
-
-    .mission-card p {
-        font-size: 13px;
-    }
+.connect-with-us-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
 }
 
-
-/* Mobile - 375px to 575px */
-@media (max-width: 575px) {
-
-    .mission-section {
-        padding: 45px 22px;
-    }
-
-    .mission-header {
-        margin-bottom: 35px;
-    }
-
-    .section-label {
-        margin-bottom: 20px;
-    }
-
-    .mission-heading h2 {
-        font-size: 36px;
-    }
-
-    .mission-description p {
-        font-size: 14px;
-    }
-
-    .mission-cards {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .mission-card h3 {
-        font-size: 22px;
-    }
-
-    .mission-card p {
-        font-size: 14px;
-    }
+a:focus-visible,
+button:focus-visible,
+.connect-with-us-cta:focus-visible {
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 3px;
 }
 
+/* =========================================
+   REDUCED MOTION SAFETY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .vm-reveal,
+  .page-hero__breadcrumb,
+  .page-hero__content h1,
+  .page-hero__content p {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
 
-/* Small Mobile - Below 375px */
-@media (max-width: 374px) {
+  .mission-bg-video,
+  .hr-mission-bg-video {
+    display: none;
+  }
+}
 
-    .mission-section {
-        padding: 40px 18px;
-    }
+/* =========================================
+   MEDIA QUERY 1: TABLETS & SMALL LAPTOPS (<= 992px)
+========================================= */
+@media (max-width: 992px) {
+  :root {
+    --vm-page-pad: 40px;
+  }
 
-    .mission-heading h2 {
-        font-size: 32px;
-        letter-spacing: -1px;
-    }
+  .page-hero {
+    min-height: 480px;
+  }
 
-    .mission-description p {
-        font-size: 13px;
-    }
+  .page-hero__content h1 {
+    font-size: 52px;
+  }
 
-    .mission-card h3 {
-        font-size: 20px;
-    }
+  .page-hero__content p {
+    font-size: 18px;
+  }
 
-    .mission-card p {
-        font-size: 13px;
-    }
+  .vision-section-heading,
+  .mission-heading-hr-consulting h2 {
+    font-size: 36px;
+  }
+
+  .mission-heading h2 {
+    font-size: 38px;
+  }
+
+  .mission-card h3,
+  .mission-card-hr-consulting h3 {
+    font-size: 24px;
+  }
+
+  .vision-content-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
+  }
+
+  .vision-content-container > .vision-text-content,
+  .vision-content-container > .vision-image-wrapper {
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .vision-content-container > .vision-image-wrapper {
+    height: 360px;
+    min-height: 0;
+  }
+
+  .mission-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .mission-heading,
+  .mission-heading-hr-consulting,
+  .mission-description,
+  .mission-description-hr-consulting {
+    width: 100%;
+    max-width: none;
+    flex: none;
+  }
+
+  .mission-card,
+  .mission-card-hr-consulting {
+    flex: 1 1 calc((100% - 32px) / 2);
+  }
+
+  .page-hero.vision-hero .vision-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 13, 36, 0.5) 0%,
+      rgba(5, 13, 36, 0.65) 100%
+    );
+  }
+}
+
+/* =========================================
+   MEDIA QUERY 2: MOBILE PHONES (<= 576px)
+========================================= */
+@media (max-width: 576px) {
+  :root {
+    --vm-page-pad: 24px;
+  }
+
+  .page-hero {
+    min-height: 400px;
+  }
+
+  .page-hero__content h1 {
+    font-size: 40px;
+  }
+
+  .page-hero__content p {
+    font-size: 18px;
+  }
+
+  .vision-section-heading,
+  .mission-heading-hr-consulting h2 {
+    font-size: 28px;
+  }
+
+  .mission-heading h2 {
+    font-size: 30px;
+  }
+
+  .mission-card h3,
+  .mission-card-hr-consulting h3 {
+    font-size: 22px;
+  }
+
+  .vision-description,
+  .vision-description-hr,
+  .mission-description p,
+  .mission-description-hr-consulting p,
+  .mission-card p,
+  .mission-card-hr-consulting p {
+    font-size: 16px;
+  }
+
+  .vision-content-container {
+    gap: 24px;
+  }
+
+  .vision-content-container > .vision-image-wrapper {
+    height: 260px;
+  }
+
+  .mission-header {
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .mission-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .mission-card,
+  .mission-card-hr-consulting {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+.section-label {
+  display: block;
+  color: var(--color-brand-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+  .section-label {
+    font-size: 10px;
+  }
 }

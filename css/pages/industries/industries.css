@@ -1,11 +1,11 @@
 /* Industry Directory Section */
 .industry-directory {
-    padding: 80px 60px;
-    background-color: #ffffff;
+    padding: var(--section-padding);
+    background-color: var(--color-white);
 }
 .section-label {
     display: block;
-    color: #0066cc;
+    color: var(--color-blue-600);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -13,7 +13,7 @@
     margin-bottom: 14px;
 }
 .industry-title {
-    color: #0f1c2e;
+    color: var(--color-navy-900);
     font-size: 48px;
     font-weight: 700;
     line-height: 1.1;
@@ -45,8 +45,8 @@
     font-size: 15px;
     font-weight: 500;
     color: #1e293b;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: 9999px; /* Creates the pill shape */
     cursor: pointer;
     transition: all 0.2s ease;
@@ -54,79 +54,160 @@
 /* Hover & Active States (Blue) */
 .filter-btn:hover,
 .filter-btn.active {
-    background-color: #0066cc;
-    color: #ffffff;
-    border-color: #0066cc;
+    background-color: var(--color-blue-600);
+    color: var(--color-white);
+    border-color: var(--color-blue-600);
 }
-/* 3-Column Responsive Grid */
 .industry-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 56px 32px; /* 56px vertical row spacing, 32px horizontal column spacing */
+    gap: 32px;
     margin-top: 48px;
 }
-/* Individual Card */
+
 .industry-card {
-    display: flex;
-    flex-direction: column;
     background-color: transparent;
+    height: 300px;
+    perspective: 1400px;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
 }
-.card-image-wrapper {
+
+.card-inner {
+    position: relative;
     width: 100%;
-    height: 220px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #f1f5f9;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.card-image-wrapper img {
+
+.industry-card:hover .card-inner,
+.industry-card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 6px 20px rgba(15, 28, 46, 0.08);
+}
+
+.card-front {
+    background-color: var(--color-navy-900);
+    transform: rotateY(0deg);
+}
+
+.card-front img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s ease;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Subtle image zoom when hovering card */
-.industry-card:hover .card-image-wrapper img {
-    transform: scale(1.03);
+
+.industry-card:hover .card-front img {
+    transform: scale(1.04);
 }
-/* Card Typography */
+
+.card-front-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    background: linear-gradient(
+        to top,
+        rgba(3, 29, 59, 0.88) 0%,
+        rgba(3, 29, 59, 0.45) 45%,
+        rgba(3, 29, 59, 0.05) 100%
+    );
+}
+
+.card-front .card-category {
+    color: #4da3ff;
+    margin-bottom: 6px;
+}
+
+.card-front .card-name {
+    color: var(--color-white);
+    margin: 0;
+}
+
+.card-back {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+.card-back .card-category {
+    color: var(--color-blue-600);
+}
+
+.card-back .card-name {
+    color: var(--color-navy-900);
+}
+
+.card-back .card-description {
+    color: #526071;
+}
+
+.card-back .explore-link {
+    color: var(--color-blue-600);
+}
+
+.card-back .explore-link::after {
+    background-color: var(--color-blue-600);
+}
+
 .card-category {
     display: block;
-    color: #0066cc;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
     margin-bottom: 8px;
 }
+
 .card-name {
-    color: #0f1c2e;
     font-size: 24px;
     font-weight: 700;
     line-height: 1.25;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
 }
+
 .card-description {
-    color: #526071;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
     margin: 0 0 22px 0;
 }
-/* Explore Industry Link & Hover Animation */
+
 .explore-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     width: fit-content;
-    color: #0066cc;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     position: relative;
     padding-bottom: 4px;
-    margin-top: auto;
 }
-/* Animated Underline */
+
 .explore-link::after {
     content: "";
     position: absolute;
@@ -134,21 +215,22 @@
     bottom: 0;
     width: 100%;
     height: 2px;
-    background-color: #0066cc;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.25s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .explore-link:hover::after {
     transform: scaleX(1);
 }
-/* Arrow Pop-up Animation */
+
 .arrow-icon {
     display: inline-block;
     font-size: 16px;
     line-height: 1;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .explore-link:hover .arrow-icon {
     transform: translate(3px, -3px);
 }
@@ -157,11 +239,17 @@
     .industry-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    section.page-hero.industries-hero::after {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 13, 36, 0.68) 0%,
+            rgba(5, 13, 36, 0.46) 65%,
+            rgba(5, 13, 36, 0.25) 100%
+        );
+    }
 }
 @media (max-width: 640px) {
-    .industry-directory {
-        padding: 48px 24px;
-    }
     .industry-grid {
         grid-template-columns: 1fr;
     }
@@ -184,13 +272,36 @@
         transform: translateY(0);
     }
 }
+
+/* =========================================
+   MAIN INDUSTRIES PAGE - HERO OVERLAY
+========================================= */
+
+section.page-hero.industries-hero::after {
+    background: linear-gradient(
+        90deg,
+        rgba(5, 13, 36, 0.65) 0%,
+        rgba(5, 13, 36, 0.40) 55%,
+        rgba(5, 13, 36, 0.20) 100%
+    );
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    section.page-hero.industries-hero::after {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 13, 36, 0.50) 0%,
+            rgba(5, 13, 36, 0.65) 100%
+        );
+    }
+}
 /* =========================================
    RESPONSIVE DESIGN
    ========================================= */
 
 /* Laptops and smaller desktop screens */
 @media (max-width: 1200px) {
-    .industry-directory,
     .faq-parent-container,
     .cnt-us-parent-container {
         padding-left: 40px;
@@ -299,4 +410,10 @@
     .accordion {
         font-size: 14px;
     }
+}
+
+/* Fix FAQ left-column vertical spacing */
+.faq-section-left-container .faq-section-heading h2,
+.faq-section-left-container .faq-section-description {
+    margin: 0;
 }

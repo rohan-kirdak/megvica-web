@@ -1,68 +1,133 @@
 /* SHARED HERO SECTION */
 
 .page-hero {
+  position: relative;
   min-height: 570px;
+  padding-block: var(--section-space);
   display: flex;
   align-items: center;
-  /*margin-top: var(--header-height);*/
-
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(7, 19, 43, 0.88),
-      rgba(7, 19, 43, 0.48)
-    ),
-    var(--hero-image);
-
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-navy-900);
+  background-image: var(--hero-image);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
+/* Shared dark navy overlay above both image and video backgrounds */
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(5, 13, 36, 0.88),
+      rgba(5, 13, 36, 0.52));
+  pointer-events: none;
+}
+
+/* Reusable 1-tag background media (<video class="page-hero__media"> or <img class="page-hero__media">) */
+.page-hero__media,
+.page-hero__video,
+.page-hero__image,
+.industries-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .page-hero__container {
-  width: min(100% - 140px, var(--container-width));
+  position: relative;
+  z-index: 2;
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--container-width));
   margin-inline: auto;
 }
 
 .page-hero__content {
   max-width: 1100px;
-  padding: 72px 0;
+  padding: 0;
 }
 
 .page-hero__breadcrumb {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 30px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 
-  color: var(--color-text-light);
-  font-size: 14px;
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
 }
 
 .page-hero__breadcrumb a {
-  color: var(--color-text-white);
+  color: var(--color-white);
   text-underline-offset: 4px;
 }
 
 .page-hero__content h1 {
   max-width: 1100px;
-  margin: 0 0 24px;
-
-  color: var(--color-text-white);
-  font-size: clamp(42px, 5.2vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  font-size: var(--fs-page-h1);
+  font-weight: 700;
+  line-height: var(--lh-page-h1);
+  letter-spacing: -0.03em;
 }
 
 .page-hero__content p {
-  max-width: 720px;
+  max-width: 68ch;
   margin: 0;
 
-  color: var(--color-text-light);
-  font-size: 18px;
-  line-height: 1.7;
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
 }
+
+/* =========================================
+   INDUSTRY PAGES - VIDEO HERO
+   Scoped styles: won't affect other pages
+========================================= */
+
+.industry-hero--video {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-navy-900);
+}
+
+/* Background video */
+.industry-hero--video .page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Video overlay */
+.industry-hero--video::after {
+  background: linear-gradient(90deg,
+      rgba(5, 13, 36, 0.72) 0%,
+      rgba(5, 13, 36, 0.45) 55%,
+      rgba(5, 13, 36, 0.18) 100%);
+}
+
+/* Keep hero content above video and overlay */
+.industry-hero--video .page-hero__container {
+  position: relative;
+  z-index: 2;
+}
+
+
 
 @media (max-width: 1024px) {
   .page-hero {
@@ -72,6 +137,32 @@
   .page-hero__container {
     width: calc(100% - 72px);
   }
+}
+
+.industries-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.industries-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.industries-hero .page-hero__container {
+  position: relative;
+  z-index: 2;
+}
+
+.industry-hero--video::after {
+  background: linear-gradient(90deg,
+      rgba(5, 13, 36, 0.72) 0%,
+      rgba(5, 13, 36, 0.50) 65%,
+      rgba(5, 13, 36, 0.25) 100%);
 }
 
 @media (max-width: 768px) {
@@ -84,7 +175,7 @@
   }
 
   .page-hero__content {
-    padding: 56px 0;
+    padding: 0;
   }
 
   .page-hero__content h1 {
@@ -93,6 +184,12 @@
 
   .page-hero__content p {
     font-size: 16px;
+  }
+
+  .industry-hero--video::after {
+    background: linear-gradient(180deg,
+        rgba(5, 13, 36, 0.55) 0%,
+        rgba(5, 13, 36, 0.68) 100%);
   }
 }
 
@@ -107,7 +204,7 @@
   }
 
   .page-hero__content {
-    padding: 48px 0;
+    padding: 0;
   }
 
   .page-hero__breadcrumb {
@@ -117,7 +214,7 @@
   }
 
   .page-hero__content h1 {
-    margin-bottom: 16px;
+    margin: 0 0 var(--space-16);
     font-size: clamp(34px, 9vw, 44px);
   }
 
