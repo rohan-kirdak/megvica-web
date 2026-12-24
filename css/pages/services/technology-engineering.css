@@ -269,203 +269,297 @@
 .explore-link:hover .arrow-icon {
     transform: translate(3px, -3px);
 }
-
-/* =========================================
-   TABLET RESPONSIVE
-   768px and below
-========================================= */
-
+/*HOVER EFFECT*/
+@media (hover: hover) and (min-width: 769px) {
+  /* Dark overlay covers the WHOLE image */
+  .industry-card:hover::before,
+  .industry-card:focus-within::before {
+    opacity: 1;
+  }
+  /* Image movement */
+  .industry-card:hover .card-image-wrapper img,
+  .industry-card:focus-within .card-image-wrapper img {
+    transform: scale(1.08);
+  }
+  /* Reveal complete content */
+  .industry-card:hover .industry-card-content,
+  .industry-card:focus-within .industry-card-content {
+    transform: translateY(0);
+  }
+  /* Reveal category, description and link */
+  .industry-card:hover .industry-card-content > *:not(.card-name),
+  .industry-card:focus-within .industry-card-content > *:not(.card-name) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+  }
+}
+/*TABLET*/
+@media (max-width: 1024px) and (min-width: 769px) {
+  .industry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 28px;
+  }
+  .industry-card {
+    height: 340px;
+    min-height: 340px;
+  }
+}
+/* BREAKPOINT 1: TABLET / SMALL LAPTOP
+   1024px and below*/
+@media (max-width: 1024px) {
+  .Practical-perpectives {
+    min-height: auto;
+    gap: 32px;
+  }
+  .prac-heading {
+    width: 48%;
+    min-width: 0;
+  }
+  .prac-heading h2 {
+    font-size: 36px;
+  }
+  .prac-description {
+    font-size: 17px;
+  }
+  .prac-image {
+    width: 48%;
+    min-width: 0;
+    height: 380px;
+  }
+  .industry-title {
+    font-size: 40px;
+  }
+  .industry-header {
+    gap: 20px;
+    min-width: 0;
+  }
+  .industry-subtitle {
+    white-space: normal;
+    max-width: 350px;
+  }
+}
+/* BREAKPOINT 2: MOBILE
+   768px and below*/
 @media (max-width: 768px) {
-
-    /* PRACTICAL PERSPECTIVES SECTION */
-
-    .Practical-perpectives {
-        min-height: auto;
-        padding: 50px 35px;
-        gap: 30px;
-    }
-
-    .prac-heading {
-        width: 48%;
-    }
-
-    .prac-heading h2 {
-        font-size: 36px;
-    }
-
-    .prac-description {
-        font-size: 17px;
-    }
-
-    .prac-heading p:not(.prac-subtitle):not(.prac-description) {
-        font-size: 14px;
-    }
-
-    .prac-image {
-        width: 48%;
-        height: 340px;
-    }
-
-    /* INDUSTRY DIRECTORY SECTION */
-
-    .industry-directory {
-        padding: 60px 35px;
-    }
-
-    .industry-title {
-        font-size: 38px;
-    }
-
-    .industry-header {
-        gap: 20px;
-    }
-
-    .industry-subtitle {
-        white-space: normal;
-        max-width: 300px;
-        font-size: 14px;
-    }
-
-    .industry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 24px;
-        margin-top: 38px;
-    }
-
-    .card-image-wrapper {
-        height: 200px;
-        margin-bottom: 16px;
-    }
-
-    .card-name {
-        font-size: 21px;
-    }
-
-    .card-description {
-        font-size: 14px;
-        margin-bottom: 18px;
-    }
-
-    .card-category {
-        font-size: 10px;
-    }
-
-    .explore-link {
-        font-size: 13px;
-    }
+  .industry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 30px;
+  }
+  .industry-card {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .industry-card .card-image-wrapper {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 15px;
+    border-radius: 16px;
+  }
+  .industry-card .card-image-wrapper img {
+    transform: none;
+  }
+  .industry-card::before,
+  .industry-card::after {
+    display: none;
+  }
+  .industry-card .industry-card-content {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    padding: 0;
+    transform: none;
+  }
+  .industry-card .industry-card-content > *:not(.card-name) {
+    opacity: 1;
+    transform: none;
+  }
+  .industry-card .card-category {
+    color: var(--color-blue-600);
+    font-size: 10px;
+    margin-bottom: 7px;
+  }
+  .industry-card .card-name {
+    color: var(--color-navy-900);
+    font-size: 21px;
+    margin-bottom: 9px;
+  }
+  .industry-card .card-description {
+    color: #526071;
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+  .industry-card .explore-link {
+    color: var(--color-blue-600);
+    font-size: 13px;
+  }
+  .industry-card .explore-link::after {
+    background: var(--color-blue-600);
+  }
+  .industry-card .arrow-icon {
+    font-size: 15px;
+  }
+  .Practical-perpectives,
+  .industry-directory {
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+  }
+  .Practical-perpectives {
+    display: flex ;
+    flex-direction: column ;
+    align-items: flex-start ;
+    min-height: auto;
+    gap: 32px;
+  }
+  .prac-heading {
+    width: 100% ;
+    max-width: 100% ;
+    min-width: 0;
+  }
+  .prac-heading h2 {
+    font-size: 42px;
+    overflow-wrap: anywhere;
+  }
+  .prac-description {
+    font-size: 17px;
+  }
+  .prac-image {
+    width: 100% ;
+    max-width: 100% ;
+    min-width: 0;
+    flex-shrink: 1;
+    height: 300px;
+  }
+  .prac-link {
+    margin-top: 24px;
+  }
+  .industry-directory {
+    padding: 46px 20px;
+  }
+  .industry-header {
+    display: flex ;
+    flex-direction: column ;
+    align-items: flex-start ;
+    gap: 12px;
+    min-width: 0;
+  }
+  .section-label {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .industry-title {
+    font-size: 28px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .industry-subtitle {
+    max-width: 100%;
+    white-space: normal ;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+section.page-hero:has(.page-hero__video) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+section.page-hero .page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 19, 43, 0.88),
+    rgba(7, 19, 43, 0.48)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+section.page-hero:has(.page-hero__video) > .page-hero__container {
+  position: relative;
+  z-index: 2;
+}
+/*CAPABILITY PATHWAY - FINAL CORRECTION */
+.Practical-perpectives {
+    display: flex ;
+    flex-direction: row ;
+    flex-wrap: nowrap ;
+    /* Same alignment as Industry Directory */
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    padding: var(--section-padding);
+    justify-content: Center ;
+    align-items: center;
+    gap: 0;
 }
 
-
-/* =========================================
-   MOBILE RESPONSIVE
-   576px and below
-========================================= */
-
-@media (max-width: 576px) {
-
-    /* PRACTICAL PERSPECTIVES SECTION */
-
+/* WHITE TEXT CARD */
+.Practical-perpectives .prac-heading {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 520px;
+    width: 520px;
+    max-width: 520px;
+    margin: 0;
+    box-sizing: border-box;
+    padding: clamp(24px, 3.9vw, 52px)
+             clamp(20px, 3.6vw, 48px);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px
+                rgba(16, 39, 68, 0.28);
+}
+/* IMAGE - PULL BEHIND TEXT CARD */
+.Practical-perpectives .prac-image {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    width: auto;
+    max-width: 680px;
+    min-width: 0;
+    height: 440px;
+    margin-left: -90px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+.Practical-perpectives .prac-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 80%;
+}
+/* TABLET AND MOBILE */
+@media (max-width: 900px) {
     .Practical-perpectives {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 42px 20px;
-        gap: 28px;
-    }
-
-    .prac-heading {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .prac-subtitle {
-        font-size: 11px;
-        margin-bottom: 12px;
-    }
-
-    .prac-heading h2 {
-        font-size: clamp(28px, 7vw, 34px);
-    }
-
-    .prac-description {
-        font-size: 16px;
-    }
-
-    .prac-heading p:not(.prac-subtitle):not(.prac-description) {
-        font-size: 14px;
-    }
-
-    .prac-link {
-        margin-top: 22px;
-        font-size: 14px;
-    }
-
-    .prac-image {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-    }
-
-    /* INDUSTRY DIRECTORY SECTION */
-
-    .industry-directory {
-        padding: 42px 20px;
-    }
-
-    .industry-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .section-label {
-        font-size: 11px;
-        margin-bottom: 10px;
-    }
-
-    .industry-title {
-        font-size: clamp(27px, 7vw, 34px);
-        line-height: 1.15;
-    }
-
-    .industry-subtitle {
-        max-width: 100%;
-        white-space: normal;
-        font-size: 13px;
-        margin: 0;
-    }
-
-    .industry-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-        margin-top: 28px;
-    }
-
-    .industry-card {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .card-image-wrapper {
-        height: auto;
-        aspect-ratio: 16 / 9;
-        margin-bottom: 14px;
-    }
-
-    .card-category {
-        font-size: 10px;
-        margin-bottom: 7px;
-    }
-
-    .card-name {
-        font-size: 20px;
-        margin-bottom: 8px;
-    }
-
-    .card-description {
-        font-size: 14px;
-        line-height: 1.5;
-        margin-bottom: 15px;
+        flex-direction: column ;
+        align-items: stretch ;
+        gap: 24px ;
     }
 
     .explore-link {
