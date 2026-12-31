@@ -121,7 +121,8 @@
   font-weight: 700;
 }
 
-.accordion.panel-active, .accordion.panel-active:hover {
+.accordion.panel-active,
+.accordion.panel-active:hover {
   background-color: var(--color-platinum);
   font-weight: 700;
   color: var(--color-navy-900);
@@ -163,21 +164,21 @@
 .connect-with-us-label,
 .connect-with-us-heading,
 .connect-with-us-description {
-    margin: 0;
+  margin: 0;
 }
 
 .connect-with-us-label {
-    line-height: 1.4;
+  line-height: 1.4;
 }
 
 .connect-with-us-heading {
-    line-height: 1.22;
-    width: auto;
-    max-width: 100%;
+  line-height: 1.22;
+  width: auto;
+  max-width: 100%;
 }
 
 .connect-with-us-description {
-    line-height: 1.6;
+  line-height: 1.6;
 }
 
 .connect-with-us-content {
@@ -193,43 +194,41 @@
 
 .connect-with-us-section--image,
 .connect-with-us-section--video {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .connect-with-us-image,
 .connect-with-us-video {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
 }
 
 /* Dark overlay for readable content */
 .connect-with-us-section--image::before,
 .connect-with-us-section--video::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        90deg,
-        rgba(5, 13, 36, 0.75) 0%,
-        rgba(5, 13, 36, 0.50) 55%,
-        rgba(5, 13, 36, 0.25) 100%
-    );
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+      rgba(5, 13, 36, 0.75) 0%,
+      rgba(5, 13, 36, 0.50) 55%,
+      rgba(5, 13, 36, 0.25) 100%);
+  pointer-events: none;
 }
 
 /* Keep CTA content above the video and overlay */
 .connect-with-us-content {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 }
 
 
@@ -237,7 +236,7 @@
 .connect-with-us-label {
   color: var(--color-text-on-dark);
   font-weight: 700;
-  font-size:12px;
+  font-size: 12px;
   letter-spacing: 2px;
   margin: 0 0 24px;
 }
@@ -259,39 +258,39 @@
 
 .connect-with-us-cta {
   position: relative;
-    transition:
-        transform 0.3s ease-in-out,
-        border-color 0.3s ease-in-out,
-        background-color 0.3s ease-in-out,
-        color 0.3s ease-in-out;
+  transition:
+    transform 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
 
-    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
-    padding-block: 0.5rem;
-    padding-inline: 1.25rem;
-    background-color: var(--color-white);
-    border-radius: 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    max-width: 100%;
-    white-space: nowrap;
-    color: var(--color-navy-700);
-    text-decoration: none;
-    gap: 10px;
-    font-weight: bold;
-    border: 3px solid var(--color-ice);
-    outline: none;
-    overflow: hidden;
-    font-size: 15px;
-    cursor: pointer;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+  padding-block: 0.5rem;
+  padding-inline: 1.25rem;
+  background-color: var(--color-white);
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  color: var(--color-navy-700);
+  text-decoration: none;
+  gap: 10px;
+  font-weight: bold;
+  border: 3px solid var(--color-ice);
+  outline: none;
+  overflow: hidden;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 .connect-with-us-cta .icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    transition: all 0.3s ease-in-out;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: all 0.3s ease-in-out;
 }
 
 .connect-with-us-cta:hover {
@@ -310,21 +309,19 @@
 
 .connect-with-us-cta::before {
   content: "";
-    position: absolute;
-    width: 100px;
-    height: 100%;
+  position: absolute;
+  width: 100px;
+  height: 100%;
 
-    background-image: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0) 30%,
-        rgba(255, 255, 255, 0.8),
-        rgba(255, 255, 255, 0) 70%
-    );
+  background-image: linear-gradient(120deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.8),
+      rgba(255, 255, 255, 0) 70%);
 
-    top: 0;
-    left: -100px;
-    opacity: 0.6;
-    pointer-events: none;
+  top: 0;
+  left: -100px;
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 @keyframes shine {
