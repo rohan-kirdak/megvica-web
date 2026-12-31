@@ -33,6 +33,10 @@ body {
     font-weight: var(--section-heading-font-weight);
     font-size: 42px;
 }
+/* Other industry conditional field */
+#other-industry-wrapper[hidden] {
+    display: none !important;
+}
 
 
 .cnt-us-form-section, .cnt-us-faq-section {
